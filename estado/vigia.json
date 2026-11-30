@@ -1,15 +1,24 @@
 {
-  "actualizadoEl": "2026-11-27T15:20:48.193Z",
-  "cierre": "2026-11-27",
+  "actualizadoEl": "2026-11-30T15:21:31.535Z",
+  "cierre": "2026-11-30",
   "senales": [
+    "USD/CHF|COMPRA|tendencia",
     "USD/JPY|COMPRA|tendencia",
     "USD/CAD|COMPRA|tendencia",
-    "USD/CHF|COMPRA|tendencia",
     "AUD/USD|VENTA|tendencia",
     "NZD/USD|VENTA|tendencia",
     "EUR/USD|VENTA|tendencia",
     "AUD/USD|COMPRA|reversion",
     "NZD/USD|COMPRA|reversion",
-    "EUR/USD|COMPRA|reversion"
+    "EUR/USD|COMPRA|reversion",
+    "NZD/USD|COMPRA|caida",
+    "NZD/CAD|COMPRA|caida",
+    "EUR/CAD|COMPRA|caida",
+    "NZD/CAD|COMPRA|bollinger",
+    "EUR/CAD|COMPRA|bollinger",
+    "GBP/CAD|COMPRA|bollinger",
+    "EUR/CAD|VENTA|lss",
+    "GBP/CAD|VENTA|lss",
+    "NZD/CAD|VENTA|lss"
   ]
 }
