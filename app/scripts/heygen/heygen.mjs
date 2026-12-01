@@ -8,24 +8,25 @@
 // video hasta que la web y las apps estén para promocionarse. Generar exige
 // escribir a mano «SI-GASTAR» en el botón, y el guion tiene que pasar `revisar`.
 //
-// ⚠️ LAS DIRECCIONES DE LA API SE ESCRIBIERON SIN PODER LEER LA DOCUMENTACIÓN
-// (desde estas sesiones heygen.com está bloqueado). Las confirma la acción
-// `docs` del workflow, que corre en GitHub, donde sí hay red. Si no cuadran,
-// se cambian aquí y en ningún otro sitio.
+// ⚠️ API v3. Leída en developers.heygen.com el 2026-12-01: la v1 y la v2
+// pasaron su fecha de cierre (31 de octubre de 2026) y HeyGen las está quitando.
+// La primera versión de este archivo usaba v2 porque se escribió sin poder leer
+// la documentación; la acción `docs` del workflow lo destapó. Si HeyGen vuelve
+// a cambiar algo, se cambia aquí y en ningún otro sitio.
 export const API = 'https://api.heygen.com'
 export const RUTAS = Object.freeze({
-  generar: '/v2/video/generate',
-  estado: '/v1/video_status.get',
-  avatares: '/v2/avatars',
-  voces: '/v2/voices',
-  cuota: '/v2/user/remaining_quota',
+  generar: '/v3/videos',                               // POST, type: 'avatar'
+  estado: '/v3/videos',                                // GET /v3/videos/{video_id}
+  avatares: '/v3/avatars/looks?ownership=public&limit=50',
+  voces: '/v3/models/audio/voices?type=public&language=es&limit=50',
+  cuenta: '/v3/users/me',                              // saldo y plan
 })
 
-// 720p para todo: se ve bien en el teléfono y no pide un plan más caro.
+// Proporción del video. HeyGen renderiza a 720p si no se pide otra cosa.
 export const FORMATOS = Object.freeze({
-  vertical: { width: 720, height: 1280 },   // reels, TikTok, historias
-  horizontal: { width: 1280, height: 720 }, // YouTube, la web
-  cuadrado: { width: 720, height: 720 },    // publicaciones de Instagram y Facebook
+  vertical: '9:16',   // reels, TikTok, historias
+  horizontal: '16:9', // YouTube, la web
+  cuadrado: '1:1',    // publicaciones de Instagram y Facebook
 })
 
 // Topes, para que un guion largo por error no se coma los créditos de un golpe.
@@ -98,21 +99,26 @@ export function revisar(guion) {
   return p
 }
 
-// Lo que se le manda a HeyGen. Una escena = un trozo del video con el mismo
-// presentador y la misma voz; así un guion largo no choca con el tope de texto.
+// Lo que se le manda a HeyGen (POST /v3/videos). En v3 un video de presentador
+// es UN guion: las escenas se juntan en párrafos, con el mismo presentador y la
+// misma voz. ⚠️ HeyGen rechaza cualquier campo que no conozca
+// (additionalProperties: false), así que aquí no se añade nada «por si acaso».
 export function cuerpoHeygen(guion) {
   const velocidad = Number(guion.velocidad) > 0 ? Number(guion.velocidad) : 1
   return {
+    type: 'avatar',
     title: guion.titulo,
-    caption: guion.subtitulos !== false,
-    dimension: { ...FORMATOS[guion.formato] },
-    video_inputs: guion.escenas.map((e) => ({
-      character: { type: 'avatar', avatar_id: guion.avatar, avatar_style: 'normal' },
-      voice: { type: 'text', input_text: e.texto.trim(), voice_id: guion.voz, speed: velocidad },
-      background: { type: 'color', value: guion.fondo || '#0b1220' },
-    })),
+    avatar_id: guion.avatar,
+    voice_id: guion.voz,
+    script: guion.escenas.map((e) => e.texto.trim()).join('\n\n'),
+    aspect_ratio: FORMATOS[guion.formato],
+    voice_settings: { speed: velocidad },
   }
 }
+
+// Clave para que, si se reintenta el mismo encargo el mismo día, HeyGen
+// devuelva el video ya pedido en vez de cobrarlo otra vez.
+export const claveUnica = (guion, fecha) => `nf-${fecha}-${guion.id}`
 
 // La palabra exacta que hay que escribir para gastar créditos. Sin ella, la
 // acción «generar» no manda nada.

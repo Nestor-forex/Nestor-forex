@@ -1,7 +1,7 @@
 // Comprobaciones de HeyGen, sin red y sin llave (2026-12-01). Solo Swing.
 import { readFileSync } from 'node:fs'
 import {
-  CONFIRMACION, FORMATOS, MAX_SEGUNDOS, cuerpoHeygen, puedeGastar, revisar, rutaVideo, segundosEstimados,
+  CONFIRMACION, FORMATOS, MAX_SEGUNDOS, RUTAS, claveUnica, cuerpoHeygen, puedeGastar, revisar, rutaVideo, segundosEstimados,
 } from './heygen/heygen.mjs'
 
 let mal = 0, bien = 0
@@ -51,11 +51,21 @@ ok(revisar(null).length === 1, 'algo que no es un guion no pasa')
 
 // 6. Lo que se le manda a HeyGen.
 { const c = cuerpoHeygen(base())
-  ok(c.video_inputs.length === 2, 'una entrada por escena')
-  ok(c.video_inputs.every((v) => v.character.avatar_id === 'av1' && v.voice.voice_id === 'vz1'), 'mismo presentador y voz en todas')
-  ok(c.dimension.width === FORMATOS.vertical.width && c.dimension.height === FORMATOS.vertical.height, 'el formato vertical llega como 720×1280')
-  ok(c.caption === true, 'subtítulos encendidos por defecto')
-  ok(JSON.stringify(c).includes('riesgo'), 'el texto llega tal cual') }
+  ok(c.type === 'avatar' && c.avatar_id === 'av1' && c.voice_id === 'vz1', 'video de presentador con su presentador y su voz')
+  ok(c.script.split('\n\n').length === 2, 'las escenas llegan como párrafos de un solo guion')
+  ok(c.aspect_ratio === '9:16', 'el formato vertical llega como 9:16')
+  ok(c.script.includes('riesgo'), 'el texto llega tal cual')
+  // HeyGen rechaza campos desconocidos: solo se mandan los que su documentación nombra.
+  const permitidos = ['type', 'title', 'avatar_id', 'voice_id', 'script', 'aspect_ratio', 'voice_settings']
+  ok(Object.keys(c).every((k) => permitidos.includes(k)), `solo campos que HeyGen conoce (${Object.keys(c).join(', ')})`) }
+
+// 6b. Solo la API v3: la v1 y la v2 cerraron el 31 de octubre de 2026.
+ok(Object.values(RUTAS).every((r) => r.startsWith('/v3/')), 'todas las direcciones son de la API v3')
+ok(claveUnica(base(), '2026-12-01') === 'nf-2026-12-01-prueba-uno' && /^[A-Za-z0-9_:.-]{1,255}$/.test(claveUnica(base(), '2026-12-01')), 'la clave que evita cobrar dos veces tiene el formato que pide HeyGen')
+
+// 6c. El log es público: «comprobar» no puede imprimir el correo de la cuenta.
+{ const cli = readFileSync(new URL('./heygen/heygen-cli.mjs', import.meta.url), 'utf8')
+  ok(!/\b(yo|data|cuenta)\??\.(email|first_name|last_name)/.test(cli) && !/JSON\.stringify\(\s*yo\s*[,)]/.test(cli), 'no imprime el correo ni el nombre del dueño de la cuenta') }
 
 // 7. No gasta sin la palabra exacta.
 ok(puedeGastar(CONFIRMACION) && !puedeGastar('si') && !puedeGastar('') && !puedeGastar(undefined), 'solo gasta con «SI-GASTAR»')

@@ -26,13 +26,29 @@ Lo revisa `app/scripts/heygen/heygen.mjs` (`revisar`) antes de gastar:
 
 ## La llave (una sola vez, cuando Néstor tenga la cuenta)
 
-1. Entrar en HeyGen → **Settings** → **API** (o «Subscriptions & API»).
-2. Copiar la llave («API token»). **No pegarla en el chat ni en un correo.**
+1. Entrar en **platform.heygen.com/api-keys** (el panel de la API de HeyGen,
+   que es distinto de la página para hacer videos a mano) y crear una llave.
+2. Copiarla. **No pegarla en el chat, ni en un correo, ni en una foto.**
 3. GitHub → repositorio **Nestor-forex** → **Settings** → **Secrets and
    variables** → **Actions** → **New repository secret**.
 4. **Name:** `HEYGEN_KEY` · **Secret:** pegar la llave · **Add secret**.
-5. Avisar a Claude, que corre «comprobar» (no gasta) para ver créditos,
-   presentadores y voces en español.
+5. Avisar a Claude, que corre «comprobar» (no genera nada) para ver el saldo,
+   los presentadores y las voces en español.
 
-⚠️ En HeyGen la API se paga **aparte** del plan de la página web. Revisar los
-precios con Claude antes de poner la tarjeta.
+⚠️ **La API se paga APARTE del plan de la página web.** Según la
+documentación de HeyGen (leída el 2026-12-01), una llave cobra de un **saldo
+prepagado en dólares** («wallet»), y los precios por operación solo se ven
+entrando en **platform.heygen.com/pricing**. Revisarlos con Claude antes de
+poner la tarjeta. La suscripción de la página web NO sirve para la API.
+
+## Lo que cambió de la API (2026-12-01)
+
+La primera versión usaba la API v2. La acción `docs` leyó la documentación y
+destapó que **la v1 y la v2 cerraron el 31 de octubre de 2026**. Todo va ahora
+por la **v3**: `POST /v3/videos` (un solo guion por video, las escenas se
+juntan en párrafos), `GET /v3/videos/{id}`, `GET /v3/avatars/looks`,
+`GET /v3/models/audio/voices` y `GET /v3/users/me`. Se quitaron el fondo de
+color y los subtítulos del guion: la v3 rechaza cualquier campo que no conozca.
+
+⚠️ `GET /v3/users/me` trae también el correo del dueño de la cuenta. Los logs
+de este repositorio son públicos, así que «comprobar» solo imprime el saldo.

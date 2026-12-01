@@ -17892,9 +17892,18 @@ campanas/                          guiones y los pasos de la llave
 `revisar`: sin nombre del bróker, sin «IA integrada», sin promesas, con aviso
 de riesgo y de 2 minutos como mucho. El video va a la rama `campanas`.
 
-⚠️ **Las direcciones de la API se escribieron sin poder leer la documentación**
-(heygen.com está bloqueado desde estas sesiones). Las confirma la acción
-`docs`, que corre en GitHub; en un PR que toque estos archivos corre sola.
+⚠️ **API v3.** La primera versión usaba v2 sin haber podido leer la
+documentación; la acción `docs` (en el PR, desde GitHub) destapó que **la v1 y
+la v2 cerraron el 31 de octubre de 2026**. Ahora: `POST /v3/videos`
+(`type: 'avatar'`, un solo `script`, `aspect_ratio`, con `Idempotency-Key`
+para no cobrar dos veces), `GET /v3/videos/{id}`, `GET /v3/avatars/looks` (el
+`id` del look es el `avatar_id`), `GET /v3/models/audio/voices` y
+`GET /v3/users/me`. La v3 rechaza campos desconocidos: no se añade nada «por
+si acaso». La llave se crea en platform.heygen.com/api-keys y cobra de un
+saldo prepagado, aparte de la suscripción web.
+
+⚠️ **`/v3/users/me` trae el correo del dueño y los logs son públicos**:
+«comprobar» solo imprime el saldo, y la prueba falla si imprime el correo.
 
 **Falta de Néstor:** crear la cuenta y la llave, y guardarla como secreto
 `HEYGEN_KEY`. Pasos en `campanas/README.md`.
