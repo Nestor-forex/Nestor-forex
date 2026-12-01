@@ -74,11 +74,12 @@ async function comprobar() {
   console.log(`\nForma de la lista de presentadores: ${forma(av).slice(0, 600)}`)
   const looks = Array.isArray(av?.data) ? av.data : []
   // Los propios primero: el avatar que la persona hizo de sí misma suele ser el que quiere.
-  const propios = looks.filter((a) => a.status), publicos = looks.filter((a) => !a.status)
+  const lp = await pedir(RUTAS.avataresPropios)
+  const propios = Array.isArray(lp?.data) ? lp.data : []
   console.log(`Presentadores PROPIOS: ${propios.length}. El «id» es lo que va en «avatar»:`)
-  for (const a of propios) console.log(`  ${a.id} · ${a.name || ''} · ${a.avatar_type || ''} · estado ${a.status}`)
-  console.log(`Presentadores de HeyGen: ${publicos.length} en esta página:`)
-  for (const a of publicos) console.log(`  ${a.id} · ${a.name || ''} · ${a.gender || ''} · ${a.avatar_type || ''}`)
+  for (const a of propios) console.log(`  ${a.id} · ${a.name || ''} · ${a.avatar_type || ''} · estado ${a.status || ''}`)
+  console.log(`Presentadores de HeyGen: ${looks.length} en esta página:`)
+  for (const a of looks) console.log(`  ${a.id} · ${a.name || ''} · ${a.gender || ''} · ${a.avatar_type || ''}`)
 
   const vo = await pedir(RUTAS.voces)
   console.log(`\nForma de la lista de voces: ${forma(vo).slice(0, 600)}`)

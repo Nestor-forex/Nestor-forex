@@ -17,9 +17,11 @@ export const API = 'https://api.heygen.com'
 export const RUTAS = Object.freeze({
   generar: '/v3/videos',                               // POST, type: 'avatar'
   estado: '/v3/videos',                                // GET /v3/videos/{video_id}
-  // Sin `ownership`: trae los presentadores de HeyGen Y los propios (el avatar
-  // que Néstor ya hizo de sí mismo es uno de los propios).
-  avatares: '/v3/avatars/looks?limit=50',
+  // Se piden POR SEPARADO: sin `ownership` la lista mezcla los dos y los públicos
+  // llevan `status` igual que los propios, así que no se pueden distinguir, y la
+  // primera página de 50 se llena de públicos sin llegar al avatar de Néstor.
+  avatares: '/v3/avatars/looks?ownership=public&limit=50',
+  avataresPropios: '/v3/avatars/looks?ownership=private&limit=50',
   voces: '/v3/models/audio/voices?type=public&language=es&limit=50',
   vocesPropias: '/v3/models/audio/voices?type=private&limit=50',
   cuenta: '/v3/users/me',                              // saldo y plan
