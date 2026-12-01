@@ -73,14 +73,24 @@ async function comprobar() {
   const av = await pedir(RUTAS.avatares)
   console.log(`\nForma de la lista de presentadores: ${forma(av).slice(0, 600)}`)
   const looks = Array.isArray(av?.data) ? av.data : []
-  console.log(`Presentadores (looks públicos): ${looks.length} en esta página. El «id» es lo que va en «avatar»:`)
-  for (const a of looks) console.log(`  ${a.id} · ${a.name || ''} · ${a.gender || ''} · ${a.avatar_type || ''}`)
+  // Los propios primero: el avatar que la persona hizo de sí misma suele ser el que quiere.
+  const propios = looks.filter((a) => a.status), publicos = looks.filter((a) => !a.status)
+  console.log(`Presentadores PROPIOS: ${propios.length}. El «id» es lo que va en «avatar»:`)
+  for (const a of propios) console.log(`  ${a.id} · ${a.name || ''} · ${a.avatar_type || ''} · estado ${a.status}`)
+  console.log(`Presentadores de HeyGen: ${publicos.length} en esta página:`)
+  for (const a of publicos) console.log(`  ${a.id} · ${a.name || ''} · ${a.gender || ''} · ${a.avatar_type || ''}`)
 
   const vo = await pedir(RUTAS.voces)
   console.log(`\nForma de la lista de voces: ${forma(vo).slice(0, 600)}`)
   const voces = Array.isArray(vo?.data) ? vo.data : []
   console.log(`Voces públicas en español: ${voces.length} en esta página. El «voice_id» es lo que va en «voz»:`)
   for (const v of voces) console.log(`  ${v.voice_id} · ${v.name || ''} · ${v.gender || ''} · ${v.language || ''}`)
+
+  // Las voces propias (si alguna vez se clonó la voz de la persona).
+  const vp = await pedir(RUTAS.vocesPropias)
+  const propias = Array.isArray(vp?.data) ? vp.data : []
+  console.log(`\nVoces PROPIAS: ${propias.length}`)
+  for (const v of propias) console.log(`  ${v.voice_id} · ${v.name || ''} · ${v.language || ''} · ${v.status || ''}`)
 }
 
 function leerGuion() {
