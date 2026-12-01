@@ -1,0 +1,15 @@
+{
+  "id": "ejemplo-presentacion",
+  "titulo": "Nestor Forex: información para decidir con calma",
+  "formato": "vertical",
+  "avatar": "PONER-AQUI-EL-CODIGO-DEL-PRESENTADOR",
+  "voz": "PONER-AQUI-EL-CODIGO-DE-LA-VOZ",
+  "velocidad": 1,
+  "fondo": "#0b1220",
+  "subtitulos": true,
+  "escenas": [
+    { "texto": "¿Te pasa que abres los gráficos y no sabes por dónde empezar? Nestor Forex te ordena el mercado cada día: qué divisas están fuertes, qué noticias vienen y cuánto cuesta abrir una operación." },
+    { "texto": "No te vendemos señales para copiar. Te damos la información en un solo sitio, con un curso para entenderla, y tú decides." },
+    { "texto": "Operar en Forex tiene riesgo y puedes perder tu dinero. Esto es información y formación, no asesoría financiera." }
+  ]
+}

@@ -1,0 +1,80 @@
+# Videos con presentador para las campañas, con HeyGen (2026-12-01). Solo Swing.
+#
+# Néstor lo pidió listo PERO SIN GASTAR: no se genera ningún video hasta que la
+# web y las apps estén para promocionarse. Por eso:
+#   · «docs», «comprobar» y «ensayo» no gastan créditos;
+#   · «generar» solo gasta si en «confirmo» se escribe exactamente SI-GASTAR,
+#     y solo con un guion que pase la revisión (heygen.mjs → revisar).
+# El video terminado va a la rama `campanas` (carpeta videos/), nunca a main.
+# La llave es el secreto HEYGEN_KEY; nunca va escrita aquí.
+#
+# En un pull request que toque estos archivos solo corren las comprobaciones y
+# la lectura de la documentación (sin llave, sin gasto).
+name: Videos con HeyGen
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: 'docs (leer documentación) · comprobar (créditos, presentadores y voces) · ensayo (revisar un guion) · generar (GASTA créditos)'
+        type: choice
+        options: [docs, comprobar, ensayo, generar]
+        default: comprobar
+      guion:
+        description: 'Ruta del guion (solo ensayo y generar)'
+        type: string
+        default: 'campanas/guiones/ejemplo.json'
+      confirmo:
+        description: 'Solo para generar: escribe SI-GASTAR'
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - 'app/scripts/heygen/**'
+      - 'app/scripts/prueba-heygen.mjs'
+      - 'campanas/**'
+      - '.github/workflows/heygen.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heygen
+  cancel-in-progress: false
+
+jobs:
+  heygen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Comprobaciones (sin red)
+        run: node app/scripts/prueba-heygen.mjs
+      - name: Leer la documentación de HeyGen (sin llave)
+        if: github.event_name == 'pull_request' || inputs.accion == 'docs'
+        run: node app/scripts/heygen/heygen-cli.mjs docs
+      - name: Acción pedida
+        if: github.event_name == 'workflow_dispatch' && inputs.accion != 'docs'
+        env:
+          HEYGEN_KEY: ${{ secrets.HEYGEN_KEY }}
+          GUION: ${{ inputs.guion }}
+          CONFIRMO: ${{ inputs.confirmo }}
+        run: node app/scripts/heygen/heygen-cli.mjs "${{ inputs.accion }}"
+      - name: Guardar el video en la rama campanas
+        if: github.event_name == 'workflow_dispatch' && inputs.accion == 'generar'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv salida /tmp/salida
+          if git ls-remote --exit-code --heads origin campanas >/dev/null; then
+            git fetch -q origin campanas && git checkout -q campanas
+          else
+            git checkout -q --orphan campanas && git rm -rq --cached . && git clean -fdq
+          fi
+          mkdir -p videos && cp -r /tmp/salida/videos/. videos/
+          git add videos
+          git commit -m "Video de campaña: ${{ inputs.guion }}"
+          git push origin campanas

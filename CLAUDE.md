@@ -17871,3 +17871,30 @@ dos apps, y m10-2 en Intradía (20 frases nuevas, ~1.700 caracteres de Google).
 
 📌 **Para comprobar la voz de un video, medirla, no suponerla**: una pista de
 audio que existe puede estar en silencio entero (−91 dB de media).
+
+---
+
+# HeyGen, listo y sin gastar (2026-12-01). Solo Swing
+
+Néstor: «quiero que ya la tengamos lista para que cuando queramos o podamos tú
+ya puedas hacer el trabajo directamente», pero **sin generar ningún video hasta
+que la web y las apps estén listas para promocionarse**.
+
+```
+app/scripts/heygen/heygen.mjs      revisar el guion y armar el pedido (sin red)
+app/scripts/heygen/heygen-cli.mjs  docs · comprobar · ensayo · generar
+app/scripts/prueba-heygen.mjs      comprobaciones sin red
+.github/workflows/heygen.yml       «Videos con HeyGen», solo a mano
+campanas/                          guiones y los pasos de la llave
+```
+
+⚠️ **«generar» solo gasta escribiendo `SI-GASTAR`** y con un guion que pase
+`revisar`: sin nombre del bróker, sin «IA integrada», sin promesas, con aviso
+de riesgo y de 2 minutos como mucho. El video va a la rama `campanas`.
+
+⚠️ **Las direcciones de la API se escribieron sin poder leer la documentación**
+(heygen.com está bloqueado desde estas sesiones). Las confirma la acción
+`docs`, que corre en GitHub; en un PR que toque estos archivos corre sola.
+
+**Falta de Néstor:** crear la cuenta y la llave, y guardarla como secreto
+`HEYGEN_KEY`. Pasos en `campanas/README.md`.
