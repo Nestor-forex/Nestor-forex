@@ -17871,3 +17871,39 @@ dos apps, y m10-2 en Intradía (20 frases nuevas, ~1.700 caracteres de Google).
 
 📌 **Para comprobar la voz de un video, medirla, no suponerla**: una pista de
 audio que existe puede estar en silencio entero (−91 dB de media).
+
+---
+
+# HeyGen, listo y sin gastar (2026-12-01). Solo Swing
+
+Néstor: «quiero que ya la tengamos lista para que cuando queramos o podamos tú
+ya puedas hacer el trabajo directamente», pero **sin generar ningún video hasta
+que la web y las apps estén listas para promocionarse**.
+
+```
+app/scripts/heygen/heygen.mjs      revisar el guion y armar el pedido (sin red)
+app/scripts/heygen/heygen-cli.mjs  docs · comprobar · ensayo · generar
+app/scripts/prueba-heygen.mjs      comprobaciones sin red
+.github/workflows/heygen.yml       «Videos con HeyGen», solo a mano
+campanas/                          guiones y los pasos de la llave
+```
+
+⚠️ **«generar» solo gasta escribiendo `SI-GASTAR`** y con un guion que pase
+`revisar`: sin nombre del bróker, sin «IA integrada», sin promesas, con aviso
+de riesgo y de 2 minutos como mucho. El video va a la rama `campanas`.
+
+⚠️ **API v3.** La primera versión usaba v2 sin haber podido leer la
+documentación; la acción `docs` (en el PR, desde GitHub) destapó que **la v1 y
+la v2 cerraron el 31 de octubre de 2026**. Ahora: `POST /v3/videos`
+(`type: 'avatar'`, un solo `script`, `aspect_ratio`, con `Idempotency-Key`
+para no cobrar dos veces), `GET /v3/videos/{id}`, `GET /v3/avatars/looks` (el
+`id` del look es el `avatar_id`), `GET /v3/models/audio/voices` y
+`GET /v3/users/me`. La v3 rechaza campos desconocidos: no se añade nada «por
+si acaso». La llave se crea en platform.heygen.com/api-keys y cobra de un
+saldo prepagado, aparte de la suscripción web.
+
+⚠️ **`/v3/users/me` trae el correo del dueño y los logs son públicos**:
+«comprobar» solo imprime el saldo, y la prueba falla si imprime el correo.
+
+**Falta de Néstor:** crear la cuenta y la llave, y guardarla como secreto
+`HEYGEN_KEY`. Pasos en `campanas/README.md`.
