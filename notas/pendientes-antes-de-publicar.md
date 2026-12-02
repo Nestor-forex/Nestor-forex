@@ -75,8 +75,10 @@ por lección y por herramienta en CADA app (60 en Swing, 57 en Intradía), y
 todos con la voz Studio-B que eligió Néstor. Si se añade una herramienta o una
 lección nueva, lleva su video con voz.
 
-Falta:
-- El recorrido guiado dentro de la app la primera vez que alguien entra.
+✅ **El recorrido de bienvenida, hecho (2026-12-02)** en las dos apps: seis
+pantallas la primera vez (qué es la app, que nada es una señal, las pestañas,
+el perfil de riesgo, el Paso a paso y el curso). Se vuelve a ver desde el
+curso.
 
 ## 6. La página web de venta (landing) — va la última
 
