@@ -17920,7 +17920,7 @@ src/components/Recorrido.jsx    la ventana encima de todo                 GEMELO
 scripts/prueba-recorrido.mjs    comprobaciones sin internet               GEMELO
 ```
 
-Son **161 gemelos**. Seis pantallas, la primera vez en cada aparato: qué es la
+Son **158 gemelos**. Seis pantallas, la primera vez en cada aparato: qué es la
 app, **que nada es una señal** (segunda, antes de enseñar ninguna pestaña), las
 pestañas, el perfil de riesgo, el Paso a paso y el curso. Al final lleva al
 perfil, al Paso a paso o al curso; ninguno elige par ni dirección. Desde el
