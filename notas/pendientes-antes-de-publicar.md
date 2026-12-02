@@ -36,6 +36,18 @@ lo que se protege es el CONTENIDO.
   conducir. Alibaba responde en máximo 3 días hábiles, por correo. Hasta que
   la aprueben no se activa Model Studio ni se crean llaves: la vez pasada, sin
   verificar, todo lo de pago daba 403.
+- ❌ **Rechazada el 2026-12-01**: el extracto de la tarjeta (ARQ) no traía el
+  número de la tarjeta. La tarjeta registrada sí está bien (cobro de prueba de
+  1 USD el 20 de noviembre, devuelto), pero ARQ no da un documento con el
+  número y el cobro juntos. Néstor le preguntó al soporte de Alibaba si
+  aceptan dos capturas; si no, se agrega la tarjeta de Bancolombia y se usa su
+  extracto. Nunca mandar extractos al chat.
+- Otra IA le pasó el «Token Plan» de Alibaba (precio fijo desde ~3 USD al
+  mes, con Qwen4-Max, DeepSeek, GLM y Wan). Antes de usarlo: comprobarlo en
+  la página oficial, leer si deja que una APP lo use para sus clientes (son
+  planes para herramientas de programación) y si el plan personal entrena con
+  los datos. No salta la verificación de identidad.
+- `QWEN_KEY` de GitHub es de la cuenta vieja (cerrada): habrá que cambiarla.
 - Después: Model Studio en Singapur, Budgets 5 USD al mes (nivel Account),
   mirar si existe Qwen4-Max (nombre y precio), y solo entonces las llaves.
 - Dos llaves separadas: `QWEN_KEY` en GitHub (sonda) y otra en Cloudflare
@@ -123,9 +135,32 @@ Y lo demás:
 Firebase, Gmail y la cuenta nueva de Qwen; topes de presupuesto; registro de
 derechos de autor.
 
+📌 **Néstor (2026-12-02): «dejemos esto para último… por ahora no tenemos
+suscriptores y solamente tú y yo vemos la plataforma».** Se le explicó y queda
+para antes de publicar, junto con la caja fuerte:
+
+- **Segundo factor también en HeyGen** (y en Alibaba, arriba).
+- **Alerta de presupuesto en Google/Firebase**: el plan ya es de pago por el
+  precio al segundo, y muchas lecturas o registros falsos subirían la factura.
+- **Los suscriptores:** añadir **«Entrar con Google»** (sin contraseña nueva;
+  los protege el segundo factor de Google) y **confirmar el correo** antes de
+  aprobar. El segundo factor dentro de la app cuesta dinero (SMS): solo si él
+  lo pide.
+- ⚠️ **La cuenta de administrador de la app** se reconoce por el correo: quien
+  entre con ese correo y su contraseña aprueba y retira miembros. Contraseña
+  larga y única, o mejor «Entrar con Google».
+- **Una revisión de seguridad completa de las dos apps** antes de elegir A o
+  B, y decidir con ella si se cierran los repositorios (las apps leen hoy sus
+  datos de los repositorios públicos: cerrarlos va con la opción B, y GitHub
+  cobra por publicar páginas desde repositorios privados; mirar el precio).
+- Lo que ya protege hoy: cada persona solo ve lo suyo, nadie entra sin
+  aprobación, las llaves viven como secretos y la app nunca pide datos del
+  bróker.
+
 ## 11. Fechas que vencen solas
 
-- **La llave de GitHub del puente de MT5 vence el 2027-11-17**: ese día el
-  puente deja de publicar en silencio.
+- **La llave de GitHub del puente de MT5 vence el 2027-12-01** (la de antes,
+  del 2027-11-17, se cambió el 2026-11-30): ese día el puente deja de
+  publicar en silencio. Hay un recordatorio programado para el 2027-11-10.
 - El token del reloj de Cloudflare también caduca: lo canta `puntualidad.yml`
   en rojo.
