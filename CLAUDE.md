@@ -17907,3 +17907,43 @@ saldo prepagado, aparte de la suscripción web.
 
 **Falta de Néstor:** crear la cuenta y la llave, y guardarla como secreto
 `HEYGEN_KEY`. Pasos en `campanas/README.md`.
+
+---
+
+# El recorrido de bienvenida y la cabecera de 390 px (2026-12-02). En las dos apps
+
+Lo único que faltaba del punto del curso. Néstor dijo «arranca con el 1 y el 2».
+
+```
+src/lib/recorrido.js            pasos, pestañas, destinos y lo guardado   GEMELO
+src/components/Recorrido.jsx    la ventana encima de todo                 GEMELO
+scripts/prueba-recorrido.mjs    comprobaciones sin internet               GEMELO
+```
+
+Son **161 gemelos**. Seis pantallas, la primera vez en cada aparato: qué es la
+app, **que nada es una señal** (segunda, antes de enseñar ninguna pestaña), las
+pestañas, el perfil de riesgo, el Paso a paso y el curso. Al final lleva al
+perfil, al Paso a paso o al curso; ninguno elige par ni dirección. Desde el
+curso se vuelve a ver («Ver otra vez la bienvenida»).
+
+- **El 150 se lee** de `OPS_PARA_CREER` (`sombra.js`) y **los nombres de las
+  pestañas se leen** de `nav.*`, el mismo texto de la barra de abajo.
+- **Ante la duda se enseña**: si el teléfono no deja leer lo guardado
+  (`clave('recorrido_visto')`), sale otra vez.
+- Solo para quien está **aprobado**.
+- Los botones van en el color de la marca, no en verde (el verde es dinero).
+- ⚠️ `banco.mjs` (los videos) lo marca como visto: si no, taparía la pantalla en
+  todos los videos. `abrir()` tiene `conRecorrido` para verlo, e `idioma` para
+  grabar en otro idioma.
+
+## La cabecera
+
+Con un correo largo, el bloque del nombre no podía encogerse y empujaba el
+botón «Salir» fuera de la pantalla en 390 px. Ahora tiene `minWidth: 0`, el
+correo se recorta con puntos suspensivos y el nombre baja de línea (cortado
+decía «NESTOR FOR…»). Medido en el navegador: «Salir» termina en 372 px de 390,
+sin desplazamiento lateral, en las dos apps y en árabe.
+
+📌 La primera comprobación de la cabecera **no mordía**: buscaba `minWidth: 0`
+y el comentario que lo explica ya lo contenía. Ahora mira el código sin
+comentarios. Es «contar apariciones no es leer», otra vez.
