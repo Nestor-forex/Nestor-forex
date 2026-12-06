@@ -1,6 +1,7 @@
 import { useIdioma } from '../lib/i18n'
 import TarjetaPlegable from './TarjetaPlegable'
 import Explica from './Explica'
+import { datosCot } from '../lib/qwen'
 import { diasDelDato, divisasOrdenadas, esIndice } from '../lib/cot'
 import { useCot } from '../lib/useCot'
 
@@ -264,7 +265,7 @@ function Fila({ d, t, p, fecha }) {
       {/* «¿Qué significa?». Mismo criterio que el resto de la tarjeta: dice
           cómo están posicionados los grandes y qué NO quiere decir eso, nunca
           qué hacer. */}
-      <Explica>
+      <Explica qwen={datosCot(d, { percentil: p?.pct })}>
         <p style={{ margin: 0 }}>
           {pct === 0
             ? t('explica.cot.igualados', { divisa: d.divisa })

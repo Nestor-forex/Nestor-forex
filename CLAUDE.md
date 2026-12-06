@@ -18069,3 +18069,65 @@ por eso el tope de 5 consultas.
   Paddle por escrito.**
 - ⚠️ **Falta la medición**: dónde se anotan las opiniones y quién las resuelve.
   Va con la pantalla de Qwen.
+
+---
+
+# Los botones de Qwen, en las dos apps (2026-12-06)
+
+Néstor montó el puente en Cloudflare ese mismo día (`nf-qwen.nesdian2204.workers.dev`,
+detalle en `puente-qwen/README.md` §B) y dio el «dale». **No cambia ninguna
+señal.**
+
+```
+src/lib/qwen.js                hablar con el puente y decidir qué se enseña   GEMELO
+src/lib/qwenValidar.js         las reglas (las mismas de la sonda)            GEMELO (era solo Swing)
+src/lib/useQwen.js             el estado de cada botón                         GEMELO
+src/components/BotonQwen.jsx   «Explícamelo con Qwen»                          GEMELO
+src/components/RespuestaQwen.jsx  la respuesta, rotulada                       GEMELO
+src/components/QwenAnalizador.jsx  escenarios + pregunta libre                 GEMELO
+scripts/prueba-qwen-app.mjs    comprobaciones sin internet                    GEMELO
+```
+
+Son **165 gemelos**. «Explícamelo» va dentro de «¿Qué significa?» del
+calendario, las tasas (por par y por divisa) y el COT, **debajo** de la
+explicación de la app (que es gratis), y debajo de cada noticia de los bancos
+centrales. En el Analizador, antes del laboratorio: «Analizar con Qwen» (Prompt
+2, todas las herramientas, sin dirección) y «Pregúntale a Qwen».
+
+## Las decisiones que no hay que ablandar
+
+⚠️ **LO QUE CONTESTA QWEN SE COMPRUEBA ANTES DE ENSEÑARLO**, con las mismas
+reglas de la sonda. Si rompe una grave —en una explicación, decir hacia dónde
+irá el precio o cambiar lo previsto; en la libre, recomendar sin el rótulo o
+rótulo sin la línea medible; en el análisis, un nivel que no está en los datos,
+dos escenarios del mismo lado o elegir fuera de `opinion_ia`— **no se enseña**,
+y se dice que la consulta se gastó. Una opinión mal hecha en el análisis se
+quita y los escenarios se enseñan.
+
+⚠️ **LOS DATOS DE «EXPLÍCAMELO» NO LLEVAN NADA TRADUCIDO NI DE LA PERSONA.**
+Son la llave de la caja del puente: con el nombre traducido del banco dentro,
+cada explicación se pagaría trece veces. La prueba mira que ninguna llamada
+`qwen={…}` lleve un `t(`. (La primera versión de la tasa llevaba el banco
+traducido: se quitó antes de commitear.)
+
+⚠️ **LA APP PONE SIEMPRE SU AVISO, traducido**, y quita el de Qwen (en
+español) para que no salga dos veces. La opinión va en su caja con el rótulo
+delante. Qwen contesta en español: su texto va con `lang="es"` y `dir="ltr"`.
+
+⚠️ **EL ANÁLISIS NO MANDA EL DIARIO** de la persona (`HERRAMIENTAS_FUERA_DE_QWEN`).
+Sí manda el perfil y la forma de operar. Y le dice que H4 (y en Intradía D1)
+**no existe**, en vez de rellenarlo.
+
+⚠️ **`qwen.js` copia del puente** `AVISO_FINAL`, `AVISO_CORTO`,
+`ROTULO_OPINION`, `MAX_PREGUNTA` y `LIMITE_DIARIO` (Intradía no puede importar
+el puente). `prueba-qwen.mjs` de Swing falla si se separan.
+
+## Lo que falta
+
+- **La medición de las opiniones**: hoy se enseñan rotuladas y no se anotan.
+- Comprobarlo con una pregunta real desde la app publicada.
+- Qwen no tiene internet todavía; la pantalla lo dice.
+
+📌 En árabe salieron tres cosas que solo se vieron en la captura: «الدخول»
+detrás del número (se aisló con `<bdi>`), el contador «1000 / 15» al revés y el
+cuadro de la pregunta con los signos `¿?` invertidos (`dir="auto"`).

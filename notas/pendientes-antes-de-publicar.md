@@ -72,10 +72,16 @@ lo que se protege es el CONTENIDO.
   (rotulada «sin medir: no es una señal de la app») entra en su prohibición de
   vender «trading signals». Sin su respuesta, no se cobra con esa función
   encendida.
-- **Falta construir la medición de las opiniones** (dónde se anotan y quién las
-  resuelve), con la pantalla de Qwen.
-- **Falta:** montar el puente en Cloudflare (Néstor, `puente-qwen/README.md` §B)
-  y los botones y la pantalla de Qwen en las dos apps.
+- ✅ **El puente está montado** en Cloudflare (Néstor, 2026-12-06):
+  `nf-qwen.nesdian2204.workers.dev`, con el contador `CUENTAS` y el secreto
+  `OPENROUTER_KEY` (llave «puente-cloudflare», 3 USD/mes, reinicio mensual).
+- ✅ **Los botones están en las dos apps** (2026-12-06): «Explícamelo con Qwen»
+  en el calendario, las tasas, el COT y cada noticia; «Analizar con Qwen» (dos
+  escenarios) y «Pregúntale a Qwen» en el Analizador.
+- **Falta la medición de las opiniones** (dónde se anotan y quién las resuelve).
+  Hoy se ENSEÑAN rotuladas, pero no se miden todavía.
+- **Falta comprobarlo de verdad** con una pregunta real desde la app publicada.
+- Qwen todavía **no tiene internet**: se le dice a la persona.
 
 ## 3. «IA integrada» en la web
 

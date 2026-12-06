@@ -75,10 +75,21 @@ que el modelo no está disponible con la configuración de privacidad.
 
 ---
 
-## B · El puente en Cloudflare (cuando la app lo use)
+## B · El puente en Cloudflare — MONTADO el 2026-12-06
 
-Esto **todavía no hace falta**: el puente se monta cuando la app tenga el botón
-«Explícamelo con Qwen». Queda escrito para entonces.
+Néstor lo montó el 2026-12-06: Worker **`nf-qwen`** en
+`https://nf-qwen.nesdian2204.workers.dev` (contesta `{"ok":true,"version":"…"}`),
+con el KV `nf-qwen-cuentas` conectado como `CUENTAS` y el secreto
+`OPENROUTER_KEY` (llave «puente-cloudflare», 3 USD al mes con reinicio mensual y
+sin caducidad). La app lo llama desde `app/src/lib/qwen.js` (`URL_PUENTE`).
+
+📌 Lo que la interfaz de Cloudflare enseña distinto de lo de abajo: el botón se
+llama «Create application» → «Start with Hello World!»; la variable se añade con
+«+ Add variable» y una casilla «Secret»; en OpenRouter, «Restablecer límite»
+puede seguir diciendo «N/A» aunque «Mensual» esté marcado (manda el texto de
+debajo del límite).
+
+Los pasos, por si hay que volver a hacerlo:
 
 1. Cloudflare → **Workers & Pages** → **Create** → **Create Worker** →
    nombre **`nf-qwen`** → **Deploy**.
