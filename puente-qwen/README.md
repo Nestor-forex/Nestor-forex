@@ -40,7 +40,7 @@ OpenRouter y se pega directamente en GitHub o en Cloudflare, y nada más.
   - `pruebas-github`: tope de 2 dólares al mes, vence en un año. Guardada como
     secreto `OPENROUTER_KEY` en GitHub.
   - La que OpenRouter creó sola al abrir la cuenta (tope de 100 dólares, sin
-    nombre) **hay que borrarla**: no se usa.
+    nombre): **borrada por Néstor el 2026-12-06**.
   - La del puente (`puente-cloudflare`) todavía no existe: se crea cuando la
     app tenga el botón.
 
@@ -96,6 +96,11 @@ Esto **todavía no hace falta**: el puente se monta cuando la app tenga el botó
    Tiene que contestar `{"ok":true,"version":"…"}`. Si contesta otra cosa,
    mándame captura.
 
+⚠️ **El contador (KV) gratis aguanta unas 1.000 escrituras al día**, y cada
+consulta que cuenta escribe dos veces. Con el techo de 400 consultas al día se
+podría llegar. Si algún día el puente contesta «interno» con muchos
+suscriptores, es eso: el plan de pago de Workers (5 dólares al mes) lo sube.
+
 ⚠️ **Igual que el reloj:** el Worker vive pegado en Cloudflare. Si
 `worker.js` cambia en el repositorio, **no cambia allí solo**: hay que volver a
 pegarlo.
@@ -103,10 +108,25 @@ pegarlo.
 ### Lo que el puente hace solo
 
 - Solo atiende a quien tiene sesión en la app **y** está **aprobado**.
-- **5 consultas al día** por persona (el administrador, 50), contadas en la hora
-  de Colombia. Si Qwen falla, la consulta se devuelve.
+- **5 consultas al día** por suscriptor, contadas en la hora de Colombia. El
+  **administrador no tiene límite** (Néstor, 2026-12-06). Si Qwen falla, la
+  consulta se devuelve.
+- **La caja de explicaciones:** la explicación de una noticia, de una tasa o de
+  una fila del COT es la misma para todos. La primera persona que la pide gasta
+  una consulta; a las demás se les entrega guardada (30 días) y **no les
+  cuenta**. Lo eligió Néstor el 2026-12-06.
+- **Cinco tareas:** `explica` (el botón «Explícamelo»), `libre` (la pregunta que
+  quiera la persona, hasta 1.000 letras), `escenarios` (el análisis completo con
+  todas las herramientas y dos escenarios opuestos), `audita` (Prompt 4) y
+  `sentimiento` (Prompt 3).
+- **La opinión de la IA, rotulada y medida** (Néstor, 2026-12-06): en el
+  análisis, Qwen dice cuál de los dos escenarios ve más probable, pero solo en
+  `opinion_ia`. En la consulta libre puede opinar sobre la dirección si se lo
+  piden. Las dos van siempre con el rótulo «Opinión de la IA, sin medir: no es
+  una señal de la app». En la libre, el puente devuelve la opinión aparte
+  (`opinion: { par, lado }`) para que la app la anote y la mida a la vista.
 - Un techo de **400 consultas al día para toda la cuenta**, por si algo se pone
   a repetir.
 - Solo deja llamarlo desde la app publicada (`nestor-forex.github.io`).
 - Las instrucciones de Qwen salen del puente, nunca del teléfono: nadie puede
-  quitarle a Qwen la regla de no decir «compra» ni «vende».
+  quitarle a Qwen sus reglas desde la app (el rótulo de la opinión incluido).

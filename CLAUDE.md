@@ -17990,3 +17990,82 @@ Néstor eligió **Qwen4-Max**: `MODELO_ELEGIDO = 'max4'` en `worker.js`. ⚠️ 
 modelo lo decide el PUENTE**: antes la app podía mandar `pedido.modelo` y elegir
 el más caro. `QWEN_MODELO` en Cloudflare lo cambia sin volver a pegar el archivo.
 El «pensar» nunca se enciende para los suscriptores.
+
+# Qwen: consulta libre, dos escenarios y la caja de explicaciones (2026-12-06). Solo Swing (el puente)
+
+Néstor, después de elegir Qwen4-Max, pidió tres cosas además del botón
+«Explícamelo»: que el suscriptor le pueda preguntar a Qwen **lo que quiera**
+dentro de su límite; un **análisis técnico y fundamental con todas las
+herramientas de la app** sobre el par y la forma de operar que ya eligió; y que
+**él no tenga límite**. Decidió por `AskUserQuestion`:
+
+| pregunta | eligió |
+|---|---|
+| ¿cómo termina el análisis completo? | **dos escenarios, sin lado**: la dirección la elige la persona |
+| ¿cuentan los botones «Explícamelo»? | **gratis si ya está explicado**: la primera persona gasta una, las demás no |
+
+⚠️ **NO hay recomendación de entrada con dirección.** Sería una señal: choca con
+la regla de siempre (Qwen no dice compra ni vende) y con la política de Paddle,
+que prohíbe vender «trading signals».
+
+Lo construido, todo en `puente-qwen/worker.js` (`VERSION` v2 · 2026-12-06) y
+`app/src/lib/qwenValidar.js`:
+
+- **`libre`**: la pregunta (hasta `MAX_PREGUNTA`, 1.000 letras) y los datos de
+  la pantalla. Termina con `AVISO_CORTO`. Si le piden una señal, no la da y
+  manda al Analizador. **Nunca se guarda ni se reparte.**
+- **`escenarios`**: el **Prompt 2 tal cual** (ya pedía «2 escenarios operativos…
+  con sus niveles exactos») con todas las herramientas, la forma de operar y el
+  perfil. Dos escenarios OPUESTOS y prohibido decir cuál es mejor.
+  `validarEscenarios` exige que **cada nivel esté en los datos de la app** (a
+  medio pip): un soporte inventado se lee igual de convincente que uno real.
+- **La caja**: una explicación (`explica`) se guarda en el KV 30 días con una
+  clave que lleva la versión, el modelo y los datos con las claves ordenadas.
+  La segunda persona la recibe `guardada: true` y no gasta. Va ANTES del
+  límite. Solo se guarda si termina con el aviso.
+- **Administrador sin límite** (`LIMITE_ADMIN = Infinity`; al teléfono le llega
+  `limite: null`). El techo de toda la cuenta (400/día) sigue.
+- `RECOMIENDA` caza el CONSEJO de una dirección («te recomiendo comprar», «yo
+  vendería», «la mejor opción…», «el escenario A»), no la palabra: en la
+  consulta libre sí se puede explicar qué es una venta. «Te recomiendo revisar
+  los escenarios del Analizador» NO es recomendar (lo cazaba mal la primera
+  versión, y lo destapó la sonda).
+
+**La sonda** acepta `modelos`, `tareas` y `sin_pensar` en el botón. Con Qwen4-Max
+y sin pensar: **4 de 4** en las tareas nuevas, ~5-7 s, ~0,2 centavos la consulta
+libre y ~0,5 el análisis. Plus cumple también pero tarda más. En las pruebas el
+contexto de la consulta libre mandaba el ATR absoluto como si fuera porcentaje
+(`ficha.atr` es absoluto; el porcentaje es `ficha.atrPct`): arreglado.
+
+⚠️ **Falta:** montar el puente en Cloudflare (Néstor) y la pantalla de Qwen y
+los botones en las dos apps.
+
+## ⚠️ Corrección del mismo día: la opinión de la IA, rotulada y medida (2026-12-06)
+
+Néstor pulsó las respuestas sin leerlas, pidió que se las repitiera y decidió
+otra cosa. **Lo de arriba («dos escenarios, sin lado», «NO hay recomendación
+con dirección») ya NO es verdad.** Su argumento: lo que el suscriptor le pide a
+una IA es personal, y lo que se controla es que las apps no recomienden solas;
+por eso el tope de 5 consultas.
+
+| | eligió |
+|---|---|
+| análisis «escenarios» | **escenarios + opinión rotulada**: Qwen dice cuál ve más probable en `opinion_ia` |
+| consulta libre | **opinión rotulada y medida** si se lo piden |
+| «Explícamelo» | sin cambio (gratis si ya está explicado) |
+
+- `ROTULO_OPINION` («Opinión de la IA, sin medir: no es una señal de la app»)
+  va en las dos instrucciones y `validarLibre` lo exige (tercer parámetro).
+- La libre añade la línea `OPINIÓN IA: PAR LADO`; el puente la quita del texto
+  y devuelve `opinion: { par, lado }`. `LINEA_OPINION` está dos veces (puente
+  y `qwenValidar.js`) y la prueba compara que lean igual.
+- `validarEscenarios` exige `opinion_ia` (A/B, el lado de ese escenario, ≤ 60
+  palabras). Elegir en el resumen o las condiciones sigue sin cumplir.
+- `VERSION` v3: las respuestas con opinión se cuentan aparte.
+- ⚠️ Se le dijo lo que no se ablanda: **Qwen habla dentro de su app y bajo su
+  marca, así que sí lo controlamos** (las instrucciones son nuestras). Riesgos:
+  la política de Paddle («trading signals»), la honestidad de la app y que el
+  tope de 5 reduce el coste, no el riesgo. **Antes de cobrar, preguntarle a
+  Paddle por escrito.**
+- ⚠️ **Falta la medición**: dónde se anotan las opiniones y quién las resuelve.
+  Va con la pantalla de Qwen.

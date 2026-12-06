@@ -59,6 +59,24 @@ lo que se protege es el CONTENIDO.
 - Medición de Qwen a la vista, con todos los pares.
 - Todo lo que dijo Néstor está en `notas/qwen-conversacion.md`.
 
+### Lo de Qwen, al día del 2026-12-06
+
+- **Va por OpenRouter** (Alibaba rechazó la cuenta dos veces). Modelo:
+  **Qwen4-Max**. La cuenta de **Alibaba ya no hace falta**: quitarle la tarjeta
+  y cerrarla (no vale la pena ponerle la verificación en dos pasos).
+- **El puente ya tiene** (en el repositorio, sin montar en Cloudflare): la
+  consulta libre, el análisis con dos escenarios (Prompt 2), la opinión de la IA
+  rotulada y medible, la caja de explicaciones (una explicación ya hecha no
+  cuenta) y el administrador sin límite.
+- ⚠️ **Antes de cobrar, preguntar a Paddle por escrito** si la opinión de la IA
+  (rotulada «sin medir: no es una señal de la app») entra en su prohibición de
+  vender «trading signals». Sin su respuesta, no se cobra con esa función
+  encendida.
+- **Falta construir la medición de las opiniones** (dónde se anotan y quién las
+  resuelve), con la pantalla de Qwen.
+- **Falta:** montar el puente en Cloudflare (Néstor, `puente-qwen/README.md` §B)
+  y los botones y la pantalla de Qwen en las dos apps.
+
 ## 3. «IA integrada» en la web
 
 Solo como vista previa interna. **La web no se publica con ese sello si Qwen

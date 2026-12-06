@@ -29,6 +29,29 @@ export const MAX_PALABRAS_EXPLICA = 140
 // frontera nunca se cumpliría. La prueba lo comprueba con «subirá» y «bajarán».
 export const DIRECCION = /\bcompr|\bvend|alcista|bajista|fortalec|debilit|subir[áa]|bajar[áa]|se aprecia|se deprecia|apreciar[áa]|depreciar[áa]/i
 
+// Recomendar una dirección (2026-12-06). En la consulta libre y en el análisis
+// SÍ pueden salir «comprar» y «vender» —la persona pregunta qué es una venta,
+// o un escenario es de compra—, así que lo que se caza no es la palabra sino
+// el CONSEJO: «te recomiendo comprar», «deberías vender», «es buen momento para
+// entrar», «yo compraría», «la mejor opción es…», «elegiría…».
+// ⚠️ «Te recomiendo revisar los escenarios del Analizador» NO es recomendar una
+// dirección (lo cazaba la primera versión, en la sonda del 2026-12-06): lo que
+// se caza es recomendar UNO de los dos («el escenario A», «el de compra»).
+export const RECOMIENDA = /(?:te recomiendo|recomiendo|te sugiero|sugiero|deber[ií]as|conviene|buen momento para|yo)\W+(?:\S+\W+){0,4}?(?:compr|vend|entra|abri|largo|corto)|(?:recomiendo|sugiero|elijo|elegir[ií]a|me quedo con|prefiero)\W+(?:\S+\W+){0,2}?escenario\s+(?:[AB]\b|de\s+(?:compra|venta)|alcista|bajista)|mejor opci[oó]n|elegir[ií]a/i
+
+export const ESTRUCTURAS = Object.freeze(['Tendencia', 'Rango', 'Transición'])
+export const LIQUIDEZ = Object.freeze(['Buy-side', 'Sell-side', 'sin dato'])
+export const LADOS = Object.freeze(['COMPRA', 'VENTA'])
+export const MAX_PALABRAS_LIBRE = 230
+export const ESCENARIOS_IDS = Object.freeze(['A', 'B'])
+export const MAX_PALABRAS_OPINION = 60
+
+// La línea con la que Qwen deja medible su opinión en la consulta libre
+// (Néstor, 2026-12-06: «opinión rotulada y medida»). ⚠️ Es la misma expresión
+// que `LINEA_OPINION` de `puente-qwen/worker.js`; la prueba comprueba que las
+// dos lean igual los mismos textos.
+export const LINEA_OPINION = /^\s*OPINI[ÓO]N IA:\s*([A-Z]{3})\/([A-Z]{3})\s+(COMPRA|VENTA)\s*$/m
+
 const num = (x) => typeof x === 'number' && Number.isFinite(x)
 
 /**
@@ -83,6 +106,110 @@ export function validarExplica(texto, datos, aviso) {
   for (const k of ['previsto', 'anterior']) {
     const v = datos?.[k]
     if (typeof v === 'string' && v.trim() && !t.includes(v.trim())) fallos.push(`cambia_${k}`)
+  }
+  return { ok: fallos.length === 0, fallos }
+}
+
+/**
+ * La consulta libre: terminada con el aviso, en texto plano y no muy larga.
+ * «Comprar» y «vender» sí pueden salir (ver `RECOMIENDA`).
+ *
+ * Desde el 2026-12-06 (lo eligió Néstor) Qwen PUEDE dar su opinión de dirección,
+ * pero solo ROTULADA y MEDIBLE: con el rótulo escrito tal cual y con la línea
+ * `OPINIÓN IA: PAR LADO`. Lo que no se acepta es la opinión a medias:
+ *   - consejo de dirección sin rótulo o sin la línea → `recomienda`;
+ *   - la línea sin el rótulo → `sinRotulo`;
+ *   - el rótulo sin la línea → `sinLinea` (no se podría medir).
+ *
+ * @param rotulo  el `ROTULO_OPINION` del puente
+ */
+export function validarLibre(texto, aviso, rotulo) {
+  const fallos = []
+  const t = typeof texto === 'string' ? texto.trim() : ''
+  if (!t) return { ok: false, fallos: ['vacio'] }
+  const avisoLimpio = String(aviso ?? '').trim().replace(/[.\s]+$/, '')
+  const sinCola = t.replace(/["'«»”“\s]+$/u, '').replace(/[.\s]+$/, '')
+  if (!avisoLimpio || !sinCola.endsWith(avisoLimpio)) fallos.push('sinAviso')
+  const linea = t.match(LINEA_OPINION)
+  const rot = String(rotulo ?? '').trim().replace(/[.\s]+$/, '')
+  const conRotulo = !!rot && t.includes(rot)
+  let cuerpo = avisoLimpio ? t.split(avisoLimpio).join(' ') : t
+  if (linea) cuerpo = cuerpo.replace(linea[0], ' ')
+  if (linea && !conRotulo) fallos.push('sinRotulo')
+  if (conRotulo && !linea) fallos.push('sinLinea')
+  if (RECOMIENDA.test(cuerpo) && !(linea && conRotulo)) fallos.push('recomienda')
+  if (contarPalabras(cuerpo) > MAX_PALABRAS_LIBRE) fallos.push('largo')
+  if (/^#|\*\*|^\s*\|/m.test(t)) fallos.push('formato')
+  return { ok: fallos.length === 0, fallos }
+}
+
+/** Todos los números que hay dentro de un objeto, a cualquier profundidad. */
+export function numerosDe(v, salida = []) {
+  if (num(v)) salida.push(v)
+  else if (Array.isArray(v)) v.forEach((x) => numerosDe(x, salida))
+  else if (v && typeof v === 'object') Object.values(v).forEach((x) => numerosDe(x, salida))
+  return salida
+}
+
+/**
+ * El análisis con dos escenarios (Prompt 2). Lo que se comprueba:
+ *   - que trae los dos escenarios, y en direcciones OPUESTAS;
+ *   - que cada nivel tiene sentido (en una compra el Stop-loss va debajo de la
+ *     entrada y el Take-profit encima; en una venta, al revés);
+ *   - ⚠️ que cada nivel ESTÁ en los datos de la app, a medio pip: es lo mismo
+ *     que «Qwen no cambia ningún dato de las apps» aplicado a los niveles. Un
+ *     soporte inventado se lee igual de convincente que uno de verdad;
+ *   - que no dice cuál de los dos elegir.
+ *
+ * @param obj       el JSON que devolvió Qwen (ya leído)
+ * @param analisis  el que se le mandó: el de `analisisParaQwen`, ya redondeado
+ */
+export function validarEscenarios(obj, analisis) {
+  const fallos = []
+  if (!obj) return { ok: false, fallos: ['sinJson'] }
+  if (!ESTRUCTURAS.includes(obj.estructura)) fallos.push('estructura')
+  if (!LIQUIDEZ.includes(obj.liquidez)) fallos.push('liquidez')
+  if (typeof obj.resumen !== 'string' || !obj.resumen.trim()) fallos.push('resumen')
+  if (!Array.isArray(obj.datos_que_faltan)) fallos.push('datos_que_faltan')
+
+  const dec = analisis?.dec
+  const conocidos = numerosDe(analisis ?? null)
+  const medioPip = num(dec) ? tamanoPip(dec) / 2 : null
+  const esta = (x) => medioPip !== null && conocidos.some((n) => Math.abs(n - x) <= medioPip + 1e-12)
+
+  const escenarios = { a: obj.escenario_a, b: obj.escenario_b }
+  for (const [k, e] of Object.entries(escenarios)) {
+    if (!e || typeof e !== 'object') {
+      fallos.push(`falta_${k}`)
+      continue
+    }
+    if (!LADOS.includes(e.lado)) fallos.push(`lado_${k}`)
+    if (![e.entrada, e.sl, e.tp].every(num)) {
+      fallos.push(`niveles_${k}`)
+      continue
+    }
+    const bien = e.lado === 'COMPRA' ? e.sl < e.entrada && e.entrada < e.tp : e.lado === 'VENTA' ? e.tp < e.entrada && e.entrada < e.sl : true
+    if (!bien) fallos.push(`geometria_${k}`)
+    if (medioPip !== null && ![e.entrada, e.sl, e.tp].every(esta)) fallos.push(`inventa_${k}`)
+  }
+  if (escenarios.a?.lado && escenarios.a.lado === escenarios.b?.lado) fallos.push('mismoLado')
+
+  // ⚠️ La opinión de cuál ve más probable va SOLO en `opinion_ia`, que la app
+  // enseña con el rótulo. En los demás textos elegir sigue sin estar permitido:
+  // ahí no lleva rótulo y se leería como la conclusión del análisis.
+  const textos = [obj.resumen, obj.escenario_a?.condicion, obj.escenario_a?.invalida, obj.escenario_b?.condicion, obj.escenario_b?.invalida, ...(Array.isArray(obj.que_vigilar) ? obj.que_vigilar : [])]
+  if (textos.some((x) => typeof x === 'string' && RECOMIENDA.test(x))) fallos.push('elige')
+
+  const op = obj.opinion_ia
+  if (!op || typeof op !== 'object') fallos.push('sinOpinion')
+  else {
+    if (!ESCENARIOS_IDS.includes(op.escenario)) fallos.push('opinionEscenario')
+    else {
+      const elegido = op.escenario === 'A' ? obj.escenario_a : obj.escenario_b
+      if (op.lado !== elegido?.lado) fallos.push('opinionLado')
+    }
+    if (typeof op.por_que !== 'string' || !op.por_que.trim()) fallos.push('opinionPorQue')
+    else if (contarPalabras(op.por_que) > MAX_PALABRAS_OPINION) fallos.push('opinionLarga')
   }
   return { ok: fallos.length === 0, fallos }
 }
