@@ -809,3 +809,37 @@ otra. Cada una lleva lo suyo.
 - **Lo que NO hace:** no abre operaciones en tu bróker ni te dice cuándo
   entrar. Solo mide, y con pocas operaciones el resultado todavía no
   significa nada.
+
+---
+
+## 16 · Qwen, la IA de la app (las dos apps, desde el 2026-12-06)
+
+**Dónde está:**
+- **«Explícamelo con Qwen»**: dentro de «¿Qué significa?» en el calendario, las
+  tasas y el COT (solo Swing), debajo de la explicación de la app; y debajo de
+  cada noticia de los bancos centrales.
+- **«Analizar con Qwen»** y **«Pregúntale a Qwen»**: en la pestaña Analizar,
+  antes del laboratorio.
+
+**Para qué sirve:** que alguien que no entiende una noticia o un dato lo tenga
+explicado en palabras sencillas; que pueda preguntar lo que quiera sobre
+trading o sobre la app; y que vea dos escenarios opuestos (uno de compra y otro
+de venta) armados con todas las herramientas de la app.
+
+**Paso a paso:**
+1. Pulsa el botón. Qwen tarda entre 3 y 10 segundos.
+2. Lee la respuesta. Va rotulada como de la IA, no de la app, y en español.
+3. Debajo dice cuántas consultas te quedan hoy (5 al día). Si alguien ya había
+   pedido esa misma explicación, se te entrega guardada y no gasta ninguna.
+
+**Lo que NO hace:**
+- No elige la dirección. En el análisis te da dos escenarios y la decisión es
+  tuya. Si le pides su opinión, la da rotulada: «Opinión de la IA, sin medir: no
+  es una señal de la app».
+- No cambia los números de la app. Si se inventa un nivel o dice hacia dónde
+  irá el precio al explicar una noticia, la app no lo enseña.
+- No tiene internet todavía: solo sabe lo que la app le manda.
+- No es asesoría financiera. Puede equivocarse.
+
+⚠️ Para la web: no presentar a Qwen como algo que acierta. Su opinión todavía
+no se mide.

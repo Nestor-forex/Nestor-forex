@@ -14,6 +14,7 @@ import * as puente from '../../puente-qwen/worker.js'
 import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, numerosDe, costeDe, DIRECCION, RECOMIENDA, LINEA_OPINION } from '../src/lib/qwenValidar.js'
 import { PRECIOS, juzgar, precioDeLista, cruzarConLista, filtroDe } from './sonda-qwen.mjs'
 import es from '../src/lib/i18n/textos/es.js'
+import * as app from '../src/lib/qwen.js'
 
 let fallos = 0
 const ok = (cond, msg) => {
@@ -356,6 +357,21 @@ ok(filtroDe('max4, plus')('plus') && !filtroDe('max4')('flash') && filtroDe('')(
 ok(/SONDA_TAREAS: \$\{\{ inputs\.tareas \}\}/.test(flujo) && /SONDA_MODELOS: \$\{\{ inputs\.modelos \}\}/.test(flujo), 'el botón deja elegir modelos y tareas')
 ok(juzgar({ tarea: 'libre' }, `Es una medida. ${puente.AVISO_CORTO}`).ok, 'la sonda juzga la consulta libre con su aviso')
 ok(juzgar({ tarea: 'escenarios', analisis: anE }, JSON.stringify(buenE)).ok, 'y el análisis con escenarios con su regla')
+
+console.log('\nLa app y el puente dicen lo mismo (2026-12-06)')
+{
+  // ⚠️ `src/lib/qwen.js` es GEMELO y no puede importar el puente (Intradía no
+  // lo tiene): lleva copias. Si se separan, la app juzgaría las respuestas con
+  // un aviso distinto del que Qwen tiene orden de escribir.
+  ok(app.AVISO_FINAL === puente.AVISO_FINAL, 'el aviso de «Explícamelo» es el mismo en la app y en el puente')
+  ok(app.AVISO_CORTO === puente.AVISO_CORTO, 'el aviso de la consulta libre es el mismo')
+  ok(app.ROTULO_OPINION === puente.ROTULO_OPINION, 'el rótulo de la opinión es el mismo')
+  ok(app.MAX_PREGUNTA === puente.MAX_PREGUNTA, 'el tope de letras de la pregunta es el mismo')
+  ok(app.LIMITE_DIARIO === puente.LIMITE_DIARIO, 'las consultas al día que dice la pantalla son las del puente')
+  ok(app.TAREAS_APP.every((x) => x in puente.TAREAS), 'cada tarea que pide la app existe en el puente')
+  ok(puente.ORIGENES.includes(new URL(app.URL_PUENTE).protocol === 'https:' ? 'https://nestor-forex.github.io' : ''), 'el puente deja llamar desde la página de las apps')
+  ok(es.qwen.aviso === puente.AVISO_CORTO && es.qwen.rotuloOpinion === puente.ROTULO_OPINION, 'en español la pantalla dice el aviso y el rótulo del puente, palabra por palabra')
+}
 
 console.log(fallos ? `\n✗ ${fallos} comprobación(es) fallaron` : '\n✓ todo bien')
 process.exit(fallos ? 1 : 0)
