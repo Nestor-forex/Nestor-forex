@@ -1,6 +1,10 @@
 // Resuelve las operaciones del modo práctica de las DOS apps (punto 5 del plan,
 // 2026-11-16). Corre en el workflow de los avisos, cada 15 minutos.
 //
+// Desde el 2026-12-06 resuelve también las OPINIONES DE LA IA (con las mismas
+// reglas) y publica su resumen en `publico/opinionesIA`, sin decir de quién es
+// cada una. Ver `src/lib/opinionesIA.js`.
+//
 //   node scripts/resolver-practica.mjs            solo mira
 //   node scripts/resolver-practica.mjs --aplicar  escribe los resultados
 //
@@ -8,7 +12,7 @@
 // la rama `datos` de cada app.
 
 import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
-import { resolverTodas } from './lib/practica-robot.mjs'
+import { resolverTodas, resumenPublico } from './lib/practica-robot.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
 const RAW = 'https://raw.githubusercontent.com/Nestor-forex'
@@ -56,6 +60,28 @@ const r = await resolverTodas({ bd, fichas, barridos: { swing, intradia }, aplic
 console.log(`\n  personas con operaciones abiertas: ${r.personas} · abiertas: ${r.abiertas}`)
 console.log(`  ganadas ${r.ganadas} · perdidas ${r.perdidas} · caducadas ${r.caducadas} · inválidas ${r.invalidas}`)
 console.log(`  siguen abiertas con más velas revisadas: ${r.avanzadas} · sin velas todavía: ${r.sinVelas}`)
+
+// ── Las opiniones de la IA ────────────────────────────────────────────────
+const todas = []
+const o = await resolverTodas({ bd, fichas, barridos: { swing, intradia }, aplicar: APLICAR, coleccion: 'opinionesIA', soloAprobados: false, todas })
+const resumen = resumenPublico(todas)
+console.log(`\n  opiniones de la IA anotadas: ${todas.length} · abiertas: ${o.abiertas}`)
+console.log(`  acertadas ${o.ganadas} · falladas ${o.perdidas} · caducadas ${o.caducadas} · inválidas ${o.invalidas} (en esta vuelta)`)
+for (const app of ['swing', 'intradia']) {
+  const x = resumen[app]
+  console.log(`  ${app}: ${x.anotadas} anotadas · ${x.ganadas} acertadas · ${x.perdidas} falladas · ${x.abiertas} abiertas · ${x.sumaR} R`)
+}
+let fallosResumen = 0
+if (APLICAR) {
+  try {
+    const ok = await bd.actualizar(`projects/${cuenta.project_id}/databases/(default)/documents/publico/opinionesIA`, resumen)
+    if (!ok) fallosResumen++
+  } catch (e) {
+    console.log(`  ⚠️ no se pudo publicar el resumen: ${e?.message || e}`)
+    fallosResumen++
+  }
+}
+r.fallos += o.fallos + fallosResumen
 if (r.fallos) {
   console.log(`\n⚠️ ${r.fallos} escrituras o lecturas fallaron. Se reintentan en la vuelta siguiente.\n`)
   process.exit(1)

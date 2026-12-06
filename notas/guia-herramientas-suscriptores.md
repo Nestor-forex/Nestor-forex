@@ -841,5 +841,11 @@ de venta) armados con todas las herramientas de la app.
 - No tiene internet todavía: solo sabe lo que la app le manda.
 - No es asesoría financiera. Puede equivocarse.
 
-⚠️ Para la web: no presentar a Qwen como algo que acierta. Su opinión todavía
-no se mide.
+**Su opinión se mide a la vista:** cada opinión que la app te enseña se anota
+sola y se resuelve con precios reales (Stop-loss y Take-profit a 1,5 ATR, 1:1).
+El resultado de todas, sin decir de quién es cada una, está en el Historial:
+tarjeta «Opiniones de la IA (Qwen)», con su acierto, su ± y cuántas le faltan
+para llegar a 150. Para no perder hace falta más del 50 %.
+
+⚠️ Para la web: no presentar a Qwen como algo que acierta. Su opinión se mide
+y todavía son muy pocas para decir nada.

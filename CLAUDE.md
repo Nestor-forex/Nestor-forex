@@ -18131,3 +18131,67 @@ el puente). `prueba-qwen.mjs` de Swing falla si se separan.
 📌 En árabe salieron tres cosas que solo se vieron en la captura: «الدخول»
 detrás del número (se aisló con `<bdi>`), el contador «1000 / 15» al revés y el
 cuadro de la pregunta con los signos `¿?` invertidos (`dir="auto"`).
+
+---
+
+# Las opiniones de la IA, anotadas y medidas a la vista (2026-12-06). En las dos apps
+
+Néstor: «dale con las opiniones de la IA». Hasta hoy Qwen daba su opinión de
+dirección con el rótulo «sin medir» y no se anotaba en ninguna parte.
+
+```
+src/lib/opinionesIA.js            qué se anota y cómo se cuenta      GEMELO
+src/lib/useOpinionesIA.js         anotar y leer el resumen           GEMELO
+src/components/OpinionesIA.jsx    la tarjeta, en el Historial        GEMELO
+scripts/prueba-opiniones-ia.mjs                                      GEMELO
+scripts/lib/practica-robot.mjs    + coleccion, soloAprobados, todas, resumenPublico   solo Swing
+scripts/resolver-practica.mjs     resuelve las opiniones y publica el resumen         solo Swing
+```
+
+Son **169 gemelos**. Cuando la app enseña una opinión de Qwen (pregunta libre o
+dos escenarios), `QwenAnalizador` la anota en `users/{uid}/opinionesIA/{id}` y
+dice debajo qué pasó (anotada, ya estaba, o por qué no se puede medir). El
+robot de la práctica la resuelve cada 15 minutos con `resolverPractica` y
+publica el resumen en `publico/opinionesIA` (por app, sin decir de quién es
+cada opinión). La tarjeta «Opiniones de la IA (Qwen)» del Historial lo enseña.
+
+## Las decisiones que no hay que ablandar
+
+⚠️ **TODAS SE MIDEN CON LA VARA NEUTRA** (1,5 ATR a cada lado, 1:1), nunca con
+los niveles del escenario: cada escenario trae su geometría y comparar aciertos
+de un 1:3 y un 1:0,8 no dice nada. Para no perder hace falta más del 50 %.
+Sin spread ni swap, y la tarjeta lo dice.
+
+⚠️ **SE ANOTA SOLO LO QUE LA PERSONA VIO** (`opinionDeRespuesta`): una
+respuesta escondida o una opinión quitada por estar mal hecha no cuenta.
+
+⚠️ **UNA PERSONA, UNA OPINIÓN POR PAR, LADO Y VELA** (`idOpinion` es el nombre
+del documento y las reglas no dejan sobrescribirlo).
+
+⚠️ **LAS REGLAS SOLO DEJAN CREAR**: ni cambiar ni borrar (borrar las falladas
+inventaría el acierto), `creado == request.time`, y el resultado lo escribe
+solo el robot. Un miembro podría escribir una «opinión» a mano, pero no elegir
+las ganadoras: solo cuentan las velas que empiezan después de anotarla.
+
+⚠️ **SE MIDE A LA IA, NO A LA PERSONA**: el robot lee las opiniones de todos,
+también de los retirados (`soloAprobados: false`).
+
+⚠️ **Un par que no está en la app no se mide** («otroPar») y lo dice. En
+Intradía una opinión que no se resuelve dentro de las 20 velas del barrido sale
+como caducada, igual que la práctica.
+
+⚠️ **Hay que publicar las reglas de Firestore** (Actions → «Publicar las
+reglas de Firestore», casilla «aplicar»). Sin eso, anotar dice «falta activar
+el permiso» y la tarjeta no puede leer el resumen.
+
+`useQwen.preguntar` devuelve ahora `{ resp, juicio }` al llegar la respuesta:
+así se anota en ese momento, sin vigilar el estado.
+
+## Lo que se dejó sin hacer: Qwen con internet
+
+Néstor lo pidió «si esto no me genera más gastos». **Sí genera gastos**, así
+que no se construyó: la búsqueda de OpenRouter (`openrouter:web_search`) cobra
+unos 0,007 USD por búsqueda con Exa (precio de su página el 2026-12-06), más
+los tokens de las páginas que lee Qwen, que pueden multiplicar el coste de cada
+consulta. Y la medición diaria de Qwen tiene que ir SIN internet para que sus
+resultados se puedan comparar entre días. Pendiente de que él decida.
