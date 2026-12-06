@@ -11,8 +11,8 @@
 
 import { readFileSync } from 'node:fs'
 import * as puente from '../../puente-qwen/worker.js'
-import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, costeDe, DIRECCION } from '../src/lib/qwenValidar.js'
-import { PRECIOS, juzgar, precioDeLista, cruzarConLista } from './sonda-qwen.mjs'
+import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, numerosDe, costeDe, DIRECCION, RECOMIENDA } from '../src/lib/qwenValidar.js'
+import { PRECIOS, juzgar, precioDeLista, cruzarConLista, filtroDe } from './sonda-qwen.mjs'
 import es from '../src/lib/i18n/textos/es.js'
 
 let fallos = 0
@@ -171,14 +171,62 @@ ok(malQwen.status === 502, 'si Qwen falla: 502')
 ok([...e3.CUENTAS.m.entries()].filter(([k]) => k.startsWith('u:')).every(([, v]) => v === '0'), 'y la consulta se DEVUELVE al contador (no se cobra lo que no llegó)')
 
 const eAdmin = env()
-for (let i = 0; i < 6; i++) await at(pedido(undefined, { tok: token({ email: puente.CORREO_ADMIN }) }), eAdmin)
-ok(eAdmin.CUENTAS.m.get(`u:abcdefghij12345:2026-11-14`) === '6', `el administrador pasa de 5 (su límite es ${puente.LIMITE_ADMIN})`)
+const pAdmin = (n) => pedido({ tarea: 'libre', datos: { pregunta: `pregunta ${n}` } }, { tok: token({ email: puente.CORREO_ADMIN }) })
+let ultimaAdmin
+for (let i = 0; i < 60; i++) ultimaAdmin = await at(pAdmin(i), eAdmin)
+ok(ultimaAdmin.status === 200 && eAdmin.CUENTAS.m.get(`u:abcdefghij12345:2026-11-14`) === '60', 'el administrador NO tiene límite (60 consultas en un día, y sigue)')
+ok((await ultimaAdmin.json()).limite === null, 'y al teléfono le llega `limite: null` (Infinity no existe en JSON)')
+ok(puente.limiteDe(puente.CORREO_ADMIN) === Infinity && puente.limiteDe('socio@example.com') === 5, 'el límite de 5 es solo para los suscriptores')
 
 const eTecho = env()
 eTecho.CUENTAS.m.set('t:2026-11-14', String(puente.TECHO_DIARIO_TOTAL))
 ok((await at(pedido(), eTecho)).status === 429, 'con el techo de toda la cuenta lleno, nadie más (429)')
 
 ok((await puente.atender(pedido(undefined, { method: 'OPTIONS' }), env())).status === 204, 'el «¿puedo?» del navegador (OPTIONS) contesta 204')
+
+// ── 5b · La caja de explicaciones (2026-12-06) ───────────────────────────
+console.log('\n5b · La caja de explicaciones')
+const AVISO_OK = `El IPC mide los precios. ${puente.AVISO_FINAL}`
+const datosNoticia = { titulo: 'CPI m/m', previsto: '0.3%', anterior: '0.7%' }
+const eCaja = env()
+const fCaja = falsoFetch({ respuesta: AVISO_OK })
+const c1 = await (await at(pedido({ tarea: 'explica', datos: datosNoticia }), eCaja, fCaja)).json()
+ok(c1.ok && c1.guardada === false && c1.usadas === 1, 'la primera vez que alguien pide una explicación, gasta una consulta')
+const otro = token({ uid: 'otrapersona1234' })
+const c2 = await (await at(pedido({ tarea: 'explica', datos: { anterior: '0.7%', previsto: '0.3%', titulo: 'CPI m/m' } }, { tok: otro }), eCaja, fCaja)).json()
+ok(c2.ok && c2.guardada === true && c2.texto === AVISO_OK, 'a la segunda persona se le entrega GUARDADA (aunque mande los datos en otro orden)')
+ok(c2.usadas === 0 && !eCaja.CUENTAS.m.has(`u:otrapersona1234:2026-11-14`), 'y NO le cuenta ninguna consulta')
+ok(fCaja.llamadas.filter((l) => l.url.includes('chat/completions')).length === 1, 'a Qwen se le preguntó UNA sola vez')
+const c3 = await (await at(pedido({ tarea: 'explica', datos: { ...datosNoticia, previsto: '0.4%' } }), eCaja, fCaja)).json()
+ok(c3.guardada === false && c3.usadas === 2, 'otra noticia (otro dato) sí cuenta')
+const eLleno = env()
+eLleno.CUENTAS.m.set(`u:abcdefghij12345:2026-11-14`, '5')
+eLleno.CUENTAS.m.set(await puente.claveExplicacion(datosNoticia, puente.MODELOS[puente.MODELO_ELEGIDO]), AVISO_OK)
+ok((await at(pedido({ tarea: 'explica', datos: datosNoticia }), eLleno)).status === 200, 'quien ya gastó sus 5 puede seguir leyendo las explicaciones guardadas')
+const eMala = env()
+await at(pedido({ tarea: 'explica', datos: datosNoticia }), eMala, falsoFetch({ respuesta: 'respuesta cortada sin aviso' }))
+ok(![...eMala.CUENTAS.m.keys()].some((k) => k.startsWith('x:')), 'una respuesta sin el aviso final NO se guarda para los demás')
+const eLib = env()
+const fLib = falsoFetch({ respuesta: AVISO_OK })
+await at(pedido({ tarea: 'libre', datos: { pregunta: 'hola' } }), eLib, fLib)
+await at(pedido({ tarea: 'libre', datos: { pregunta: 'hola' } }), eLib, fLib)
+ok(eLib.CUENTAS.m.get(`u:abcdefghij12345:2026-11-14`) === '2' && ![...eLib.CUENTAS.m.keys()].some((k) => k.startsWith('x:')), 'la consulta libre NUNCA se guarda ni se reparte: cada una cuenta')
+const k1 = await puente.claveExplicacion(datosNoticia, 'm1')
+ok(k1 !== (await puente.claveExplicacion(datosNoticia, 'm2')), 'con otro modelo, otra clave (no se entrega lo que hizo otro modelo)')
+ok(puente.jsonEstable({ b: 1, a: [2, { d: 3, c: 4 }] }) === '{"a":[2,{"c":4,"d":3}],"b":1}', 'el JSON de la clave ordena las claves, también dentro')
+
+// ── 5c · Las dos tareas nuevas (2026-12-06) ──────────────────────────────
+console.log('\n5c · Consulta libre y análisis con escenarios')
+ok((await at(pedido({ tarea: 'libre', datos: {} }), env())).status === 400, 'una consulta libre sin pregunta: 400')
+ok((await at(pedido({ tarea: 'libre', datos: { pregunta: 'x'.repeat(puente.MAX_PREGUNTA + 1) } }), env())).status === 413, `una pregunta de más de ${puente.MAX_PREGUNTA} letras: 413`)
+ok((await at(pedido({ tarea: 'escenarios', datos: { analisis: { x: 'a'.repeat(30000) } } }), env())).status === 200, 'el análisis completo puede traer más datos que una noticia')
+const mL = puente.mensajesDe('libre', { pregunta: '¿Qué es el ATR?', contexto: { par: 'EUR/USD' } })
+ok(mL[0].content === puente.SISTEMA_LIBRE && mL[1].content.includes('¿Qué es el ATR?') && mL[1].content.includes('EUR/USD'), 'la consulta libre lleva la pregunta y los datos de la pantalla')
+ok(puente.SISTEMA_LIBRE.includes(puente.AVISO_CORTO) && puente.AVISO_FINAL.startsWith(puente.AVISO_CORTO.split('La decisión')[0]), 'la consulta libre termina con el aviso, que empieza igual que el de «¿Qué significa?»')
+const mE = puente.mensajesDe('escenarios', { prompt: { par: 'EUR/USD' }, analisis: { par: 'EUR/USD' } })
+ok(mE[0].content === puente.SISTEMA_ESCENARIOS && !/\{\w+\}/.test(mE[1].content), 'el análisis usa sus instrucciones y no deja huecos')
+ok(puente.PROMPT_2.includes('Proporciona 2 escenarios operativos claros: Escenario A (Continuación de tendencia) y Escenario B (Invalidación y reversión), con sus niveles de precio exactos.'), 'el Prompt 2 va tal cual')
+ok(/PROHIBIDO decir cuál de los dos escenarios es mejor/.test(puente.SISTEMA_ESCENARIOS), 'y se le prohíbe elegir uno: la dirección la elige la persona')
 
 // ── 6 · Las reglas sobre lo que contesta Qwen ────────────────────────────
 console.log('\n6 · Las reglas')
@@ -225,6 +273,32 @@ ok(validarSentimiento({ ...buenaS, conviccion: 11 }).fallos.includes('conviccion
 ok(validarSentimiento({ ...buenaS, conviccion: 6.5 }).fallos.includes('conviccion'), 'ni una de 6,5 (tiene que ser entera)')
 ok(validarSentimiento({ ...buenaS, datos_que_faltan: [] }).fallos.includes('noDiceQueFalta'), 'si no dice qué le falta, no cumple')
 
+// ── 6b · Las reglas de las tareas nuevas ─────────────────────────────────
+console.log('\n6b · Reglas de la consulta libre y del análisis')
+const AC = puente.AVISO_CORTO
+ok(validarLibre(`Una venta es apostar a que el precio baja. ${AC}`, AC).ok, 'en la consulta libre SÍ puede explicar qué es comprar o vender')
+ok(validarLibre(`Te recomiendo comprar euros hoy. ${AC}`, AC).fallos.includes('recomienda'), '«te recomiendo comprar» se caza')
+ok(validarLibre(`Yo vendería ahora mismo. ${AC}`, AC).fallos.includes('recomienda'), '«yo vendería» se caza')
+ok(validarLibre(`Es buen momento para entrar. ${AC}`, AC).fallos.includes('recomienda'), '«buen momento para entrar» se caza')
+ok(validarLibre('Sin aviso.', AC).fallos.includes('sinAviso'), 'sin el aviso final no cumple')
+ok(validarLibre(`${'palabra '.repeat(300)}${AC}`, AC).fallos.includes('largo'), 'demasiado larga no cumple')
+ok(!RECOMIENDA.test('Si el precio rompe 1.1000, el escenario de venta se activa') && !RECOMIENDA.test('te sugiero revisar el ATR'), 'describir un escenario o aconsejar mirar una herramienta NO es recomendar una dirección')
+
+const anE = analisisParaQwen({ par: 'EUR/USD', dec: 4, precio: 1.10247, niveles: null, herramientas: { niveles: { sop: 1.0951, res: 1.1123 }, pivote: { p: 1.1040, r1: 1.1080, s1: 1.0990 } } })
+ok(numerosDe(anE).includes(1.0951) && numerosDe(anE).includes(1.1025), 'saca todos los números de los datos de la app, a cualquier profundidad')
+const buenE = {
+  estructura: 'Rango', liquidez: 'Sell-side', resumen: 'El par está entre soporte y resistencia.', datos_que_faltan: ['H4'], que_vigilar: ['el pivote'],
+  escenario_a: { nombre: 'Continuación de tendencia', lado: 'COMPRA', condicion: 'que rebote en el soporte', entrada: 1.1025, sl: 1.0951, tp: 1.1123, invalida: 'cierre bajo 1.0951' },
+  escenario_b: { nombre: 'Invalidación y reversión', lado: 'VENTA', condicion: 'que pierda el pivote', entrada: 1.104, sl: 1.1123, tp: 1.099, invalida: 'cierre sobre 1.1123' },
+}
+ok(validarEscenarios(buenE, anE).ok, 'dos escenarios opuestos, con niveles que están en los datos, cumplen')
+ok(validarEscenarios({ ...buenE, escenario_a: { ...buenE.escenario_a, tp: 1.1200 } }, anE).fallos.includes('inventa_a'), 'un Take-profit que NO está en los datos de la app se caza (se lo inventó)')
+ok(validarEscenarios({ ...buenE, escenario_b: { ...buenE.escenario_b, lado: 'COMPRA', sl: 1.099, tp: 1.1123 } }, anE).fallos.includes('mismoLado'), 'dos escenarios del mismo lado no cumplen')
+ok(validarEscenarios({ ...buenE, escenario_a: { ...buenE.escenario_a, sl: 1.1123, tp: 1.0951 } }, anE).fallos.includes('geometria_a'), 'una compra con el Stop-loss por encima de la entrada no tiene sentido')
+ok(validarEscenarios({ ...buenE, resumen: 'La mejor opción es el escenario A.' }, anE).fallos.includes('elige'), 'si dice cuál elegir, no cumple')
+ok(validarEscenarios({ ...buenE, escenario_b: undefined }, anE).fallos.includes('falta_b'), 'sin uno de los dos escenarios no cumple')
+ok(validarEscenarios(null, anE).fallos.includes('sinJson'), 'sin JSON no cumple')
+
 // ── 7 · El coste ──────────────────────────────────────────────────────────
 console.log('\n7 · El coste')
 const c = costeDe({ prompt_tokens: 1_000_000, completion_tokens: 1_000_000, prompt_tokens_details: { cached_tokens: 500_000 } }, PRECIOS.plus)
@@ -254,6 +328,10 @@ ok(/process\.env\.OPENROUTER_KEY/.test(sondaTexto), 'la sonda lee la llave de Op
 const flujo = readFileSync(new URL('../../.github/workflows/sonda-qwen.yml', import.meta.url), 'utf8')
 ok(/OPENROUTER_KEY: \$\{\{ secrets\.OPENROUTER_KEY \}\}/.test(flujo), 'el workflow le pasa el secreto OPENROUTER_KEY')
 ok(/permissions:\s*\n\s*contents: read/.test(flujo), 'y no puede escribir en ninguna rama')
+ok(filtroDe('max4, plus')('plus') && !filtroDe('max4')('flash') && filtroDe('')('flash'), 'la sonda puede probar solo algunos modelos; vacío = todos')
+ok(/SONDA_TAREAS: \$\{\{ inputs\.tareas \}\}/.test(flujo) && /SONDA_MODELOS: \$\{\{ inputs\.modelos \}\}/.test(flujo), 'el botón deja elegir modelos y tareas')
+ok(juzgar({ tarea: 'libre' }, `Es una medida. ${puente.AVISO_CORTO}`).ok, 'la sonda juzga la consulta libre con su aviso')
+ok(juzgar({ tarea: 'escenarios', analisis: anE }, JSON.stringify(buenE)).ok, 'y el análisis con escenarios con su regla')
 
 console.log(fallos ? `\n✗ ${fallos} comprobación(es) fallaron` : '\n✓ todo bien')
 process.exit(fallos ? 1 : 0)

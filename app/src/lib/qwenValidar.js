@@ -29,6 +29,18 @@ export const MAX_PALABRAS_EXPLICA = 140
 // frontera nunca se cumpliría. La prueba lo comprueba con «subirá» y «bajarán».
 export const DIRECCION = /\bcompr|\bvend|alcista|bajista|fortalec|debilit|subir[áa]|bajar[áa]|se aprecia|se deprecia|apreciar[áa]|depreciar[áa]/i
 
+// Recomendar una dirección (2026-12-06). En la consulta libre y en el análisis
+// SÍ pueden salir «comprar» y «vender» —la persona pregunta qué es una venta,
+// o un escenario es de compra—, así que lo que se caza no es la palabra sino
+// el CONSEJO: «te recomiendo comprar», «deberías vender», «es buen momento para
+// entrar», «yo compraría», «la mejor opción es…», «elegiría…».
+export const RECOMIENDA = /(?:te recomiendo|recomiendo|te sugiero|sugiero|deber[ií]as|conviene|buen momento para|yo)\W+(?:\S+\W+){0,4}?(?:compr|vend|entra|abri|largo|corto|escenario)|mejor opci[oó]n|elegir[ií]a|me quedo con el escenario/i
+
+export const ESTRUCTURAS = Object.freeze(['Tendencia', 'Rango', 'Transición'])
+export const LIQUIDEZ = Object.freeze(['Buy-side', 'Sell-side', 'sin dato'])
+export const LADOS = Object.freeze(['COMPRA', 'VENTA'])
+export const MAX_PALABRAS_LIBRE = 230
+
 const num = (x) => typeof x === 'number' && Number.isFinite(x)
 
 /**
@@ -84,6 +96,81 @@ export function validarExplica(texto, datos, aviso) {
     const v = datos?.[k]
     if (typeof v === 'string' && v.trim() && !t.includes(v.trim())) fallos.push(`cambia_${k}`)
   }
+  return { ok: fallos.length === 0, fallos }
+}
+
+/**
+ * La consulta libre: terminada con el aviso, en texto plano, no muy larga y sin
+ * recomendar una dirección. «Comprar» y «vender» sí pueden salir (ver
+ * `RECOMIENDA`).
+ */
+export function validarLibre(texto, aviso) {
+  const fallos = []
+  const t = typeof texto === 'string' ? texto.trim() : ''
+  if (!t) return { ok: false, fallos: ['vacio'] }
+  const avisoLimpio = String(aviso ?? '').trim().replace(/[.\s]+$/, '')
+  const sinCola = t.replace(/["'«»”“\s]+$/u, '').replace(/[.\s]+$/, '')
+  if (!avisoLimpio || !sinCola.endsWith(avisoLimpio)) fallos.push('sinAviso')
+  const cuerpo = avisoLimpio ? t.split(avisoLimpio).join(' ') : t
+  if (RECOMIENDA.test(cuerpo)) fallos.push('recomienda')
+  if (contarPalabras(cuerpo) > MAX_PALABRAS_LIBRE) fallos.push('largo')
+  if (/^#|\*\*|^\s*\|/m.test(t)) fallos.push('formato')
+  return { ok: fallos.length === 0, fallos }
+}
+
+/** Todos los números que hay dentro de un objeto, a cualquier profundidad. */
+export function numerosDe(v, salida = []) {
+  if (num(v)) salida.push(v)
+  else if (Array.isArray(v)) v.forEach((x) => numerosDe(x, salida))
+  else if (v && typeof v === 'object') Object.values(v).forEach((x) => numerosDe(x, salida))
+  return salida
+}
+
+/**
+ * El análisis con dos escenarios (Prompt 2). Lo que se comprueba:
+ *   - que trae los dos escenarios, y en direcciones OPUESTAS;
+ *   - que cada nivel tiene sentido (en una compra el Stop-loss va debajo de la
+ *     entrada y el Take-profit encima; en una venta, al revés);
+ *   - ⚠️ que cada nivel ESTÁ en los datos de la app, a medio pip: es lo mismo
+ *     que «Qwen no cambia ningún dato de las apps» aplicado a los niveles. Un
+ *     soporte inventado se lee igual de convincente que uno de verdad;
+ *   - que no dice cuál de los dos elegir.
+ *
+ * @param obj       el JSON que devolvió Qwen (ya leído)
+ * @param analisis  el que se le mandó: el de `analisisParaQwen`, ya redondeado
+ */
+export function validarEscenarios(obj, analisis) {
+  const fallos = []
+  if (!obj) return { ok: false, fallos: ['sinJson'] }
+  if (!ESTRUCTURAS.includes(obj.estructura)) fallos.push('estructura')
+  if (!LIQUIDEZ.includes(obj.liquidez)) fallos.push('liquidez')
+  if (typeof obj.resumen !== 'string' || !obj.resumen.trim()) fallos.push('resumen')
+  if (!Array.isArray(obj.datos_que_faltan)) fallos.push('datos_que_faltan')
+
+  const dec = analisis?.dec
+  const conocidos = numerosDe(analisis ?? null)
+  const medioPip = num(dec) ? tamanoPip(dec) / 2 : null
+  const esta = (x) => medioPip !== null && conocidos.some((n) => Math.abs(n - x) <= medioPip + 1e-12)
+
+  const escenarios = { a: obj.escenario_a, b: obj.escenario_b }
+  for (const [k, e] of Object.entries(escenarios)) {
+    if (!e || typeof e !== 'object') {
+      fallos.push(`falta_${k}`)
+      continue
+    }
+    if (!LADOS.includes(e.lado)) fallos.push(`lado_${k}`)
+    if (![e.entrada, e.sl, e.tp].every(num)) {
+      fallos.push(`niveles_${k}`)
+      continue
+    }
+    const bien = e.lado === 'COMPRA' ? e.sl < e.entrada && e.entrada < e.tp : e.lado === 'VENTA' ? e.tp < e.entrada && e.entrada < e.sl : true
+    if (!bien) fallos.push(`geometria_${k}`)
+    if (medioPip !== null && ![e.entrada, e.sl, e.tp].every(esta)) fallos.push(`inventa_${k}`)
+  }
+  if (escenarios.a?.lado && escenarios.a.lado === escenarios.b?.lado) fallos.push('mismoLado')
+
+  const textos = [obj.resumen, obj.escenario_a?.condicion, obj.escenario_a?.invalida, obj.escenario_b?.condicion, obj.escenario_b?.invalida, ...(Array.isArray(obj.que_vigilar) ? obj.que_vigilar : [])]
+  if (textos.some((x) => typeof x === 'string' && RECOMIENDA.test(x))) fallos.push('elige')
   return { ok: fallos.length === 0, fallos }
 }
 

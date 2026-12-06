@@ -20,6 +20,19 @@ name: Sonda de Qwen (cuatro modelos)
 
 on:
   workflow_dispatch:
+    inputs:
+      modelos:
+        description: 'Qué modelos probar, separados por comas (flash, plus, max, max4). Vacío = los cuatro.'
+        required: false
+        default: ''
+      tareas:
+        description: 'Qué tareas probar (explica, audita, sentimiento, libre, escenarios). Vacío = todas.'
+        required: false
+        default: ''
+      sin_pensar:
+        description: 'Probar solo sin el «modo de pensar», como atiende el puente a los suscriptores.'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -41,4 +54,7 @@ jobs:
         working-directory: app
         env:
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          SONDA_MODELOS: ${{ inputs.modelos }}
+          SONDA_TAREAS: ${{ inputs.tareas }}
+          SONDA_SIN_PENSAR: ${{ inputs.sin_pensar && '1' || '0' }}
         run: node scripts/sonda-qwen.mjs

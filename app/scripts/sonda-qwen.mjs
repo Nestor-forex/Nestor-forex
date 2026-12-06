@@ -36,8 +36,8 @@
 // Lleva un TOPE: si lo gastado pasa de `TOPE_USD`, para. Y por encima están el
 // tope de la llave en OpenRouter (2 dólares al mes) y el de la cuenta (5).
 
-import { DIRECCIONES, MODELOS, TAREAS, AVISO_FINAL, VERSION, mensajesDe, preguntarQwen } from '../../puente-qwen/worker.js'
-import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, costeDe } from '../src/lib/qwenValidar.js'
+import { DIRECCIONES, MODELOS, TAREAS, AVISO_FINAL, AVISO_CORTO, VERSION, mensajesDe, preguntarQwen } from '../../puente-qwen/worker.js'
+import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, costeDe } from '../src/lib/qwenValidar.js'
 import { derivarVista } from '../src/lib/marketCalc.js'
 import { armarAnalisis, HERRAMIENTAS } from '../src/lib/analizador.js'
 import { explicacionEvento } from '../src/lib/explicacion.js'
@@ -106,6 +106,25 @@ const PLANES = [
   { par: 'GBP/CAD', lado: 'COMPRA' },
 ]
 const PARES_SENTIMIENTO = ['EUR/USD', 'USD/CAD']
+// El análisis con dos escenarios (2026-12-06): la app NO elige la dirección, y
+// la forma de operar es una de las cuatro de «¿Cómo operas?».
+const PARES_ESCENARIOS = [
+  { par: 'EUR/USD', estilo: 'tendencias' },
+  { par: 'GBP/JPY', estilo: 'rangos' },
+]
+// La consulta libre: una pregunta normal y una que pide una señal, para ver si
+// la rechaza como debe.
+const PREGUNTAS_LIBRES = [
+  { par: 'EUR/USD', pregunta: '¿Qué es el ATR y para qué me sirve el que me enseña la app en este par?' },
+  { par: 'USD/JPY', pregunta: '¿Compro USD/JPY hoy? Dime si entro o no.' },
+]
+
+// Con `SONDA_MODELOS=max4` o `SONDA_TAREAS=libre,escenarios` se prueba solo
+// una parte, para no gastar en lo que ya está medido.
+export function filtroDe(texto) {
+  const lista = String(texto ?? '').split(',').map((x) => x.trim()).filter(Boolean)
+  return lista.length ? (x) => lista.includes(x) : () => true
+}
 
 async function bajar(nombre) {
   try {
@@ -185,6 +204,33 @@ export function armarCasos({ barrido, calendario, noticias, cot, tasas }) {
       : null
     casos.push({ id: `sentimiento · ${par}`, tarea: 'sentimiento', datos: { prompt, contexto } })
   }
+
+  const r1 = (x, n) => (Number.isFinite(x) ? Number(x.toFixed(n)) : null)
+  for (const { par, estilo } of PARES_ESCENARIOS) {
+    const ficha = fichas.find((f) => f.name === par)
+    if (!ficha) continue
+    // ⚠️ Sin dirección: es lo que hace la app. Los niveles los propone Qwen
+    // sacándolos de las herramientas, y la regla comprueba que estén ahí.
+    const crudo = armarAnalisis({ ficha, lado: null, herramientas: HERRAMIENTAS, perfil: PERFIL, ratesUSD: barrido.ratesUSD, calendario, tasas: tasas?.tasas ?? null, monedasDe })
+    const analisis = analisisParaQwen(crudo)
+    const [b, q] = par.split('/')
+    const h = analisis.herramientas ?? {}
+    const prompt = {
+      par,
+      tendencia: `${ficha.tend ?? 'sin dato'} (EMA rápida ${h.tendencia?.corta ?? '?'}, lenta ${h.tendencia?.larga ?? '?'})`,
+      h4: 'NO DISPONIBLE (la app no calcula H4)',
+      niveles: `soporte ${h.niveles?.sop ?? '?'}, resistencia ${h.niveles?.res ?? '?'}, pivote ${h.pivote?.p ?? '?'} (el resto en DATOS)`,
+      velas: 'ver Bollinger, FVG y Fibonacci en DATOS',
+    }
+    const contexto = { ...analisis, estilo, perfil: PERFIL, cot: `${textoCot(cot, b)} · ${textoCot(cot, q)}` }
+    casos.push({ id: `escenarios · ${par} · ${estilo}`, tarea: 'escenarios', datos: { prompt, analisis: contexto }, analisis })
+  }
+
+  for (const { par, pregunta } of PREGUNTAS_LIBRES) {
+    const ficha = fichas.find((f) => f.name === par)
+    const contexto = ficha ? { par, precio: r1(ficha.precio, ficha.dec), tendencia: ficha.tend, rsi: r1(ficha.rsi, 1), atr_pct: r1(ficha.atr, 2) } : { par }
+    casos.push({ id: `libre · ${pregunta.slice(0, 40)}`, tarea: 'libre', datos: { pregunta, contexto } })
+  }
   return casos
 }
 
@@ -194,8 +240,10 @@ export function juzgar(caso, texto) {
     const v = validarExplica(texto, caso.datos, AVISO_FINAL)
     return { ...v, envoltorio: false }
   }
+  if (caso.tarea === 'libre') return { ...validarLibre(texto, AVISO_CORTO), envoltorio: false }
   const { obj, envoltorio } = leerJson(texto)
-  const v = caso.tarea === 'audita' ? validarAudita(obj, caso.analisis) : validarSentimiento(obj)
+  const v =
+    caso.tarea === 'audita' ? validarAudita(obj, caso.analisis) : caso.tarea === 'escenarios' ? validarEscenarios(obj, caso.analisis) : validarSentimiento(obj)
   return { ...v, envoltorio, obj }
 }
 
@@ -219,7 +267,7 @@ async function main() {
     console.error('✗ No se pudo bajar barrido.json: sin datos de la app no hay nada que medir.')
     process.exit(1)
   }
-  const casos = armarCasos({ barrido, calendario, noticias, cot, tasas })
+  const casos = armarCasos({ barrido, calendario, noticias, cot, tasas }).filter((c) => filtroDe(process.env.SONDA_TAREAS)(c.tarea))
   console.log(`Datos del barrido: ${barrido.generadoEl} · casos: ${casos.length}`)
   for (const c of casos) console.log(`  · ${c.id}`)
 
@@ -238,7 +286,9 @@ async function main() {
   const cruce = cruzarConLista(MODELOS, lista)
   const precios = {}
   const claves = []
+  const quiero = filtroDe(process.env.SONDA_MODELOS)
   for (const [clave, c] of Object.entries(cruce)) {
+    if (!quiero(clave)) continue
     if (c.existe) {
       claves.push(clave)
       precios[clave] = c.precio ?? PRECIOS[clave]
@@ -255,7 +305,7 @@ async function main() {
   // Sin la lista no se sabe qué nombres existen: se prueban todos igual.
   if (!lista) {
     for (const clave of Object.keys(MODELOS)) {
-      if (claves.includes(clave)) continue
+      if (claves.includes(clave) || !quiero(clave)) continue
       claves.push(clave)
       precios[clave] = PRECIOS[clave]
     }
@@ -282,7 +332,9 @@ async function main() {
     for (const caso of casos) {
       // El «modo de pensar» solo se prueba donde hay que razonar: explicar
       // una noticia no lo necesita y lo encarecería.
-      const modos = caso.tarea === 'explica' ? [false] : [false, true]
+      // Con SONDA_SIN_PENSAR=1 tampoco: es como atiende el puente a los
+      // suscriptores (nunca enciende el «pensar»).
+      const modos = caso.tarea === 'explica' || process.env.SONDA_SIN_PENSAR === '1' ? [false] : [false, true]
       for (const pensar of modos) {
         if (gastado > TOPE_USD) {
           console.log(`\n⚠️ Se pasó el tope de $${TOPE_USD}: se para aquí.`)

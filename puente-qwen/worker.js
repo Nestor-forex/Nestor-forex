@@ -16,7 +16,9 @@
 //      que si el token es falso Firestore contesta que no, y no hace falta
 //      ninguna llave más aquí.
 //   2. Cuenta sus consultas del día: 5 por suscripción (decisión de Néstor,
-//      2026-11-14). Quien quiera más se las pide al desarrollador.
+//      2026-11-14). Quien quiera más se las pide al desarrollador. El
+//      administrador NO tiene límite (2026-12-06). Una explicación que ya
+//      existe se entrega guardada y no cuenta (ver «LA CAJA DE EXPLICACIONES»).
 //   3. Arma la consulta con las instrucciones de ESTE archivo — la app solo
 //      manda la tarea y los datos, nunca las instrucciones — y se la pasa a
 //      Qwen.
@@ -47,7 +49,7 @@
 // pero los resultados de cada versión se cuentan APARTE: sumar los de antes y
 // los de después da un número que no describe a ninguna de las dos.
 
-export const VERSION = 'v1 · 2026-11-14'
+export const VERSION = 'v2 · 2026-12-06'
 
 // ─────────────────────────────────────────────────────────────────────────
 // LO QUE NO CAMBIA ENTRE CONSULTAS
@@ -61,12 +63,17 @@ export const CORREO_ADMIN = 'nesdian2204@gmail.com'
 export const ORIGENES = ['https://nestor-forex.github.io', 'http://localhost:5173', 'http://localhost:4173']
 
 export const LIMITE_DIARIO = 5
-// El administrador prueba la app mucho más que nadie; con 5 no podría.
-export const LIMITE_ADMIN = 50
+// ⚠️ El administrador NO tiene límite propio (Néstor, 2026-12-06: «ese límite
+// es solamente para los suscriptores, no para mí»). Lo único que le frena es el
+// techo de toda la cuenta de abajo y los topes de gasto de OpenRouter, que
+// existen para cuando algo se pone a repetir solo, no para él.
+export const LIMITE_ADMIN = Infinity
 // Un techo para TODA la cuenta en un día, por encima del de cada persona. Si
 // algo se pone a repetir (un fallo en la app, alguien con muchas cuentas), esto
 // corta antes de que llegue el tope de gasto de OpenRouter.
 export const TECHO_DIARIO_TOTAL = 400
+// Cuánto tiempo se guarda una explicación ya hecha (ver `claveExplicacion`).
+export const DIAS_CAJA = 30
 
 // Colombia no cambia la hora en el año: el día se cuenta en su hora (UTC−5),
 // que es la de Néstor y la de casi todos los suscriptores que se esperan. Con
@@ -169,10 +176,62 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y sin \`\`\`, con 
  "datos_que_faltan": [lista de textos],
  "justificacion": "texto en español de 60 palabras como mucho"}`
 
+// ── La consulta libre (2026-12-06) ───────────────────────────────────────
+// Néstor: «Qwen debe estar disponible al suscriptor para hacerle la consulta
+// que quiera, dentro de su límite». La persona escribe la pregunta y la app
+// manda, si los tiene, los datos de la pantalla en la que está.
+// La frase final de la consulta libre. Es la de «¿Qué significa?» sin la parte
+// de «para que entiendas la noticia», que aquí no aplica — la prueba comprueba
+// que las dos empiecen igual.
+export const AVISO_CORTO = 'Esto no es una señal ni una recomendación de comprar o vender. La decisión de operar es solo tuya.'
+export const MAX_PREGUNTA = 1000
+
+export const SISTEMA_LIBRE = `${SISTEMA_COMUN}
+Tu tarea: contestar la pregunta que te hace una persona que usa la app.
+- Escribe en español, en texto plano (sin títulos, sin tablas, sin negritas), de 200 palabras como mucho.
+- Puedes explicar conceptos de trading, cómo funciona una herramienta de la app y qué dicen los DATOS que te manda la app, si los hay.
+- Si te pide noticias, precios o datos de hoy que NO están en DATOS, di que no los tienes: no tienes acceso a internet en esta versión.
+- Si te pregunta si debe comprar o vender, o te pide una señal o una entrada: NO se la des. Explica qué dicen los datos a favor y en contra, y dile que el Analizador de la app le arma dos escenarios para que decida él.
+- PROHIBIDO recomendar una dirección: nada de «te recomiendo comprar», «deberías vender», «es buen momento para entrar» ni parecidos.
+- Termina SIEMPRE con esta frase exacta, sin cambiarle nada: "${AVISO_CORTO}"`
+
+// ── El análisis completo con dos escenarios (2026-12-06) ──────────────────
+// ⚠️ PROMPT 2 TAL CUAL (copiado de `notas/qwen-conversacion.md`). Ya pedía
+// «2 escenarios operativos claros… con sus niveles de precio exactos», que es
+// lo que eligió Néstor el 2026-12-06: un análisis técnico y fundamental con
+// todas las herramientas de la app, que termina en DOS escenarios y deja la
+// dirección a la persona. NO elige uno: elegir sería una señal, y la app no da
+// señales (y la política de Paddle no deja venderlas).
+// Lo que se le añade: los datos de la app (técnicos y fundamentales), la forma
+// de operar de la persona, la prohibición de elegir y el formato JSON para
+// poder comprobar que no inventa ningún nivel.
+export const PROMPT_2 = `Actúa como un Trader Profesional de Acción del Precio y Flujo de Órdenes (Order Flow). Analiza la estructura de mercado del par {par} basándote en los siguientes datos.
+Datos de entrada: Tendencia en Diario (D1): {tendencia} · Tendencia en 4 Horas (H4): {h4} · Niveles clave de liquidez/soporte/resistencia: {niveles} · Comportamiento reciente de las velas: {velas}.
+Tu tarea: Define la estructura de mercado actual (Tendencia, Rango o Transición). Identifica dónde está la liquidez institucional más probable (Buy-side o Sell-side liquidity) que el mercado podría buscar antes de moverse en la dirección de la tendencia. Proporciona 2 escenarios operativos claros: Escenario A (Continuación de tendencia) y Escenario B (Invalidación y reversión), con sus niveles de precio exactos.`
+
+export const SISTEMA_ESCENARIOS = `${SISTEMA_COMUN}
+Vas a analizar un par con TODAS las herramientas de la app que vienen en DATOS: técnicas (tendencia, medias, RSI, ATR, soportes y resistencias, pivote, Bollinger, Fibonacci, FVG, fuerza de las divisas, compresión) y fundamentales (calendario, tasas y swap, COT, correlaciones, estacionalidad), más la forma de operar de la persona ("estilo") y su perfil de riesgo.
+- Los dos escenarios van en direcciones OPUESTAS: uno de compra y otro de venta.
+- Cada nivel (entrada, Stop-loss, Take-profit) tiene que ser un precio que ESTÉ en DATOS: el precio actual, un soporte, una resistencia, el pivote, una media, una banda, un nivel de Fibonacci o un borde de FVG. No inventes niveles.
+- PROHIBIDO decir cuál de los dos escenarios es mejor, cuál elegirías o cuál conviene: la dirección la elige la persona. Nada de «recomiendo», «te sugiero», «la mejor opción» ni parecidos.
+- Si falta un dato (por ejemplo la tendencia en H4, que la app no calcula), dilo en "datos_que_faltan".
+Responde SOLO con un objeto JSON, sin texto antes ni después y sin \`\`\`, con exactamente estas claves:
+{"estructura": "Tendencia" | "Rango" | "Transición",
+ "liquidez": "Buy-side" | "Sell-side" | "sin dato",
+ "resumen": "texto en español de 80 palabras como mucho: lo técnico y lo fundamental",
+ "escenario_a": {"nombre": "Continuación de tendencia", "lado": "COMPRA" | "VENTA", "condicion": "qué tendría que pasar", "entrada": número, "sl": número, "tp": número, "invalida": "qué lo invalida"},
+ "escenario_b": {"nombre": "Invalidación y reversión", "lado": "COMPRA" | "VENTA", "condicion": "texto", "entrada": número, "sl": número, "tp": número, "invalida": "texto"},
+ "que_vigilar": [lista de textos cortos],
+ "datos_que_faltan": [lista de textos]}`
+
+// `maxDatos`: cuánto pueden ocupar los datos de una consulta. El análisis
+// completo trae todas las herramientas y ocupa más que una noticia.
 export const TAREAS = Object.freeze({
-  explica: { sistema: SISTEMA_EXPLICA, maxTokens: 400, formato: 'texto' },
-  audita: { sistema: SISTEMA_AUDITA, maxTokens: 600, formato: 'json' },
-  sentimiento: { sistema: SISTEMA_SENTIMIENTO, maxTokens: 600, formato: 'json' },
+  explica: { sistema: SISTEMA_EXPLICA, maxTokens: 400, formato: 'texto', maxDatos: 20000 },
+  audita: { sistema: SISTEMA_AUDITA, maxTokens: 600, formato: 'json', maxDatos: 20000 },
+  sentimiento: { sistema: SISTEMA_SENTIMIENTO, maxTokens: 600, formato: 'json', maxDatos: 20000 },
+  libre: { sistema: SISTEMA_LIBRE, maxTokens: 600, formato: 'texto', maxDatos: 20000 },
+  escenarios: { sistema: SISTEMA_ESCENARIOS, maxTokens: 900, formato: 'json', maxDatos: 40000 },
 })
 
 // Rellena {clave} con el valor; lo que falte queda como «no hay» en vez de
@@ -198,6 +257,10 @@ export function mensajesDe(tarea, datos) {
     usuario = `${rellenar(PROMPT_4, d.prompt ?? {})}\n\nDATOS (los pone la app):\n${JSON.stringify(d.analisis ?? null)}`
   } else if (tarea === 'sentimiento') {
     usuario = `${rellenar(PROMPT_3, d.prompt ?? {})}\n\nDATOS (los pone la app):\n${JSON.stringify(d.contexto ?? null)}`
+  } else if (tarea === 'escenarios') {
+    usuario = `${rellenar(PROMPT_2, d.prompt ?? {})}\n\nDATOS (los pone la app):\n${JSON.stringify(d.analisis ?? null)}`
+  } else if (tarea === 'libre') {
+    usuario = `PREGUNTA de la persona:\n${String(d.pregunta ?? '').slice(0, MAX_PREGUNTA)}\n\nDATOS (los pone la app):\n${JSON.stringify(d.contexto ?? null)}`
   } else {
     usuario = `Explícame esto en palabras sencillas.\n\nDATOS (los pone la app):\n${JSON.stringify(d)}`
   }
@@ -351,6 +414,42 @@ export function limiteDe(email) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
+// LA CAJA DE EXPLICACIONES (2026-12-06)
+// ─────────────────────────────────────────────────────────────────────────
+// La explicación de una noticia es la MISMA para todos los suscriptores. La
+// primera persona que la pide gasta una consulta; a las demás se les entrega
+// guardada y NO les cuenta (lo eligió Néstor el 2026-12-06). Así los botones
+// «Explícamelo» casi no gastan las 5 consultas del día, y además sale más
+// barato: se le pregunta a Qwen una vez por noticia, no una por persona.
+//
+// ⚠️ La clave lleva la VERSIÓN de las instrucciones y el MODELO: una
+// explicación hecha con otras instrucciones no se entrega como si fuera de
+// éstas. Y lleva los datos con las claves ordenadas, para que el mismo dato
+// mandado en otro orden no cuente como otro.
+// ⚠️ Solo se guarda una explicación que termina con el aviso: una respuesta
+// cortada o rara no se le entrega a todos los demás.
+
+/** El JSON de un valor con las claves de los objetos ordenadas. */
+export function jsonEstable(v) {
+  if (Array.isArray(v)) return `[${v.map(jsonEstable).join(',')}]`
+  if (v && typeof v === 'object') {
+    return `{${Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => `${JSON.stringify(k)}:${jsonEstable(v[k])}`).join(',')}}`
+  }
+  return JSON.stringify(v ?? null)
+}
+
+export async function claveExplicacion(datos, modelo) {
+  const texto = `${VERSION}|${modelo}|${jsonEstable(datos ?? null)}`
+  const huella = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto))
+  const hex = [...new Uint8Array(huella)].map((b) => b.toString(16).padStart(2, '0')).join('')
+  return `x:${hex}`
+}
+
+export function sePuedeGuardar(texto) {
+  return typeof texto === 'string' && texto.includes(AVISO_FINAL)
+}
+
+// ─────────────────────────────────────────────────────────────────────────
 // LA PUERTA
 // ─────────────────────────────────────────────────────────────────────────
 
@@ -404,7 +503,12 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   if (!TAREAS[tarea]) return responder({ ok: false, codigo: 'tareaDesconocida' }, 400, origen)
   // Los datos de una consulta normal ocupan unos pocos KB. Un tope evita que
   // alguien mande un libro entero y lo pague Néstor.
-  if (JSON.stringify(pedido.datos ?? null).length > 20000) return responder({ ok: false, codigo: 'datosGrandes' }, 413, origen)
+  if (JSON.stringify(pedido.datos ?? null).length > TAREAS[tarea].maxDatos) return responder({ ok: false, codigo: 'datosGrandes' }, 413, origen)
+  if (tarea === 'libre') {
+    const pregunta = pedido.datos?.pregunta
+    if (typeof pregunta !== 'string' || !pregunta.trim()) return responder({ ok: false, codigo: 'sinPregunta' }, 400, origen)
+    if (pregunta.length > MAX_PREGUNTA) return responder({ ok: false, codigo: 'preguntaLarga', max: MAX_PREGUNTA }, 413, origen)
+  }
   // ⚠️ El modelo lo decide el PUENTE, nunca el teléfono: si la app pudiera
   // pedir otro, alguien podría elegir el más caro. `QWEN_MODELO` en Cloudflare
   // sirve para cambiarlo sin volver a pegar el archivo.
@@ -422,7 +526,22 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   const usadas = Number(await env.CUENTAS.get(claveUsuario)) || 0
   const total = Number(await env.CUENTAS.get(claveTotal)) || 0
   const limite = limiteDe(quien.email)
-  if (usadas >= limite) return responder({ ok: false, codigo: 'limiteDiario', usadas, limite }, 429, origen)
+  // ⚠️ Infinity no existe en JSON: al teléfono le llega `null`, que la app lee
+  // como «sin límite».
+  const limiteJson = Number.isFinite(limite) ? limite : null
+
+  // ── La caja: una explicación ya hecha se entrega sin contar ────────────
+  // Va ANTES del límite: quien ya gastó sus 5 puede seguir leyendo las
+  // explicaciones que otros pidieron, porque no cuestan nada.
+  const claveCaja = tarea === 'explica' ? await claveExplicacion(pedido.datos, modelo) : null
+  if (claveCaja) {
+    const guardada = await env.CUENTAS.get(claveCaja)
+    if (guardada) {
+      return responder({ ok: true, tarea, version: VERSION, modelo, texto: guardada, guardada: true, usadas, limite: limiteJson, tokens: null }, 200, origen)
+    }
+  }
+
+  if (usadas >= limite) return responder({ ok: false, codigo: 'limiteDiario', usadas, limite: limiteJson }, 429, origen)
   if (total >= TECHO_DIARIO_TOTAL) return responder({ ok: false, codigo: 'techoTotal' }, 429, origen)
   const dosDias = 2 * 24 * 3600
   await env.CUENTAS.put(claveUsuario, String(usadas + 1), { expirationTtl: dosDias })
@@ -444,6 +563,10 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
     return responder({ ok: false, codigo: 'qwenFallo' }, 502, origen)
   }
 
+  if (claveCaja && sePuedeGuardar(r.contenido)) {
+    await env.CUENTAS.put(claveCaja, r.contenido, { expirationTtl: DIAS_CAJA * 24 * 3600 })
+  }
+
   return responder(
     {
       ok: true,
@@ -451,8 +574,9 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
       version: VERSION,
       modelo,
       texto: r.contenido,
+      guardada: false,
       usadas: usadas + 1,
-      limite,
+      limite: limiteJson,
       tokens: r.uso ? { entrada: r.uso.prompt_tokens ?? null, salida: r.uso.completion_tokens ?? null } : null,
     },
     200,
