@@ -1,4 +1,5 @@
-// SONDA DE QWEN — los tres modelos con datos reales de la app (2026-11-14).
+// SONDA DE QWEN — los cuatro modelos con datos reales de la app (2026-11-14;
+// pasada a OpenRouter el 2026-12-06, cuando Alibaba rechazó la cuenta).
 //
 // ─────────────────────────────────────────────────────────────────────────
 // PARA QUÉ
@@ -6,11 +7,13 @@
 // Antes de elegir el modelo de Qwen hay que MEDIR, no adivinar. El más barato
 // puede fallar justo en lo que importa (respetar el formato, no tocar los
 // números de la app, no decir «compra» al explicar una noticia) y el más caro
-// puede no notarse. Esto le hace las MISMAS preguntas a los tres —Flash, Plus y
-// Max— con los datos publicados de hoy, y mide:
-//   · si responde, y en qué dirección de Alibaba;
+// puede no notarse. Esto le hace las MISMAS preguntas a los cuatro —Flash,
+// Plus, Max y Qwen4-Max— con los datos publicados de hoy, y mide:
+//   · si el modelo existe en OpenRouter y a qué precio (de su lista pública);
+//   · si responde;
 //   · cuánto tarda;
-//   · cuántos tokens gasta y cuánto cuesta, con los precios leídos el 2026-11-13;
+//   · cuántos tokens gasta y cuánto cuesta: el coste que devuelve OpenRouter
+//     en cada consulta, y si no viene, con los precios de su lista;
 //   · si cumple las reglas (`src/lib/qwenValidar.js`, las mismas que usará la app).
 //
 // Las instrucciones NO están aquí: se importan de `puente-qwen/worker.js`, que
@@ -29,8 +32,9 @@
 //   4. Con tan pocas respuestas, un 100 % y un 80 % de formato correcto no se
 //      distinguen. Lo que sí se ve es un modelo que falla casi siempre.
 //
-// ⚠️ GASTA DINERO DE VERDAD, poco: unas 36 consultas, del orden de 50
-// centavos. Lleva un TOPE: si lo gastado pasa de `TOPE_USD`, para.
+// ⚠️ GASTA DINERO DE VERDAD, poco: unas 48 consultas, menos de un dólar.
+// Lleva un TOPE: si lo gastado pasa de `TOPE_USD`, para. Y por encima están el
+// tope de la llave en OpenRouter (2 dólares al mes) y el de la cuenta (5).
 
 import { DIRECCIONES, MODELOS, TAREAS, AVISO_FINAL, VERSION, mensajesDe, preguntarQwen } from '../../puente-qwen/worker.js'
 import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, costeDe } from '../src/lib/qwenValidar.js'
@@ -40,16 +44,59 @@ import { explicacionEvento } from '../src/lib/explicacion.js'
 import { monedasDe } from '../src/lib/pairs.js'
 
 const RAIZ = 'https://raw.githubusercontent.com/Nestor-forex/Nestor-forex/datos/estado'
-export const TOPE_USD = 2
+// Por debajo del tope de la llave de la sonda (2 dólares al mes), para que la
+// sonda pare sola antes de que OpenRouter le corte a medias.
+export const TOPE_USD = 1.5
 
 // Por millón de tokens, región Singapur, leídos en qwencloud.com el
 // 2026-11-13. El Plus va con el precio NORMAL, no con el 20 % de descuento,
-// que puede ser temporal. Ver `notas/qwen-conversacion.md`.
+// que puede ser temporal. Ver `notas/qwen-conversacion.md`. Solo son el
+// RESPALDO: la sonda usa los de la lista de OpenRouter y, mejor aún, el coste
+// que OpenRouter devuelve en cada consulta. Qwen4-Max no tiene precio
+// anotado: sale de la lista.
 export const PRECIOS = Object.freeze({
   flash: { entrada: 0.15, salida: 0.47, cache: 0.016 },
   plus: { entrada: 0.4, salida: 1.6, cache: 0.08 },
   max: { entrada: 2, salida: 6, cache: 0.25 },
+  max4: null,
 })
+
+/**
+ * Los precios de un modelo en la lista de OpenRouter, por millón de tokens.
+ * OpenRouter los da en dólares POR TOKEN y como texto ("0.0000004"). `null`
+ * si no viene el número: nunca un precio inventado.
+ */
+export function precioDeLista(m) {
+  const n = (x) => (x === undefined || x === null || x === '' ? NaN : Number(x))
+  const e = n(m?.pricing?.prompt)
+  const s = n(m?.pricing?.completion)
+  if (!Number.isFinite(e) || !Number.isFinite(s)) return null
+  const c = n(m?.pricing?.input_cache_read)
+  return { entrada: e * 1e6, salida: s * 1e6, cache: (Number.isFinite(c) ? c : e) * 1e6 }
+}
+
+/**
+ * Cruza los modelos del puente con la lista de OpenRouter. Devuelve, por
+ * clave, si existe, su precio y —si no existe— los nombres parecidos, para
+ * poder corregir el nombre en `worker.js` sin adivinar.
+ */
+export function cruzarConLista(modelos, lista) {
+  const ids = new Map((lista ?? []).map((m) => [m.id, m]))
+  const qwen = (lista ?? []).filter((m) => /qwen/i.test(m.id ?? ''))
+  const out = {}
+  for (const [clave, id] of Object.entries(modelos)) {
+    const m = ids.get(id)
+    if (m) {
+      out[clave] = { id, existe: true, precio: precioDeLista(m) }
+      continue
+    }
+    // «qwen/qwen3.8-max» → busca los que contengan «3.8» y «max».
+    const trozos = id.replace(/^qwen\//, '').replace(/^qwen/, '').split(/[-.]/).filter(Boolean)
+    const parecidos = qwen.map((x) => x.id).filter((x) => trozos.every((t) => x.toLowerCase().includes(t.toLowerCase())))
+    out[clave] = { id, existe: false, precio: null, parecidos }
+  }
+  return out
+}
 
 // Un perfil de prueba, no el de nadie.
 const PERFIL = { capital: 1000, riesgoPct: 1, limiteDiarioPct: 3, maxPerdidasSeguidas: 3 }
@@ -158,9 +205,9 @@ const mediana = (xs) => {
 }
 
 async function main() {
-  const llave = process.env.QWEN_KEY
+  const llave = process.env.OPENROUTER_KEY
   if (!llave) {
-    console.error('✗ Falta el secreto QWEN_KEY. Ver puente-qwen/README.md.')
+    console.error('✗ Falta el secreto OPENROUTER_KEY. Ver puente-qwen/README.md.')
     process.exit(1)
   }
   console.log(`Sonda de Qwen · instrucciones ${VERSION}\n`)
@@ -176,24 +223,62 @@ async function main() {
   console.log(`Datos del barrido: ${barrido.generadoEl} · casos: ${casos.length}`)
   for (const c of casos) console.log(`  · ${c.id}`)
 
-  // ── 1. ¿Qué dirección responde? ───────────────────────────────────────
-  console.log('\n1 · La dirección de Alibaba')
-  let direccion = null
-  for (const d of DIRECCIONES) {
-    const r = await preguntarQwen({ llave, direccion: d, modelo: MODELOS.flash, mensajes: [{ role: 'user', content: 'Responde solo: ok' }], maxTokens: 10 })
-    console.log(`  ${r.ok ? '✓' : '✗'} ${d} → ${r.ok ? `responde (${r.ms} ms)` : `${r.estado} ${r.detalle}`}`)
-    if (r.ok && !direccion) direccion = d
+  // ── 0. ¿Están los modelos en OpenRouter, y a qué precio? ─────────────
+  // La lista de modelos es pública: no gasta ni pide la llave.
+  const direccion = DIRECCIONES[0]
+  console.log(`\n0 · Los modelos en la lista de OpenRouter`)
+  let lista = null
+  try {
+    const r = await fetch(`${direccion}/models`)
+    lista = r.ok ? (await r.json())?.data ?? null : null
+    if (!r.ok) console.log(`  ✗ la lista contestó ${r.status}`)
+  } catch (e) {
+    console.log(`  ✗ no se pudo bajar la lista: ${e?.message ?? e}`)
   }
-  if (!direccion) {
-    console.error('\n✗ Ninguna dirección respondió. Mirar el error de arriba: si dice 401, la llave está mal copiada; si dice 403, puede faltar activar el modelo.')
+  const cruce = cruzarConLista(MODELOS, lista)
+  const precios = {}
+  const claves = []
+  for (const [clave, c] of Object.entries(cruce)) {
+    if (c.existe) {
+      claves.push(clave)
+      precios[clave] = c.precio ?? PRECIOS[clave]
+      const p = precios[clave]
+      console.log(`  ✓ ${clave.padEnd(5)} ${c.id} · $${p ? p.entrada.toFixed(3) : '?'} entrada / $${p ? p.salida.toFixed(3) : '?'} salida por millón de tokens`)
+    } else {
+      console.log(`  ✗ ${clave.padEnd(5)} ${c.id} NO está en la lista${c.parecidos?.length ? ` · parecidos: ${c.parecidos.join(', ')}` : ''}`)
+    }
+  }
+  if (lista) {
+    const todos = lista.filter((m) => /^qwen\//i.test(m.id ?? '')).map((m) => m.id).sort()
+    console.log(`  (todos los de Qwen en OpenRouter: ${todos.length}) ${todos.join(' · ')}`)
+  }
+  // Sin la lista no se sabe qué nombres existen: se prueban todos igual.
+  if (!lista) {
+    for (const clave of Object.keys(MODELOS)) {
+      if (claves.includes(clave)) continue
+      claves.push(clave)
+      precios[clave] = PRECIOS[clave]
+    }
+  }
+  if (!claves.length) {
+    console.error('\n✗ Ninguno de los modelos está en OpenRouter con ese nombre. Corregir `MODELOS` en puente-qwen/worker.js con los nombres de arriba.')
+    process.exit(1)
+  }
+
+  // ── 1. ¿Responde? ─────────────────────────────────────────────────────
+  console.log('\n1 · ¿Responde OpenRouter con la llave?')
+  const prueba = await preguntarQwen({ llave, direccion, modelo: MODELOS[claves[0]], mensajes: [{ role: 'user', content: 'Responde solo: ok' }], maxTokens: 10 })
+  console.log(`  ${prueba.ok ? '✓' : '✗'} ${MODELOS[claves[0]]} → ${prueba.ok ? `responde (${prueba.ms} ms)` : `${prueba.estado} ${prueba.detalle}`}`)
+  if (!prueba.ok) {
+    console.error('\n✗ No respondió. Si dice 401, la llave está mal copiada; si dice 402, no hay saldo o la llave llegó a su tope; si dice 404, el modelo no está disponible con la configuración de privacidad de la cuenta.')
     process.exit(1)
   }
 
   // ── 2. Las preguntas ──────────────────────────────────────────────────
-  console.log(`\n2 · Las preguntas (en ${direccion})`)
+  console.log(`\n2 · Las preguntas (por OpenRouter)`)
   const filas = []
   let gastado = 0
-  fuera: for (const clave of Object.keys(MODELOS)) {
+  fuera: for (const clave of claves) {
     for (const caso of casos) {
       // El «modo de pensar» solo se prueba donde hay que razonar: explicar
       // una noticia no lo necesita y lo encarecería.
@@ -204,7 +289,8 @@ async function main() {
           break fuera
         }
         const r = await preguntarQwen({ llave, direccion, modelo: MODELOS[clave], mensajes: mensajesDe(caso.tarea, caso.datos), maxTokens: TAREAS[caso.tarea].maxTokens + (pensar ? 4000 : 0), pensar })
-        const coste = r.ok ? costeDe(r.uso, PRECIOS[clave]) : null
+        // El coste que dice OpenRouter, y si no viene, el calculado.
+        const coste = r.ok ? (Number.isFinite(r.uso?.cost) ? r.uso.cost : costeDe(r.uso, precios[clave])) : null
         if (Number.isFinite(coste)) gastado += coste
         const j = r.ok ? juzgar(caso, r.contenido) : { ok: false, fallos: [`http_${r.estado}`], envoltorio: false }
         filas.push({ clave, pensar, caso: caso.id, tarea: caso.tarea, ok: j.ok, fallos: j.fallos, envoltorio: j.envoltorio, ms: r.ms, coste, uso: r.uso })
@@ -218,7 +304,7 @@ async function main() {
   // ── 3. El resumen ─────────────────────────────────────────────────────
   console.log('\n3 · Resumen por modelo (CUMPLE = respeta todas las reglas de su tarea)\n')
   console.log('modelo          tarea         n   cumple   ms mediana   $ por consulta')
-  for (const clave of Object.keys(MODELOS)) {
+  for (const clave of claves) {
     for (const pensar of [false, true]) {
       for (const tarea of Object.keys(TAREAS)) {
         const f = filas.filter((x) => x.clave === clave && x.pensar === pensar && x.tarea === tarea)
@@ -235,7 +321,7 @@ async function main() {
   const fallosPorCodigo = {}
   for (const f of filas) for (const c of f.fallos) fallosPorCodigo[c] = (fallosPorCodigo[c] ?? 0) + 1
   console.log(`\nFallos por motivo: ${Object.keys(fallosPorCodigo).length ? JSON.stringify(fallosPorCodigo) : 'ninguno'}`)
-  console.log(`Gastado en esta sonda: $${gastado.toFixed(4)} (con los precios normales, sin el descuento del Plus)`)
+  console.log(`Gastado en esta sonda: $${gastado.toFixed(4)} (el coste que devolvió OpenRouter; si no vino, el calculado con su lista)`)
   console.log('\n⚠️ Esto mide si OBEDECE y cuánto CUESTA. Si acierta el mercado lo dirá la medición diaria, no esto.')
 
   if (!filas.some((f) => f.ok || f.uso)) process.exit(1)

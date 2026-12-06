@@ -1,57 +1,77 @@
 # El puente de Qwen
 
-Dos piezas, y cada una lleva **su propia llave de Qwen**:
+**Desde el 2026-12-06 va por OpenRouter**, no directo con Alibaba: Alibaba
+rechazó dos veces la verificación de identidad de la cuenta. OpenRouter vende
+los mismos modelos de Qwen (por dentro siguen pasando por Alibaba), cobra lo
+mismo y no pide esa verificación.
+
+Dos piezas, y cada una lleva **su propia llave de OpenRouter**:
 
 | pieza | dónde corre | para qué | la llave va en |
 |---|---|---|---|
-| **la sonda** (`app/scripts/sonda-qwen.mjs`) | GitHub Actions, a mano | elegir el modelo midiendo los tres | secreto de GitHub `QWEN_KEY` |
-| **el puente** (`puente-qwen/worker.js`) | Cloudflare | atender a los suscriptores desde la app | secreto de Cloudflare `QWEN_KEY` |
+| **la sonda** (`app/scripts/sonda-qwen.mjs`) | GitHub Actions, a mano | elegir el modelo midiendo los cuatro | secreto de GitHub `OPENROUTER_KEY` |
+| **el puente** (`puente-qwen/worker.js`) | Cloudflare | atender a los suscriptores desde la app | secreto de Cloudflare `OPENROUTER_KEY` |
 
 **Por qué dos llaves y no una:** si una se escapa o se pone a gastar por un
-fallo, se borra esa sola en Alibaba y la otra sigue funcionando. Y en Model
-Studio se puede poner **un tope de gasto por llave** (Budgets → API Key level).
+fallo, se borra esa sola y la otra sigue funcionando. Y cada llave lleva **su
+propio tope de gasto** en OpenRouter.
 
 ⚠️ **Ninguna llave se pega en un chat, en un correo ni en un archivo del
-repositorio.** Los dos repositorios son públicos. La llave se copia de Alibaba
-y se pega directamente en GitHub o en Cloudflare, y nada más.
+repositorio.** Los dos repositorios son públicos. La llave se copia de
+OpenRouter y se pega directamente en GitHub o en Cloudflare, y nada más.
 
 ---
 
-## A · La llave de la sonda (en GitHub)
+## Cómo quedó la cuenta de OpenRouter (2026-12-06)
 
-### 1. Crear la llave en Alibaba
+- **Saldo:** 5 dólares, recargados con la tarjeta de ARQ (pagó 5,80 con la
+  comisión de 0,80). **Sin recarga automática**, a propósito.
+- **Tope de gasto de la cuenta:** 5 dólares al mes (Panel de control →
+  Configuración → Presupuestos y datos).
+- **Privacidad** (Cuenta → Privacidad):
+  - **Entrenamiento con nuestras preguntas: los cuatro interruptores APAGADOS.**
+    Es lo que de verdad importa.
+  - **«Retención de datos cero»: APAGADO.** Con él encendido, los modelos de
+    Qwen de Alibaba desaparecían de la lista, porque Alibaba guarda las
+    preguntas un tiempo. Lo que le mandamos a Qwen son datos del mercado, nada
+    personal. ⚠️ Para el proyecto de verificación de candidatos, que sí lleva
+    datos personales, esto NO vale: allí hará falta cero retención.
+- **Claves:**
+  - `pruebas-github`: tope de 2 dólares al mes, vence en un año. Guardada como
+    secreto `OPENROUTER_KEY` en GitHub.
+  - La que OpenRouter creó sola al abrir la cuenta (tope de 100 dólares, sin
+    nombre) **hay que borrarla**: no se usa.
+  - La del puente (`puente-cloudflare`) todavía no existe: se crea cuando la
+    app tenga el botón.
 
-1. Entra en la consola de **Model Studio** (región **Singapur**).
-2. En el menú, entra en **API Key** (o la tarjeta «API Key» de la portada).
-3. Pulsa **Create API Key** (crear).
-4. Si pide un nombre o descripción, pon **`sonda-github`**. Si pide elegir un
-   espacio de trabajo, deja el que viene («default workspace»).
-5. Pulsa el botón de **copiar** que sale al lado de la llave. **No la escribas
-   en ningún sitio más.**
+---
 
-### 2. Guardarla en GitHub
+## A · La llave de la sonda (en GitHub) — HECHO el 2026-12-06
 
-1. Abre el repositorio **Nestor-forex** en GitHub.
-2. Arriba, pulsa **Settings** (el engranaje).
-3. En el menú de la izquierda: **Secrets and variables** → **Actions**.
-4. Pulsa el botón verde **New repository secret**.
-5. En **Name** escribe exactamente: `QWEN_KEY`
-6. En **Secret** pega la llave (Ctrl + V).
-7. Pulsa **Add secret**.
+1. En OpenRouter: **Panel de control** → **Claves** → crear.
+2. Nombre **`pruebas-github`**, caducidad **1 año**, límite de crédito **2
+   dólares**, restablecer **mensual**.
+3. Antes de pulsar «Crear», dejar abierta otra pestaña en
+   `github.com/Nestor-forex/Nestor-forex/settings/secrets/actions` →
+   **New repository secret** → Name **`OPENROUTER_KEY`**.
+4. Crear, copiar la llave (sale una sola vez), pegarla en GitHub y **Add
+   secret**.
 
-Es lo mismo que se hizo con `TWELVEDATA_KEY`. GitHub la guarda cifrada y no la
-enseña nunca más: ni a ti, ni en los registros.
-
-### 3. Lanzar la sonda
+### Lanzar la sonda
 
 1. En el repositorio, arriba: **Actions**.
-2. A la izquierda: **Sonda de Qwen (tres modelos)**.
+2. A la izquierda: **Sonda de Qwen (cuatro modelos)**.
 3. A la derecha: **Run workflow** → **Run workflow**.
-4. Tarda unos minutos. Gasta del orden de **50 centavos** (lleva un tope de 2
-   dólares dentro, y por encima está el de 10 dólares al mes de Model Studio).
+4. Tarda unos minutos y gasta menos de un dólar (lleva un tope de 1,5 dólares
+   dentro, y por encima están el de la llave y el de la cuenta).
 
-Si sale en rojo en el paso «1 · La dirección de Alibaba»: un **401** es que la
-llave quedó mal pegada; un **403** puede ser que falte activar el modelo.
+Lo primero que hace es mirar en la lista pública de OpenRouter si los cuatro
+modelos existen con ese nombre y a qué precio. Si alguno no está, lo dice y
+enseña los nombres parecidos, para corregir `MODELOS` en `worker.js`.
+
+Si sale en rojo en «1 · ¿Responde?»: un **401** es que la llave quedó mal
+pegada; un **402**, que no hay saldo o la llave llegó a su tope; un **404**,
+que el modelo no está disponible con la configuración de privacidad.
 
 ---
 
@@ -68,10 +88,10 @@ Esto **todavía no hace falta**: el puente se monta cuando la app tenga el botó
    **KV** → **Create** → nombre **`nf-qwen-cuentas`**. Luego, en el Worker:
    **Settings** → **Bindings** → **Add** → **KV namespace** → nombre de la
    variable **`CUENTAS`** (exacto, en mayúsculas) → elige `nf-qwen-cuentas`.
-4. **La llave:** crea en Alibaba **otra** llave, con el nombre
-   **`puente-cloudflare`**. En el Worker: **Settings** → **Variables and
-   Secrets** → **Add** → tipo **Secret** → nombre **`QWEN_KEY`** → pega la
-   llave → **Deploy**.
+4. **La llave:** crea en OpenRouter **otra** llave, con el nombre
+   **`puente-cloudflare`** y su propio tope. En el Worker: **Settings** →
+   **Variables and Secrets** → **Add** → tipo **Secret** → nombre
+   **`OPENROUTER_KEY`** → pega la llave → **Deploy**.
 5. Comprobar: abre la dirección del Worker (`…workers.dev`) en el navegador.
    Tiene que contestar `{"ok":true,"version":"…"}`. Si contesta otra cosa,
    mándame captura.

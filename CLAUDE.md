@@ -17947,3 +17947,46 @@ sin desplazamiento lateral, en las dos apps y en árabe.
 📌 La primera comprobación de la cabecera **no mordía**: buscaba `minWidth: 0`
 y el comentario que lo explica ya lo contenía. Ahora mira el código sin
 comentarios. Es «contar apariciones no es leer», otra vez.
+
+---
+
+# Qwen pasa por OpenRouter (2026-12-06). Solo Swing
+
+Alibaba rechazó dos veces la verificación de identidad, así que el puente
+(`puente-qwen/worker.js`) y la sonda (`app/scripts/sonda-qwen.mjs`) hablan ahora
+con **OpenRouter** (`https://openrouter.ai/api/v1`, compatible con OpenAI). Los
+mismos modelos de Qwen, nombrados `qwen/...`, y la sonda compara **cuatro**:
+flash, plus, max y Qwen4-Max.
+
+- El secreto es **`OPENROUTER_KEY`** (GitHub para la sonda; Cloudflare para el
+  puente, con OTRA llave). El puente acepta todavía `QWEN_KEY` por si acaso.
+- ⚠️ **Los nombres de los modelos son una suposición.** La sonda baja primero la
+  lista pública de OpenRouter (`/models`), dice cuáles existen, su precio y los
+  nombres parecidos de los que no. Con eso se corrige `MODELOS`.
+- El coste sale de `usage.cost` que manda OpenRouter (`usage: {include: true}`);
+  la tabla de precios es solo el respaldo. Razonamiento: `reasoning: {enabled}`.
+- Topes: cuenta 5 USD/mes, llave `pruebas-github` 2 USD/mes, sonda 1,5 USD.
+- Privacidad: entrenamiento APAGADO; «retención cero» APAGADO (con él, los
+  modelos de Alibaba no salen). Aquí solo viajan datos de mercado. ⚠️ Para el
+  proyecto de verificación de candidatos, que lleva datos personales, NO vale.
+- Detalle y clics: `puente-qwen/README.md`.
+
+## Qwen4-Max, elegido (2026-12-06)
+
+Dos corridas de la sonda (0,27 USD en total), con los datos reales de la app:
+
+| modelo | cumple | tiempo | por consulta |
+|---|---|---:|---:|
+| Flash `qwen3.8-flash` | todo | ~3 s | ~0,03 ¢ |
+| Plus `qwen3.7-plus` | todo | ~5 s | ~0,08 ¢ |
+| **Qwen4-Max `qwen4-max`** | todo (1 falsa alarma: «compras o fusiones» de bancos) | ~3 s | 0,1-0,3 ¢ |
+| 3.8 Max `qwen3.8-max-0902` | ❌ | ~100 s | ~3 ¢ |
+
+El 3.8 Max no existe con ese nombre (es `-0902` o `-prime`), **no deja apagar
+el «pensar»** (HTTP 400 «Reasoning is mandatory») y con él rompió el JSON 3 de 5
+veces. Fuera.
+
+Néstor eligió **Qwen4-Max**: `MODELO_ELEGIDO = 'max4'` en `worker.js`. ⚠️ **El
+modelo lo decide el PUENTE**: antes la app podía mandar `pedido.modelo` y elegir
+el más caro. `QWEN_MODELO` en Cloudflare lo cambia sin volver a pegar el archivo.
+El «pensar» nunca se enciende para los suscriptores.

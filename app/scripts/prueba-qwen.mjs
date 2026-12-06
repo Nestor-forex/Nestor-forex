@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs'
 import * as puente from '../../puente-qwen/worker.js'
 import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, costeDe, DIRECCION } from '../src/lib/qwenValidar.js'
-import { PRECIOS, juzgar } from './sonda-qwen.mjs'
+import { PRECIOS, juzgar, precioDeLista, cruzarConLista } from './sonda-qwen.mjs'
 import es from '../src/lib/i18n/textos/es.js'
 
 let fallos = 0
@@ -86,6 +86,8 @@ ok(j.contenido === 'hola mundo', 'junta los trozos en orden')
 ok(j.uso?.prompt_tokens === 7, 'saca el recuento de tokens del final')
 const conPensar = 'data: ' + JSON.stringify({ choices: [{ delta: { reasoning_content: 'pienso' } }] }) + '\ndata: ' + JSON.stringify({ choices: [{ delta: { content: 'ok' } }] })
 ok(puente.juntarSSE(conPensar).razonamiento === 'pienso' && puente.juntarSSE(conPensar).contenido === 'ok', 'separa lo que razona de lo que contesta')
+const conPensarOR = 'data: ' + JSON.stringify({ choices: [{ delta: { reasoning: 'pienso' } }] }) + '\ndata: ' + JSON.stringify({ choices: [{ delta: { content: 'ok' } }] })
+ok(puente.juntarSSE(conPensarOR).razonamiento === 'pienso', 'también lee el razonamiento como lo llama OpenRouter (`reasoning`)')
 ok(puente.juntarSSE('data: {roto\ndata: [DONE]').contenido === '', 'una línea rota no revienta nada')
 const r1 = await puente.preguntarQwen({ llave: 'x', direccion: 'https://q', modelo: 'm', mensajes: [], fetchFn: falsoFetch({ respuesta: 'listo' }) })
 ok(r1.ok && r1.contenido === 'listo', 'una consulta buena devuelve el texto')
@@ -97,7 +99,26 @@ const fEnv = falsoFetch()
 await puente.preguntarQwen({ llave: 'x', direccion: 'https://q', modelo: 'qwen3.7-plus', mensajes: [], pensar: true, fetchFn: fEnv })
 const enviado = JSON.parse(fEnv.llamadas[0].init.body)
 ok(enviado.stream === true && enviado.stream_options?.include_usage === true, 'pide la respuesta continua y el recuento de tokens al final')
-ok(enviado.enable_thinking === true && enviado.temperature <= 0.2, 'el modo de pensar se pide explícito, y la temperatura va baja (0,1-0,2, como dijo Qwen)')
+ok(enviado.enable_thinking === true && enviado.temperature <= 0.2, 'con Alibaba el modo de pensar se pide explícito, y la temperatura va baja (0,1-0,2, como dijo Qwen)')
+const fOR = falsoFetch()
+await puente.preguntarQwen({ llave: 'x', direccion: 'https://openrouter.ai/api/v1', modelo: 'qwen/qwen3.7-plus', mensajes: [], pensar: true, fetchFn: fOR })
+const enviadoOR = JSON.parse(fOR.llamadas[0].init.body)
+ok(fOR.llamadas[0].url === 'https://openrouter.ai/api/v1/chat/completions', 'con OpenRouter pregunta en su dirección')
+ok(enviadoOR.reasoning?.enabled === true && !('enable_thinking' in enviadoOR), 'con OpenRouter el modo de pensar va en `reasoning`, y no se manda el de Alibaba')
+ok(enviadoOR.usage?.include === true, 'con OpenRouter pide el coste de verdad de cada consulta')
+ok(fOR.llamadas[0].init.headers['x-title'] === 'Nestor Forex', 'y se identifica con el nombre de la app')
+
+// ── 3b · El proveedor ────────────────────────────────────────────────────
+console.log('\n3b · El proveedor')
+ok(puente.PROVEEDOR === 'openrouter' && puente.DIRECCIONES[0] === 'https://openrouter.ai/api/v1', 'el puente va por OpenRouter (Alibaba rechazó la cuenta)')
+ok(Object.values(puente.MODELOS).every((m) => m.startsWith('qwen/')), 'los nombres de los modelos llevan `qwen/` delante, como en OpenRouter')
+ok(Object.keys(puente.MODELOS).join() === 'flash,plus,max,max4', 'se comparan los cuatro: Flash, Plus, Max y Qwen4-Max')
+ok(puente.MODELO_ELEGIDO === 'max4' && puente.MODELOS[puente.MODELO_ELEGIDO] === 'qwen/qwen4-max', 'a los suscriptores los atiende Qwen4-Max (elegido el 2026-12-06)')
+{
+  const src = readFileSync(new URL('../../puente-qwen/worker.js', import.meta.url), 'utf8')
+  ok(!/pedido\.modelo/.test(src), 'el teléfono NO elige el modelo: lo decide el puente')
+}
+ok(puente.esOpenRouter('https://openrouter.ai/api/v1') && !puente.esOpenRouter('https://dashscope-intl.aliyuncs.com/compatible-mode/v1') && !puente.esOpenRouter('https://falso.com/openrouter.ai/'), 'reconoce la dirección de OpenRouter, y solo esa')
 
 // ── 4 · Quién pregunta ────────────────────────────────────────────────────
 console.log('\n4 · El token')
@@ -110,10 +131,11 @@ ok(puente.diaLocal(Date.parse('2026-11-15T03:00:00Z')) === '2026-11-14', 'el dí
 
 // ── 5 · La puerta ─────────────────────────────────────────────────────────
 console.log('\n5 · La puerta')
-const env = () => ({ QWEN_KEY: 'llave-de-prueba', CUENTAS: kv() })
+const env = () => ({ OPENROUTER_KEY: 'llave-de-prueba', CUENTAS: kv() })
 const at = (req, e, f) => puente.atender(req, e, { fetchFn: f ?? falsoFetch(), ahoraMs: AHORA })
 ok((await at(pedido(), { CUENTAS: kv() })).status === 503, 'sin llave no atiende a nadie, y lo dice (503)')
-ok((await at(pedido(), { QWEN_KEY: 'x' })).status === 503, 'sin contador tampoco (503)')
+ok((await at(pedido(), { OPENROUTER_KEY: 'x' })).status === 503, 'sin contador tampoco (503)')
+ok((await at(pedido(), { QWEN_KEY: 'llave-vieja', CUENTAS: kv() })).status === 200, 'con la llave vieja de Alibaba (`QWEN_KEY`) también atiende, por si vuelve')
 ok((await at(pedido(undefined, { tok: 'nada' }), env())).status === 401, 'sin sesión: 401')
 ok((await at(pedido(), env(), falsoFetch({ firestoreStatus: 403 }))).status === 401, 'si Firestore no da la ficha (token falso): 401')
 ok((await at(pedido(), env(), falsoFetch({ estado: 'pendiente' }))).status === 403, 'una ficha pendiente: 403')
@@ -208,7 +230,14 @@ console.log('\n7 · El coste')
 const c = costeDe({ prompt_tokens: 1_000_000, completion_tokens: 1_000_000, prompt_tokens_details: { cached_tokens: 500_000 } }, PRECIOS.plus)
 ok(Math.abs(c - (0.5 * 0.4 + 0.5 * 0.08 + 1.6)) < 1e-9, 'lo repetido (caché) se cobra a su precio y no al normal')
 ok(costeDe(null, PRECIOS.plus) === null, 'sin recuento de tokens: null, no 0')
-ok(Object.keys(PRECIOS).join() === Object.keys(puente.MODELOS).join(), 'hay precio para cada modelo del puente, y ninguno de más')
+ok(Object.keys(PRECIOS).join() === Object.keys(puente.MODELOS).join(), 'hay precio (o null) para cada modelo del puente, y ninguno de más')
+const pl = precioDeLista({ pricing: { prompt: '0.0000004', completion: '0.0000016', input_cache_read: '0.00000008' } })
+ok(Math.abs(pl.entrada - 0.4) < 1e-9 && Math.abs(pl.salida - 1.6) < 1e-9 && Math.abs(pl.cache - 0.08) < 1e-9, 'la lista de OpenRouter da dólares POR TOKEN: se pasan a por millón')
+ok(precioDeLista({ pricing: {} }) === null && precioDeLista(null) === null, 'sin precio en la lista: null, nunca un precio inventado')
+const cruce = cruzarConLista({ plus: 'qwen/qwen3.7-plus', max4: 'qwen/qwen4-max' }, [{ id: 'qwen/qwen3.7-plus', pricing: { prompt: '0.0000004', completion: '0.0000016' } }, { id: 'qwen/qwen-4-max' }, { id: 'openai/gpt-x' }])
+ok(cruce.plus.existe && cruce.plus.precio, 'un modelo que está en la lista se da por bueno, con su precio')
+ok(!cruce.max4.existe && cruce.max4.parecidos.join() === 'qwen/qwen-4-max', 'uno que no está se dice, con los nombres parecidos para corregirlo')
+ok(cruzarConLista({ plus: 'qwen/qwen3.7-plus' }, null).plus.existe === false, 'sin lista no se da nada por existente')
 ok(PRECIOS.plus.entrada === 0.4 && PRECIOS.plus.salida === 1.6, 'el Plus va con el precio NORMAL, no con el descuento que puede ser temporal')
 
 // ── 8 · La sonda juzga con las mismas reglas ─────────────────────────────
@@ -219,6 +248,12 @@ const sondaTexto = readFileSync(new URL('./sonda-qwen.mjs', import.meta.url), 'u
 ok(/from '\.\.\/\.\.\/puente-qwen\/worker\.js'/.test(sondaTexto), 'la sonda toma las instrucciones del puente, no de una copia')
 ok(/analisisParaQwen\(crudo\)/.test(sondaTexto), 'la sonda manda el análisis redondeado, como la pantalla')
 ok(/TOPE_USD/.test(sondaTexto) && /break fuera/.test(sondaTexto), 'la sonda lleva tope de gasto y para del todo al pasarlo')
+const { TOPE_USD } = await import('./sonda-qwen.mjs')
+ok(TOPE_USD < 2, `el tope de la sonda ($${TOPE_USD}) queda por debajo del tope de su llave en OpenRouter ($2 al mes)`)
+ok(/process\.env\.OPENROUTER_KEY/.test(sondaTexto), 'la sonda lee la llave de OpenRouter')
+const flujo = readFileSync(new URL('../../.github/workflows/sonda-qwen.yml', import.meta.url), 'utf8')
+ok(/OPENROUTER_KEY: \$\{\{ secrets\.OPENROUTER_KEY \}\}/.test(flujo), 'el workflow le pasa el secreto OPENROUTER_KEY')
+ok(/permissions:\s*\n\s*contents: read/.test(flujo), 'y no puede escribir en ninguna rama')
 
 console.log(fallos ? `\n✗ ${fallos} comprobación(es) fallaron` : '\n✓ todo bien')
 process.exit(fallos ? 1 : 0)
