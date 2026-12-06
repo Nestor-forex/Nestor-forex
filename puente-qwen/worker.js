@@ -30,8 +30,17 @@
 // lo que se mide no sería lo que reciben los suscriptores.
 //
 // ⚠️ NO LLEVA NINGUNA LLAVE DENTRO, y el repositorio es PÚBLICO. La llave va
-// como SECRETO de Cloudflare (`QWEN_KEY`). Los pasos con clics están en
+// como SECRETO de Cloudflare (`OPENROUTER_KEY`). Los pasos con clics están en
 // `puente-qwen/README.md`.
+//
+// ⚠️ DESDE EL 2026-12-06 HABLA CON QWEN A TRAVÉS DE OPENROUTER, no directo con
+// Alibaba: Alibaba rechazó dos veces la verificación de identidad de la cuenta
+// (el extracto de la tarjeta no traía el número). OpenRouter vende los MISMOS
+// modelos de Qwen —por dentro siguen pasando por Alibaba— y cobra lo mismo más
+// una comisión al recargar. La forma de preguntar es la misma (la estándar de
+// OpenAI), así que solo cambian la dirección, los nombres de los modelos y dos
+// detalles del pedido (ver `preguntarQwen`). Lo de Alibaba se queda en
+// `PROVEEDORES` por si algún día se aprueba la cuenta.
 //
 // ⚠️ CADA VERSIÓN DE LAS INSTRUCCIONES LLEVA NÚMERO Y FECHA (`VERSION`). Las
 // instrucciones se pueden cambiar cuando no den resultado —lo decidió Néstor—
@@ -56,7 +65,7 @@ export const LIMITE_DIARIO = 5
 export const LIMITE_ADMIN = 50
 // Un techo para TODA la cuenta en un día, por encima del de cada persona. Si
 // algo se pone a repetir (un fallo en la app, alguien con muchas cuentas), esto
-// corta antes de que llegue el tope de gasto de Alibaba.
+// corta antes de que llegue el tope de gasto de OpenRouter.
 export const TECHO_DIARIO_TOTAL = 400
 
 // Colombia no cambia la hora en el año: el día se cuenta en su hora (UTC−5),
@@ -64,19 +73,37 @@ export const TECHO_DIARIO_TOTAL = 400
 // UTC el contador se reiniciaría a las 7 de la tarde.
 export const DESFASE_HORAS = -5
 
-export const MODELOS = Object.freeze({
-  flash: 'qwen3.8-flash',
-  plus: 'qwen3.7-plus',
-  max: 'qwen3.8-max',
+// Los cuatro modelos que se comparan con la sonda: Flash (rápido y barato),
+// Plus (intermedio), Max y Qwen4-Max (el más nuevo; lo pidió Néstor el
+// 2026-11-16). Los nombres de OpenRouter llevan delante `qwen/`. ⚠️ La sonda
+// comprueba contra la lista de OpenRouter que existen: si uno no aparece, lo
+// dice y enseña los nombres parecidos, en vez de fallar a ciegas.
+export const PROVEEDORES = Object.freeze({
+  openrouter: {
+    direccion: 'https://openrouter.ai/api/v1',
+    modelos: Object.freeze({
+      flash: 'qwen/qwen3.8-flash',
+      plus: 'qwen/qwen3.7-plus',
+      max: 'qwen/qwen3.8-max',
+      max4: 'qwen/qwen4-max',
+    }),
+  },
+  // La cuenta de Alibaba no pasó la verificación (2026-12-04). Se deja escrito
+  // para no tener que volver a averiguarlo si algún día se aprueba.
+  alibaba: {
+    direccion: 'https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1',
+    modelos: Object.freeze({ flash: 'qwen3.8-flash', plus: 'qwen3.7-plus', max: 'qwen3.8-max' }),
+  },
 })
 
-// La primera es la que se vio en la ficha de cada modelo en qwencloud.com; la
-// segunda, la que trae la documentación de Model Studio. La sonda dice cuál
-// responde de verdad, y la que no, se quita.
-export const DIRECCIONES = [
-  'https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1',
-  'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
-]
+export const PROVEEDOR = 'openrouter'
+export const MODELOS = PROVEEDORES[PROVEEDOR].modelos
+export const DIRECCIONES = [PROVEEDORES[PROVEEDOR].direccion]
+
+/** ¿Esta dirección es la de OpenRouter? Cambia dos detalles del pedido. */
+export function esOpenRouter(direccion) {
+  return /(^|\/\/)openrouter\.ai\//.test(String(direccion))
+}
 
 // ─────────────────────────────────────────────────────────────────────────
 // LAS INSTRUCCIONES
@@ -203,7 +230,9 @@ export function juntarSSE(texto) {
     if (j.usage) uso = j.usage
     const d = j.choices?.[0]?.delta
     if (d?.content) contenido += d.content
+    // Alibaba lo llama `reasoning_content`; OpenRouter, `reasoning`.
     if (d?.reasoning_content) razonamiento += d.reasoning_content
+    else if (typeof d?.reasoning === 'string') razonamiento += d.reasoning
   }
   return { contenido, razonamiento, uso, modelo }
 }
@@ -215,20 +244,37 @@ export function juntarSSE(texto) {
  */
 export async function preguntarQwen({ llave, direccion, modelo, mensajes, maxTokens = 600, pensar = false, temperatura = 0.15, fetchFn = fetch }) {
   const t0 = Date.now()
+  const openrouter = esOpenRouter(direccion)
+  const cuerpo = {
+    model: modelo,
+    messages: mensajes,
+    temperature: temperatura,
+    max_tokens: maxTokens,
+    stream: true,
+    stream_options: { include_usage: true },
+  }
+  // El «modo de pensar» se pide distinto en cada sitio. OpenRouter además
+  // devuelve el coste de verdad de cada consulta si se le pide (`usage`), y
+  // así no hace falta calcularlo con una tabla de precios que envejece.
+  if (openrouter) {
+    cuerpo.reasoning = { enabled: pensar }
+    cuerpo.usage = { include: true }
+  } else {
+    cuerpo.enable_thinking = pensar
+  }
+  const cabeceras = { authorization: `Bearer ${llave}`, 'content-type': 'application/json' }
+  if (openrouter) {
+    // Opcionales: solo sirven para que en el panel de OpenRouter se vea de qué
+    // app vienen las consultas.
+    cabeceras['http-referer'] = ORIGENES[0]
+    cabeceras['x-title'] = 'Nestor Forex'
+  }
   let r
   try {
     r = await fetchFn(`${direccion}/chat/completions`, {
       method: 'POST',
-      headers: { authorization: `Bearer ${llave}`, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        model: modelo,
-        messages: mensajes,
-        temperature: temperatura,
-        max_tokens: maxTokens,
-        stream: true,
-        stream_options: { include_usage: true },
-        enable_thinking: pensar,
-      }),
+      headers: cabeceras,
+      body: JSON.stringify(cuerpo),
     })
   } catch (e) {
     return { ok: false, estado: 0, detalle: `sin conexión: ${e?.message ?? e}`, ms: Date.now() - t0 }
@@ -329,7 +375,9 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
 
   // ⚠️ Sin llave o sin contador no se atiende a nadie, y se dice. Un puente
   // que contesta «nada» en silencio se confunde con uno que funciona.
-  if (!env.QWEN_KEY) return responder({ ok: false, codigo: 'sinLlave' }, 503, origen)
+  // La llave de OpenRouter; `QWEN_KEY` solo por si algún día vuelve Alibaba.
+  const llave = env.OPENROUTER_KEY || env.QWEN_KEY
+  if (!llave) return responder({ ok: false, codigo: 'sinLlave' }, 503, origen)
   if (!env.CUENTAS) return responder({ ok: false, codigo: 'sinContador' }, 503, origen)
 
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '')
@@ -373,7 +421,7 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   await env.CUENTAS.put(claveTotal, String(total + 1), { expirationTtl: dosDias })
 
   const r = await preguntarQwen({
-    llave: env.QWEN_KEY,
+    llave,
     direccion: env.QWEN_DIRECCION || DIRECCIONES[0],
     modelo,
     mensajes: mensajesDe(tarea, pedido.datos),

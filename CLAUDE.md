@@ -17947,3 +17947,26 @@ sin desplazamiento lateral, en las dos apps y en árabe.
 📌 La primera comprobación de la cabecera **no mordía**: buscaba `minWidth: 0`
 y el comentario que lo explica ya lo contenía. Ahora mira el código sin
 comentarios. Es «contar apariciones no es leer», otra vez.
+
+---
+
+# Qwen pasa por OpenRouter (2026-12-06). Solo Swing
+
+Alibaba rechazó dos veces la verificación de identidad, así que el puente
+(`puente-qwen/worker.js`) y la sonda (`app/scripts/sonda-qwen.mjs`) hablan ahora
+con **OpenRouter** (`https://openrouter.ai/api/v1`, compatible con OpenAI). Los
+mismos modelos de Qwen, nombrados `qwen/...`, y la sonda compara **cuatro**:
+flash, plus, max y Qwen4-Max.
+
+- El secreto es **`OPENROUTER_KEY`** (GitHub para la sonda; Cloudflare para el
+  puente, con OTRA llave). El puente acepta todavía `QWEN_KEY` por si acaso.
+- ⚠️ **Los nombres de los modelos son una suposición.** La sonda baja primero la
+  lista pública de OpenRouter (`/models`), dice cuáles existen, su precio y los
+  nombres parecidos de los que no. Con eso se corrige `MODELOS`.
+- El coste sale de `usage.cost` que manda OpenRouter (`usage: {include: true}`);
+  la tabla de precios es solo el respaldo. Razonamiento: `reasoning: {enabled}`.
+- Topes: cuenta 5 USD/mes, llave `pruebas-github` 2 USD/mes, sonda 1,5 USD.
+- Privacidad: entrenamiento APAGADO; «retención cero» APAGADO (con él, los
+  modelos de Alibaba no salen). Aquí solo viajan datos de mercado. ⚠️ Para el
+  proyecto de verificación de candidatos, que lleva datos personales, NO vale.
+- Detalle y clics: `puente-qwen/README.md`.

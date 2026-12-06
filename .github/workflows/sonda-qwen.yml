@@ -1,15 +1,17 @@
-name: Sonda de Qwen (tres modelos)
+name: Sonda de Qwen (cuatro modelos)
 
-# Le hace las MISMAS preguntas a Qwen Flash, Plus y Max con los datos publicados
-# de hoy, y mide si obedece las reglas, cuánto tarda y cuánto cuesta. Con eso se
-# elige el modelo. Ver la cabecera de app/scripts/sonda-qwen.mjs.
+# Le hace las MISMAS preguntas a Qwen Flash, Plus, Max y Qwen4-Max con los datos
+# publicados de hoy, y mide si obedece las reglas, cuánto tarda y cuánto cuesta.
+# Con eso se elige el modelo. Ver la cabecera de app/scripts/sonda-qwen.mjs.
 #
-# ⚠️ GASTA DINERO DE VERDAD, poco: unas 36 consultas, del orden de 50 centavos,
-# con un tope de 2 dólares dentro del guion. Y por encima está el tope de 10
-# dólares al mes de Model Studio, que corta solo.
+# Desde el 2026-12-06 va por OpenRouter: Alibaba rechazó la cuenta.
 #
-# ⚠️ NECESITA EL SECRETO `QWEN_KEY` de este repositorio. Los pasos con clics
-# están en puente-qwen/README.md. Sin él, el guion avisa y sale en rojo.
+# ⚠️ GASTA DINERO DE VERDAD, poco: unas 48 consultas, menos de un dólar, con un
+# tope de 1,5 dólares dentro del guion. Por encima están el tope de la llave en
+# OpenRouter (2 dólares al mes) y el de la cuenta (5 al mes), que cortan solos.
+#
+# ⚠️ NECESITA EL SECRETO `OPENROUTER_KEY` de este repositorio. Los pasos con
+# clics están en puente-qwen/README.md. Sin él, el guion avisa y sale en rojo.
 #
 # ⚠️⚠️ NO CAMBIA NADA. `permissions: contents: read`: no puede escribir en
 # ninguna rama. Lo que imprime son las respuestas de Qwen y los números.
@@ -25,7 +27,7 @@ permissions:
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    # 36 consultas; las de «pensar» pueden tardar medio minuto cada una.
+    # 48 consultas; las de «pensar» pueden tardar medio minuto cada una.
     timeout-minutes: 25
     steps:
       - name: Traer el código
@@ -38,5 +40,5 @@ jobs:
       - name: Sondear
         working-directory: app
         env:
-          QWEN_KEY: ${{ secrets.QWEN_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
         run: node scripts/sonda-qwen.mjs
