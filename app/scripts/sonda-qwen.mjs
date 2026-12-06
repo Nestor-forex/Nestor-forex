@@ -36,7 +36,7 @@
 // Lleva un TOPE: si lo gastado pasa de `TOPE_USD`, para. Y por encima están el
 // tope de la llave en OpenRouter (2 dólares al mes) y el de la cuenta (5).
 
-import { DIRECCIONES, MODELOS, TAREAS, AVISO_FINAL, AVISO_CORTO, VERSION, mensajesDe, preguntarQwen } from '../../puente-qwen/worker.js'
+import { DIRECCIONES, MODELOS, TAREAS, AVISO_FINAL, AVISO_CORTO, ROTULO_OPINION, VERSION, mensajesDe, preguntarQwen } from '../../puente-qwen/worker.js'
 import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, costeDe } from '../src/lib/qwenValidar.js'
 import { derivarVista } from '../src/lib/marketCalc.js'
 import { armarAnalisis, HERRAMIENTAS } from '../src/lib/analizador.js'
@@ -240,7 +240,7 @@ export function juzgar(caso, texto) {
     const v = validarExplica(texto, caso.datos, AVISO_FINAL)
     return { ...v, envoltorio: false }
   }
-  if (caso.tarea === 'libre') return { ...validarLibre(texto, AVISO_CORTO), envoltorio: false }
+  if (caso.tarea === 'libre') return { ...validarLibre(texto, AVISO_CORTO, ROTULO_OPINION), envoltorio: false }
   const { obj, envoltorio } = leerJson(texto)
   const v =
     caso.tarea === 'audita' ? validarAudita(obj, caso.analisis) : caso.tarea === 'escenarios' ? validarEscenarios(obj, caso.analisis) : validarSentimiento(obj)

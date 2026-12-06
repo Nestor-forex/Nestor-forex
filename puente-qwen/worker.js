@@ -49,7 +49,7 @@
 // pero los resultados de cada versión se cuentan APARTE: sumar los de antes y
 // los de después da un número que no describe a ninguna de las dos.
 
-export const VERSION = 'v2 · 2026-12-06'
+export const VERSION = 'v3 · 2026-12-06'
 
 // ─────────────────────────────────────────────────────────────────────────
 // LO QUE NO CAMBIA ENTRE CONSULTAS
@@ -186,13 +186,38 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y sin \`\`\`, con 
 export const AVISO_CORTO = 'Esto no es una señal ni una recomendación de comprar o vender. La decisión de operar es solo tuya.'
 export const MAX_PREGUNTA = 1000
 
+// ── La opinión de la IA, rotulada (Néstor, 2026-12-06) ───────────────────
+// Si la persona le pide a Qwen una dirección, Qwen puede dar SU opinión, pero
+// siempre con este rótulo delante: es la opinión de una IA, sin ningún
+// resultado medido detrás, y no es una señal de la app. Lo eligió Néstor por
+// `AskUserQuestion`: «Opinión rotulada y medida». La app la anota para medirla
+// a la vista, como un experimento más.
+// ⚠️ La misma frase la exige `validarLibre` (se le pasa como parámetro) y la
+// app la enseña: si se cambia aquí, cambia en todas partes.
+export const ROTULO_OPINION = 'Opinión de la IA, sin medir: no es una señal de la app.'
+// La línea que permite MEDIR la opinión de la consulta libre. La escribe Qwen
+// al final cuando da una dirección; el puente la quita del texto y la devuelve
+// aparte como `opinion: { par, lado }`. ⚠️ Es la misma expresión que
+// `LINEA_OPINION` de `app/src/lib/qwenValidar.js` (este archivo se pega solo
+// en Cloudflare y no puede importar nada): la prueba comprueba que lean igual.
+export const LINEA_OPINION = /^\s*OPINI[ÓO]N IA:\s*([A-Z]{3})\/([A-Z]{3})\s+(COMPRA|VENTA)\s*$/m
+
+/** Saca la línea de la opinión: devuelve el texto sin ella y la opinión, o null. */
+export function extraerOpinion(texto) {
+  if (typeof texto !== 'string') return { texto, opinion: null }
+  const m = texto.match(LINEA_OPINION)
+  if (!m) return { texto, opinion: null }
+  return { texto: texto.replace(m[0], '').replace(/\n{3,}/g, '\n\n').trim(), opinion: { par: `${m[1]}/${m[2]}`, lado: m[3] } }
+}
+
 export const SISTEMA_LIBRE = `${SISTEMA_COMUN}
 Tu tarea: contestar la pregunta que te hace una persona que usa la app.
 - Escribe en español, en texto plano (sin títulos, sin tablas, sin negritas), de 200 palabras como mucho.
 - Puedes explicar conceptos de trading, cómo funciona una herramienta de la app y qué dicen los DATOS que te manda la app, si los hay.
 - Si te pide noticias, precios o datos de hoy que NO están en DATOS, di que no los tienes: no tienes acceso a internet en esta versión.
-- Si te pregunta si debe comprar o vender, o te pide una señal o una entrada: NO se la des. Explica qué dicen los datos a favor y en contra, y dile que el Analizador de la app le arma dos escenarios para que decida él.
-- PROHIBIDO recomendar una dirección: nada de «te recomiendo comprar», «deberías vender», «es buen momento para entrar» ni parecidos.
+- Si te pregunta si debe comprar o vender, o te pide tu opinión sobre la dirección de un par: explica primero qué dicen los datos a favor y en contra. Después PUEDES dar tu opinión, pero la frase de tu opinión tiene que empezar EXACTAMENTE con "${ROTULO_OPINION}". Recuérdale que el Analizador de la app le arma dos escenarios con sus niveles.
+- Si das una opinión de dirección, escribe en una línea aparte, justo antes de la frase final, exactamente: OPINIÓN IA: PAR COMPRA (o VENTA), con el par en letras como EUR/USD. Esa línea sirve para medir tus opiniones; sin ella, no des ninguna opinión de dirección.
+- Fuera de esa frase rotulada, no recomiendes ninguna dirección.
 - Termina SIEMPRE con esta frase exacta, sin cambiarle nada: "${AVISO_CORTO}"`
 
 // ── El análisis completo con dos escenarios (2026-12-06) ──────────────────
@@ -213,7 +238,8 @@ export const SISTEMA_ESCENARIOS = `${SISTEMA_COMUN}
 Vas a analizar un par con TODAS las herramientas de la app que vienen en DATOS: técnicas (tendencia, medias, RSI, ATR, soportes y resistencias, pivote, Bollinger, Fibonacci, FVG, fuerza de las divisas, compresión) y fundamentales (calendario, tasas y swap, COT, correlaciones, estacionalidad), más la forma de operar de la persona ("estilo") y su perfil de riesgo.
 - Los dos escenarios van en direcciones OPUESTAS: uno de compra y otro de venta.
 - Cada nivel (entrada, Stop-loss, Take-profit) tiene que ser un precio que ESTÉ en DATOS: el precio actual, un soporte, una resistencia, el pivote, una media, una banda, un nivel de Fibonacci o un borde de FVG. No inventes niveles.
-- PROHIBIDO decir cuál de los dos escenarios es mejor, cuál elegirías o cuál conviene: la dirección la elige la persona. Nada de «recomiendo», «te sugiero», «la mejor opción» ni parecidos.
+- En "resumen", "condicion", "invalida" y "que_vigilar" NO digas cuál de los dos escenarios es mejor.
+- Tu opinión sobre cuál de los dos ves más probable va SOLO en "opinion_ia", y la app la enseña con el rótulo "${ROTULO_OPINION}". La decisión es de la persona.
 - Si falta un dato (por ejemplo la tendencia en H4, que la app no calcula), dilo en "datos_que_faltan".
 Responde SOLO con un objeto JSON, sin texto antes ni después y sin \`\`\`, con exactamente estas claves:
 {"estructura": "Tendencia" | "Rango" | "Transición",
@@ -222,6 +248,7 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y sin \`\`\`, con 
  "escenario_a": {"nombre": "Continuación de tendencia", "lado": "COMPRA" | "VENTA", "condicion": "qué tendría que pasar", "entrada": número, "sl": número, "tp": número, "invalida": "qué lo invalida"},
  "escenario_b": {"nombre": "Invalidación y reversión", "lado": "COMPRA" | "VENTA", "condicion": "texto", "entrada": número, "sl": número, "tp": número, "invalida": "texto"},
  "que_vigilar": [lista de textos cortos],
+ "opinion_ia": {"escenario": "A" | "B", "lado": el lado de ese escenario, "por_que": "texto en español de 50 palabras como mucho"},
  "datos_que_faltan": [lista de textos]}`
 
 // `maxDatos`: cuánto pueden ocupar los datos de una consulta. El análisis
@@ -567,13 +594,19 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
     await env.CUENTAS.put(claveCaja, r.contenido, { expirationTtl: DIAS_CAJA * 24 * 3600 })
   }
 
+  // La consulta libre: la línea de la opinión se quita del texto y viaja
+  // aparte, para poder medirla sin que la persona la vea dos veces.
+  const { texto, opinion } = tarea === 'libre' ? extraerOpinion(r.contenido) : { texto: r.contenido, opinion: null }
+
   return responder(
     {
       ok: true,
       tarea,
       version: VERSION,
       modelo,
-      texto: r.contenido,
+      texto,
+      opinion,
+      rotuloOpinion: ROTULO_OPINION,
       guardada: false,
       usadas: usadas + 1,
       limite: limiteJson,

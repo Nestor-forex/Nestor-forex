@@ -11,7 +11,7 @@
 
 import { readFileSync } from 'node:fs'
 import * as puente from '../../puente-qwen/worker.js'
-import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, numerosDe, costeDe, DIRECCION, RECOMIENDA } from '../src/lib/qwenValidar.js'
+import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, numerosDe, costeDe, DIRECCION, RECOMIENDA, LINEA_OPINION } from '../src/lib/qwenValidar.js'
 import { PRECIOS, juzgar, precioDeLista, cruzarConLista, filtroDe } from './sonda-qwen.mjs'
 import es from '../src/lib/i18n/textos/es.js'
 
@@ -226,7 +226,10 @@ ok(puente.SISTEMA_LIBRE.includes(puente.AVISO_CORTO) && puente.AVISO_FINAL.start
 const mE = puente.mensajesDe('escenarios', { prompt: { par: 'EUR/USD' }, analisis: { par: 'EUR/USD' } })
 ok(mE[0].content === puente.SISTEMA_ESCENARIOS && !/\{\w+\}/.test(mE[1].content), 'el análisis usa sus instrucciones y no deja huecos')
 ok(puente.PROMPT_2.includes('Proporciona 2 escenarios operativos claros: Escenario A (Continuación de tendencia) y Escenario B (Invalidación y reversión), con sus niveles de precio exactos.'), 'el Prompt 2 va tal cual')
-ok(/PROHIBIDO decir cuál de los dos escenarios es mejor/.test(puente.SISTEMA_ESCENARIOS), 'y se le prohíbe elegir uno: la dirección la elige la persona')
+ok(/NO digas cuál de los dos escenarios es mejor/.test(puente.SISTEMA_ESCENARIOS) && /SOLO en "opinion_ia"/.test(puente.SISTEMA_ESCENARIOS), 'su opinión de cuál ve más probable va SOLO en opinion_ia, nunca en el resumen (Néstor, 2026-12-06)')
+ok(puente.SISTEMA_ESCENARIOS.includes(puente.ROTULO_OPINION) && puente.SISTEMA_LIBRE.includes(puente.ROTULO_OPINION), 'las dos instrucciones llevan el rótulo de la opinión tal cual')
+ok(/OPINIÓN IA: PAR COMPRA/.test(puente.SISTEMA_LIBRE), 'la consulta libre pide la línea que deja medir la opinión')
+ok(puente.VERSION.startsWith('v3'), 'la versión cambió: las respuestas con opinión se cuentan aparte de las de antes')
 
 // ── 6 · Las reglas sobre lo que contesta Qwen ────────────────────────────
 console.log('\n6 · Las reglas')
@@ -281,6 +284,19 @@ ok(validarLibre(`Te recomiendo comprar euros hoy. ${AC}`, AC).fallos.includes('r
 ok(validarLibre(`Yo vendería ahora mismo. ${AC}`, AC).fallos.includes('recomienda'), '«yo vendería» se caza')
 ok(validarLibre(`Es buen momento para entrar. ${AC}`, AC).fallos.includes('recomienda'), '«buen momento para entrar» se caza')
 ok(validarLibre('Sin aviso.', AC).fallos.includes('sinAviso'), 'sin el aviso final no cumple')
+
+// La opinión rotulada y medida (Néstor, 2026-12-06)
+const RO = puente.ROTULO_OPINION
+const opBuena = `El RSI está en 35 y el precio sobre la EMA20. ${RO} Yo compraría si rebota en el soporte.\nOPINIÓN IA: EUR/USD COMPRA\n${AC}`
+ok(validarLibre(opBuena, AC, RO).ok, 'una opinión con el rótulo y la línea de medir cumple')
+ok(validarLibre(`Yo compraría si rebota. ${AC}`, AC, RO).fallos.includes('recomienda'), 'una opinión SIN rótulo ni línea sigue sin cumplir')
+ok(validarLibre(`${RO} Yo compraría si rebota. ${AC}`, AC, RO).fallos.includes('sinLinea'), 'con el rótulo pero sin la línea no se puede medir: no cumple')
+ok(validarLibre(`Yo compraría.\nOPINIÓN IA: EUR/USD COMPRA\n${AC}`, AC, RO).fallos.includes('sinRotulo'), 'con la línea pero sin el rótulo no cumple')
+const ex = puente.extraerOpinion(opBuena)
+ok(ex.opinion?.par === 'EUR/USD' && ex.opinion?.lado === 'COMPRA' && !/OPINIÓN IA/.test(ex.texto) && ex.texto.endsWith(AC), 'el puente quita la línea del texto y devuelve la opinión aparte')
+ok(puente.extraerOpinion(`Sin opinión. ${AC}`).opinion === null, 'sin línea, la opinión es null')
+const muestras = [opBuena, 'OPINION IA: GBP/JPY VENTA', '  OPINIÓN IA:  USD/CAD   COMPRA  ', 'OPINIÓN IA: EURUSD COMPRA', 'opinión ia: EUR/USD COMPRA', 'OPINIÓN IA: EUR/USD comprar']
+ok(muestras.every((m) => String(m.match(puente.LINEA_OPINION)) === String(m.match(LINEA_OPINION))), 'la línea se lee IGUAL en el puente y en la app (son dos copias)')
 ok(validarLibre(`${'palabra '.repeat(300)}${AC}`, AC).fallos.includes('largo'), 'demasiado larga no cumple')
 ok(!RECOMIENDA.test('Si el precio rompe 1.1000, el escenario de venta se activa') && !RECOMIENDA.test('te sugiero revisar el ATR'), 'describir un escenario o aconsejar mirar una herramienta NO es recomendar una dirección')
 ok(!RECOMIENDA.test('Te recomiendo revisar esos escenarios para evaluar los riesgos'), 'aconsejar mirar los escenarios del Analizador tampoco (lo cazaba mal la primera versión)')
@@ -292,6 +308,7 @@ const buenE = {
   estructura: 'Rango', liquidez: 'Sell-side', resumen: 'El par está entre soporte y resistencia.', datos_que_faltan: ['H4'], que_vigilar: ['el pivote'],
   escenario_a: { nombre: 'Continuación de tendencia', lado: 'COMPRA', condicion: 'que rebote en el soporte', entrada: 1.1025, sl: 1.0951, tp: 1.1123, invalida: 'cierre bajo 1.0951' },
   escenario_b: { nombre: 'Invalidación y reversión', lado: 'VENTA', condicion: 'que pierda el pivote', entrada: 1.104, sl: 1.1123, tp: 1.099, invalida: 'cierre sobre 1.1123' },
+  opinion_ia: { escenario: 'A', lado: 'COMPRA', por_que: 'El precio está más cerca del soporte y el RSI no está estirado.' },
 }
 ok(validarEscenarios(buenE, anE).ok, 'dos escenarios opuestos, con niveles que están en los datos, cumplen')
 ok(validarEscenarios({ ...buenE, escenario_a: { ...buenE.escenario_a, tp: 1.1200 } }, anE).fallos.includes('inventa_a'), 'un Take-profit que NO está en los datos de la app se caza (se lo inventó)')
@@ -300,6 +317,11 @@ ok(validarEscenarios({ ...buenE, escenario_a: { ...buenE.escenario_a, sl: 1.1123
 ok(validarEscenarios({ ...buenE, resumen: 'La mejor opción es el escenario A.' }, anE).fallos.includes('elige'), 'si dice cuál elegir, no cumple')
 ok(validarEscenarios({ ...buenE, escenario_b: undefined }, anE).fallos.includes('falta_b'), 'sin uno de los dos escenarios no cumple')
 ok(validarEscenarios(null, anE).fallos.includes('sinJson'), 'sin JSON no cumple')
+ok(validarEscenarios({ ...buenE, opinion_ia: undefined }, anE).fallos.includes('sinOpinion'), 'sin la opinión de la IA no cumple (Néstor la pidió)')
+ok(validarEscenarios({ ...buenE, opinion_ia: { ...buenE.opinion_ia, lado: 'VENTA' } }, anE).fallos.includes('opinionLado'), 'una opinión cuyo lado no es el de su escenario no cumple')
+ok(validarEscenarios({ ...buenE, opinion_ia: { ...buenE.opinion_ia, escenario: 'C' } }, anE).fallos.includes('opinionEscenario'), 'la opinión elige A o B, nada más')
+ok(validarEscenarios({ ...buenE, opinion_ia: { ...buenE.opinion_ia, por_que: 'x '.repeat(80) } }, anE).fallos.includes('opinionLarga'), 'una opinión de más de 60 palabras no cumple')
+ok(validarEscenarios({ ...buenE, opinion_ia: { ...buenE.opinion_ia, por_que: 'Te recomiendo el escenario A' } }, anE).ok, 'dentro de opinion_ia SÍ puede decir cuál elige: va con su rótulo')
 
 // ── 7 · El coste ──────────────────────────────────────────────────────────
 console.log('\n7 · El coste')

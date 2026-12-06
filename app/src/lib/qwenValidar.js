@@ -43,6 +43,14 @@ export const ESTRUCTURAS = Object.freeze(['Tendencia', 'Rango', 'Transición'])
 export const LIQUIDEZ = Object.freeze(['Buy-side', 'Sell-side', 'sin dato'])
 export const LADOS = Object.freeze(['COMPRA', 'VENTA'])
 export const MAX_PALABRAS_LIBRE = 230
+export const ESCENARIOS_IDS = Object.freeze(['A', 'B'])
+export const MAX_PALABRAS_OPINION = 60
+
+// La línea con la que Qwen deja medible su opinión en la consulta libre
+// (Néstor, 2026-12-06: «opinión rotulada y medida»). ⚠️ Es la misma expresión
+// que `LINEA_OPINION` de `puente-qwen/worker.js`; la prueba comprueba que las
+// dos lean igual los mismos textos.
+export const LINEA_OPINION = /^\s*OPINI[ÓO]N IA:\s*([A-Z]{3})\/([A-Z]{3})\s+(COMPRA|VENTA)\s*$/m
 
 const num = (x) => typeof x === 'number' && Number.isFinite(x)
 
@@ -103,19 +111,33 @@ export function validarExplica(texto, datos, aviso) {
 }
 
 /**
- * La consulta libre: terminada con el aviso, en texto plano, no muy larga y sin
- * recomendar una dirección. «Comprar» y «vender» sí pueden salir (ver
- * `RECOMIENDA`).
+ * La consulta libre: terminada con el aviso, en texto plano y no muy larga.
+ * «Comprar» y «vender» sí pueden salir (ver `RECOMIENDA`).
+ *
+ * Desde el 2026-12-06 (lo eligió Néstor) Qwen PUEDE dar su opinión de dirección,
+ * pero solo ROTULADA y MEDIBLE: con el rótulo escrito tal cual y con la línea
+ * `OPINIÓN IA: PAR LADO`. Lo que no se acepta es la opinión a medias:
+ *   - consejo de dirección sin rótulo o sin la línea → `recomienda`;
+ *   - la línea sin el rótulo → `sinRotulo`;
+ *   - el rótulo sin la línea → `sinLinea` (no se podría medir).
+ *
+ * @param rotulo  el `ROTULO_OPINION` del puente
  */
-export function validarLibre(texto, aviso) {
+export function validarLibre(texto, aviso, rotulo) {
   const fallos = []
   const t = typeof texto === 'string' ? texto.trim() : ''
   if (!t) return { ok: false, fallos: ['vacio'] }
   const avisoLimpio = String(aviso ?? '').trim().replace(/[.\s]+$/, '')
   const sinCola = t.replace(/["'«»”“\s]+$/u, '').replace(/[.\s]+$/, '')
   if (!avisoLimpio || !sinCola.endsWith(avisoLimpio)) fallos.push('sinAviso')
-  const cuerpo = avisoLimpio ? t.split(avisoLimpio).join(' ') : t
-  if (RECOMIENDA.test(cuerpo)) fallos.push('recomienda')
+  const linea = t.match(LINEA_OPINION)
+  const rot = String(rotulo ?? '').trim().replace(/[.\s]+$/, '')
+  const conRotulo = !!rot && t.includes(rot)
+  let cuerpo = avisoLimpio ? t.split(avisoLimpio).join(' ') : t
+  if (linea) cuerpo = cuerpo.replace(linea[0], ' ')
+  if (linea && !conRotulo) fallos.push('sinRotulo')
+  if (conRotulo && !linea) fallos.push('sinLinea')
+  if (RECOMIENDA.test(cuerpo) && !(linea && conRotulo)) fallos.push('recomienda')
   if (contarPalabras(cuerpo) > MAX_PALABRAS_LIBRE) fallos.push('largo')
   if (/^#|\*\*|^\s*\|/m.test(t)) fallos.push('formato')
   return { ok: fallos.length === 0, fallos }
@@ -172,8 +194,23 @@ export function validarEscenarios(obj, analisis) {
   }
   if (escenarios.a?.lado && escenarios.a.lado === escenarios.b?.lado) fallos.push('mismoLado')
 
+  // ⚠️ La opinión de cuál ve más probable va SOLO en `opinion_ia`, que la app
+  // enseña con el rótulo. En los demás textos elegir sigue sin estar permitido:
+  // ahí no lleva rótulo y se leería como la conclusión del análisis.
   const textos = [obj.resumen, obj.escenario_a?.condicion, obj.escenario_a?.invalida, obj.escenario_b?.condicion, obj.escenario_b?.invalida, ...(Array.isArray(obj.que_vigilar) ? obj.que_vigilar : [])]
   if (textos.some((x) => typeof x === 'string' && RECOMIENDA.test(x))) fallos.push('elige')
+
+  const op = obj.opinion_ia
+  if (!op || typeof op !== 'object') fallos.push('sinOpinion')
+  else {
+    if (!ESCENARIOS_IDS.includes(op.escenario)) fallos.push('opinionEscenario')
+    else {
+      const elegido = op.escenario === 'A' ? obj.escenario_a : obj.escenario_b
+      if (op.lado !== elegido?.lado) fallos.push('opinionLado')
+    }
+    if (typeof op.por_que !== 'string' || !op.por_que.trim()) fallos.push('opinionPorQue')
+    else if (contarPalabras(op.por_que) > MAX_PALABRAS_OPINION) fallos.push('opinionLarga')
+  }
   return { ok: fallos.length === 0, fallos }
 }
 
