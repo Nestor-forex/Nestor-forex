@@ -84,7 +84,7 @@ export const PROVEEDORES = Object.freeze({
     modelos: Object.freeze({
       flash: 'qwen/qwen3.8-flash',
       plus: 'qwen/qwen3.7-plus',
-      max: 'qwen/qwen3.8-max',
+      max: 'qwen/qwen3.8-max-0902',
       max4: 'qwen/qwen4-max',
     }),
   },
