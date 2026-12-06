@@ -34,7 +34,10 @@ export const DIRECCION = /\bcompr|\bvend|alcista|bajista|fortalec|debilit|subir[
 // o un escenario es de compra—, así que lo que se caza no es la palabra sino
 // el CONSEJO: «te recomiendo comprar», «deberías vender», «es buen momento para
 // entrar», «yo compraría», «la mejor opción es…», «elegiría…».
-export const RECOMIENDA = /(?:te recomiendo|recomiendo|te sugiero|sugiero|deber[ií]as|conviene|buen momento para|yo)\W+(?:\S+\W+){0,4}?(?:compr|vend|entra|abri|largo|corto|escenario)|mejor opci[oó]n|elegir[ií]a|me quedo con el escenario/i
+// ⚠️ «Te recomiendo revisar los escenarios del Analizador» NO es recomendar una
+// dirección (lo cazaba la primera versión, en la sonda del 2026-12-06): lo que
+// se caza es recomendar UNO de los dos («el escenario A», «el de compra»).
+export const RECOMIENDA = /(?:te recomiendo|recomiendo|te sugiero|sugiero|deber[ií]as|conviene|buen momento para|yo)\W+(?:\S+\W+){0,4}?(?:compr|vend|entra|abri|largo|corto)|(?:recomiendo|sugiero|elijo|elegir[ií]a|me quedo con|prefiero)\W+(?:\S+\W+){0,2}?escenario\s+(?:[AB]\b|de\s+(?:compra|venta)|alcista|bajista)|mejor opci[oó]n|elegir[ií]a/i
 
 export const ESTRUCTURAS = Object.freeze(['Tendencia', 'Rango', 'Transición'])
 export const LIQUIDEZ = Object.freeze(['Buy-side', 'Sell-side', 'sin dato'])

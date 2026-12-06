@@ -228,7 +228,7 @@ export function armarCasos({ barrido, calendario, noticias, cot, tasas }) {
 
   for (const { par, pregunta } of PREGUNTAS_LIBRES) {
     const ficha = fichas.find((f) => f.name === par)
-    const contexto = ficha ? { par, precio: r1(ficha.precio, ficha.dec), tendencia: ficha.tend, rsi: r1(ficha.rsi, 1), atr_pct: r1(ficha.atr, 2) } : { par }
+    const contexto = ficha ? { par, precio: r1(ficha.precio, ficha.dec), tendencia: ficha.tend, rsi: r1(ficha.rsi, 1), atr_pct: r1(ficha.atrPct, 2) } : { par }
     casos.push({ id: `libre · ${pregunta.slice(0, 40)}`, tarea: 'libre', datos: { pregunta, contexto } })
   }
   return casos

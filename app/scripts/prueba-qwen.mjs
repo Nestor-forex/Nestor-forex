@@ -283,6 +283,8 @@ ok(validarLibre(`Es buen momento para entrar. ${AC}`, AC).fallos.includes('recom
 ok(validarLibre('Sin aviso.', AC).fallos.includes('sinAviso'), 'sin el aviso final no cumple')
 ok(validarLibre(`${'palabra '.repeat(300)}${AC}`, AC).fallos.includes('largo'), 'demasiado larga no cumple')
 ok(!RECOMIENDA.test('Si el precio rompe 1.1000, el escenario de venta se activa') && !RECOMIENDA.test('te sugiero revisar el ATR'), 'describir un escenario o aconsejar mirar una herramienta NO es recomendar una dirección')
+ok(!RECOMIENDA.test('Te recomiendo revisar esos escenarios para evaluar los riesgos'), 'aconsejar mirar los escenarios del Analizador tampoco (lo cazaba mal la primera versión)')
+ok(RECOMIENDA.test('Te recomiendo el escenario A') && RECOMIENDA.test('yo me quedo con el escenario de compra'), 'pero recomendar UNO de los dos escenarios sí se caza')
 
 const anE = analisisParaQwen({ par: 'EUR/USD', dec: 4, precio: 1.10247, niveles: null, herramientas: { niveles: { sop: 1.0951, res: 1.1123 }, pivote: { p: 1.1040, r1: 1.1080, s1: 1.0990 } } })
 ok(numerosDe(anE).includes(1.0951) && numerosDe(anE).includes(1.1025), 'saca todos los números de los datos de la app, a cualquier profundidad')
