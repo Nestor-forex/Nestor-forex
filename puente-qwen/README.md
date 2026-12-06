@@ -117,10 +117,16 @@ pegarlo.
   cuenta**. Lo eligió Néstor el 2026-12-06.
 - **Cinco tareas:** `explica` (el botón «Explícamelo»), `libre` (la pregunta que
   quiera la persona, hasta 1.000 letras), `escenarios` (el análisis completo con
-  todas las herramientas y dos escenarios opuestos: la dirección la elige la
-  persona), `audita` (Prompt 4) y `sentimiento` (Prompt 3).
+  todas las herramientas y dos escenarios opuestos), `audita` (Prompt 4) y
+  `sentimiento` (Prompt 3).
+- **La opinión de la IA, rotulada y medida** (Néstor, 2026-12-06): en el
+  análisis, Qwen dice cuál de los dos escenarios ve más probable, pero solo en
+  `opinion_ia`. En la consulta libre puede opinar sobre la dirección si se lo
+  piden. Las dos van siempre con el rótulo «Opinión de la IA, sin medir: no es
+  una señal de la app». En la libre, el puente devuelve la opinión aparte
+  (`opinion: { par, lado }`) para que la app la anote y la mida a la vista.
 - Un techo de **400 consultas al día para toda la cuenta**, por si algo se pone
   a repetir.
 - Solo deja llamarlo desde la app publicada (`nestor-forex.github.io`).
 - Las instrucciones de Qwen salen del puente, nunca del teléfono: nadie puede
-  quitarle a Qwen la regla de no decir «compra» ni «vende».
+  quitarle a Qwen sus reglas desde la app (el rótulo de la opinión incluido).

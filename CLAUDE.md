@@ -18039,3 +18039,33 @@ contexto de la consulta libre mandaba el ATR absoluto como si fuera porcentaje
 
 ⚠️ **Falta:** montar el puente en Cloudflare (Néstor) y la pantalla de Qwen y
 los botones en las dos apps.
+
+## ⚠️ Corrección del mismo día: la opinión de la IA, rotulada y medida (2026-12-06)
+
+Néstor pulsó las respuestas sin leerlas, pidió que se las repitiera y decidió
+otra cosa. **Lo de arriba («dos escenarios, sin lado», «NO hay recomendación
+con dirección») ya NO es verdad.** Su argumento: lo que el suscriptor le pide a
+una IA es personal, y lo que se controla es que las apps no recomienden solas;
+por eso el tope de 5 consultas.
+
+| | eligió |
+|---|---|
+| análisis «escenarios» | **escenarios + opinión rotulada**: Qwen dice cuál ve más probable en `opinion_ia` |
+| consulta libre | **opinión rotulada y medida** si se lo piden |
+| «Explícamelo» | sin cambio (gratis si ya está explicado) |
+
+- `ROTULO_OPINION` («Opinión de la IA, sin medir: no es una señal de la app»)
+  va en las dos instrucciones y `validarLibre` lo exige (tercer parámetro).
+- La libre añade la línea `OPINIÓN IA: PAR LADO`; el puente la quita del texto
+  y devuelve `opinion: { par, lado }`. `LINEA_OPINION` está dos veces (puente
+  y `qwenValidar.js`) y la prueba compara que lean igual.
+- `validarEscenarios` exige `opinion_ia` (A/B, el lado de ese escenario, ≤ 60
+  palabras). Elegir en el resumen o las condiciones sigue sin cumplir.
+- `VERSION` v3: las respuestas con opinión se cuentan aparte.
+- ⚠️ Se le dijo lo que no se ablanda: **Qwen habla dentro de su app y bajo su
+  marca, así que sí lo controlamos** (las instrucciones son nuestras). Riesgos:
+  la política de Paddle («trading signals»), la honestidad de la app y que el
+  tope de 5 reduce el coste, no el riesgo. **Antes de cobrar, preguntarle a
+  Paddle por escrito.**
+- ⚠️ **Falta la medición**: dónde se anotan las opiniones y quién las resuelve.
+  Va con la pantalla de Qwen.
