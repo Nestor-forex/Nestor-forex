@@ -59,6 +59,18 @@ lo que se protege es el CONTENIDO.
 - Medición de Qwen a la vista, con todos los pares.
 - Todo lo que dijo Néstor está en `notas/qwen-conversacion.md`.
 
+### Lo de Qwen, al día del 2026-12-06
+
+- **Va por OpenRouter** (Alibaba rechazó la cuenta dos veces). Modelo:
+  **Qwen4-Max**. La cuenta de **Alibaba ya no hace falta**: quitarle la tarjeta
+  y cerrarla (no vale la pena ponerle la verificación en dos pasos).
+- **El puente ya tiene** (en el repositorio, sin montar en Cloudflare): la
+  consulta libre, el análisis con dos escenarios (Prompt 2, sin elegir lado),
+  la caja de explicaciones (una explicación ya hecha no cuenta) y el
+  administrador sin límite.
+- **Falta:** montar el puente en Cloudflare (Néstor, `puente-qwen/README.md` §B)
+  y los botones y la pantalla de Qwen en las dos apps.
+
 ## 3. «IA integrada» en la web
 
 Solo como vista previa interna. **La web no se publica con ese sello si Qwen
