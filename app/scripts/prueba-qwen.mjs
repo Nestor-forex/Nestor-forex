@@ -113,6 +113,11 @@ console.log('\n3b · El proveedor')
 ok(puente.PROVEEDOR === 'openrouter' && puente.DIRECCIONES[0] === 'https://openrouter.ai/api/v1', 'el puente va por OpenRouter (Alibaba rechazó la cuenta)')
 ok(Object.values(puente.MODELOS).every((m) => m.startsWith('qwen/')), 'los nombres de los modelos llevan `qwen/` delante, como en OpenRouter')
 ok(Object.keys(puente.MODELOS).join() === 'flash,plus,max,max4', 'se comparan los cuatro: Flash, Plus, Max y Qwen4-Max')
+ok(puente.MODELO_ELEGIDO === 'max4' && puente.MODELOS[puente.MODELO_ELEGIDO] === 'qwen/qwen4-max', 'a los suscriptores los atiende Qwen4-Max (elegido el 2026-12-06)')
+{
+  const src = readFileSync(new URL('../../puente-qwen/worker.js', import.meta.url), 'utf8')
+  ok(!/pedido\.modelo/.test(src), 'el teléfono NO elige el modelo: lo decide el puente')
+}
 ok(puente.esOpenRouter('https://openrouter.ai/api/v1') && !puente.esOpenRouter('https://dashscope-intl.aliyuncs.com/compatible-mode/v1') && !puente.esOpenRouter('https://falso.com/openrouter.ai/'), 'reconoce la dirección de OpenRouter, y solo esa')
 
 // ── 4 · Quién pregunta ────────────────────────────────────────────────────

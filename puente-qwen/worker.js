@@ -97,6 +97,11 @@ export const PROVEEDORES = Object.freeze({
 })
 
 export const PROVEEDOR = 'openrouter'
+// El modelo que atiende a los suscriptores. Elegido por Néstor el 2026-12-06
+// tras la sonda: Qwen4-Max cumplió las reglas, tarda ~3 s y cuesta entre 0,1 y
+// 0,3 centavos por consulta. El 3.8 Max quedó fuera (no deja apagar el «pensar»:
+// ~2 min y ~3 centavos por respuesta).
+export const MODELO_ELEGIDO = 'max4'
 export const MODELOS = PROVEEDORES[PROVEEDOR].modelos
 export const DIRECCIONES = [PROVEEDORES[PROVEEDOR].direccion]
 
@@ -400,7 +405,10 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   // Los datos de una consulta normal ocupan unos pocos KB. Un tope evita que
   // alguien mande un libro entero y lo pague Néstor.
   if (JSON.stringify(pedido.datos ?? null).length > 20000) return responder({ ok: false, codigo: 'datosGrandes' }, 413, origen)
-  const modelo = MODELOS[pedido.modelo] ?? env.QWEN_MODELO ?? MODELOS.plus
+  // ⚠️ El modelo lo decide el PUENTE, nunca el teléfono: si la app pudiera
+  // pedir otro, alguien podría elegir el más caro. `QWEN_MODELO` en Cloudflare
+  // sirve para cambiarlo sin volver a pegar el archivo.
+  const modelo = env.QWEN_MODELO || MODELOS[MODELO_ELEGIDO]
 
   // ── El contador ────────────────────────────────────────────────────────
   // ⚠️ Se cuenta ANTES de preguntar y se devuelve si Qwen falla. Al revés, dos

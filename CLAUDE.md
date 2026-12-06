@@ -17970,3 +17970,23 @@ flash, plus, max y Qwen4-Max.
   modelos de Alibaba no salen). Aquí solo viajan datos de mercado. ⚠️ Para el
   proyecto de verificación de candidatos, que lleva datos personales, NO vale.
 - Detalle y clics: `puente-qwen/README.md`.
+
+## Qwen4-Max, elegido (2026-12-06)
+
+Dos corridas de la sonda (0,27 USD en total), con los datos reales de la app:
+
+| modelo | cumple | tiempo | por consulta |
+|---|---|---:|---:|
+| Flash `qwen3.8-flash` | todo | ~3 s | ~0,03 ¢ |
+| Plus `qwen3.7-plus` | todo | ~5 s | ~0,08 ¢ |
+| **Qwen4-Max `qwen4-max`** | todo (1 falsa alarma: «compras o fusiones» de bancos) | ~3 s | 0,1-0,3 ¢ |
+| 3.8 Max `qwen3.8-max-0902` | ❌ | ~100 s | ~3 ¢ |
+
+El 3.8 Max no existe con ese nombre (es `-0902` o `-prime`), **no deja apagar
+el «pensar»** (HTTP 400 «Reasoning is mandatory») y con él rompió el JSON 3 de 5
+veces. Fuera.
+
+Néstor eligió **Qwen4-Max**: `MODELO_ELEGIDO = 'max4'` en `worker.js`. ⚠️ **El
+modelo lo decide el PUENTE**: antes la app podía mandar `pedido.modelo` y elegir
+el más caro. `QWEN_MODELO` en Cloudflare lo cambia sin volver a pegar el archivo.
+El «pensar» nunca se enciende para los suscriptores.
