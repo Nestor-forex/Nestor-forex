@@ -37,7 +37,7 @@
 // ⚠️ `'tendencia'` NO está, y no es un descuido: una señal de sombra con ese
 // tipo es una VENTA PAUSADA — una señal de la propia app que se anota pero no
 // se propone. Puesta entre los experimentos se leería como una regla nueva.
-export const REGLAS_SOMBRA = Object.freeze(['reversion', 'caida', 'lss', 'bollinger'])
+export const REGLAS_SOMBRA = Object.freeze(['reversion', 'caida', 'lss', 'bollinger', 'razonable'])
 
 /**
  * El día de una señal, para agrupar.

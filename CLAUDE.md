@@ -18466,3 +18466,64 @@ a 8,8. Empeora en todo, también con la geometría real. Junto con el breakeven
 📌 La lección: **un resultado positivo inesperado se revisa antes de contarlo**.
 La pista estaba en el propio informe: la columna «mayor R» decía 131 en un
 sistema con riesgo de 1,5 ATR.
+
+---
+
+# Los «niveles razonables»: un experimento que habla con el R/B entre 1:1 y 1:3 (2026-12-07)
+
+Néstor: «no me gusta que las apps hagan pruebas con riesgos mayores que las
+ganancias». Tenía razón en el dato: en el registro real de Swing, **55 de 63
+señales de la app y 45 de 49 ventas en pausa** estaban por debajo de 1:1. Las
+reglas en pruebas ya iban todas a 1:1. Las de la app con R/B < 1 iban 38 % y
+−0,35 por operación (47 ops); las de 1:1 o mejor, 7 de 7 (muy pocas para decir
+nada).
+
+Una norma que solo deje proponer lo que va de 1:1 a 1:3 dejaba a la app con
+~1 señal por semana, y él lo rechazó con el argumento que manda aquí: **«las
+apps tienen que hablar pero sin mentiras ni engaños»**. Así que se hizo un
+experimento en la sombra:
+
+```
+src/lib/marketCalc.js                        nivelesRazonablesDe + setupsRazonables
+scripts/lib/geometrias.mjs                   `razonable` (importa la misma función)
+scripts/lib/preregistro-niveles-razonables.mjs   el listón, fecha 2026-12-07
+scripts/medir-niveles.mjs + niveles.yml      la medición de partida (a mano, 14 créditos)
+scripts/prueba-niveles-razonables.mjs
+```
+
+- **Mismas entradas que la app** (3 por lado, compras y ventas, se propongan o
+  estén en pausa), así que habla igual que ella.
+- **Stop-loss a 1,5 ATR; Take-profit en el nivel de estructura más cercano por
+  delante** (extremo de 10 o de 20 días) si cae entre 1 y 3 riesgos; más cerca o
+  sin nivel → 1:1; más lejos → 1:3. **Nunca fuera de 1:1–1:3.**
+- `tipo: 'razonable'` y `vara: 'razonable'` en el historial. Se ve en el tablero
+  (sección propia), el Historial (bloque con `AvisoSombra`), la lista de señales
+  en pruebas, la comparación de reglas, el reporte diario y los avisos de
+  experimentos.
+- **Cada bloque del Historial enseña ahora «por cada 1 arriesgado»** (la
+  esperanza, `porRiesgoDe`): junta acierto y tamaño. Lo pidió Néstor: «lo que
+  protege es el R/B junto con el acierto, ¿cómo logramos eso?».
+
+⚠️ **Sin estructura por delante sale 1:1, nunca 1:3**: apuntar lejos sin un
+nivel que lo justifique sería inventar. Y como la app compra lo que viene
+subiendo, el precio suele estar en su máximo: **el día que se construyó, las 6
+señales reales salieron a 1:1**. En la práctica, casi siempre coincide con la
+vara neutra.
+
+## De dónde parte (backtest.mjs desde la rama, 2026-12-07)
+
+| geometría | ops | acierto | hace falta | por 1R |
+|---|---:|---:|---:|---:|
+| A. La de la app | 2.057 | 56 % | ~56 % | −0,02 |
+| **R. Niveles razonables** | 2.065 | 49 % | ~50 % | **−0,01** |
+| (compras / ventas de R) | | 50 % / 48 % | | +0,01 / −0,02 |
+
+**Proteger no cuesta dinero** (mide un pelo mejor que la de la app), pero
+**tampoco gana**: lo que falta sigue siendo una ENTRADA con ventaja, no otros
+niveles. Las mitades, el swap y el reparto del R/B salen de `niveles.yml`, que
+solo se puede lanzar después de fusionar.
+
+⚠️ **El veredicto sale del registro hacia adelante** (150 operaciones reales,
+gana con costes y en las dos mitades, aguanta 0,5 de swap, mide mejor que la
+app, ≥15 señales al mes, todas entre 1:1 y 1:3). Ningún número del banco lo
+aprueba.

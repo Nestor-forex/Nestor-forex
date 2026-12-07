@@ -320,6 +320,9 @@ const LIMPIA = [
   // había DECIDIDO su rejilla por escrito, que es justo lo que este bloque
   // existe para exigir. Se encontró el 2026-10-12 al correr todas las pruebas.
   'scripts/medir-breakeven.mjs',
+  // Los niveles razonables (2026-12-07): miden la app con otros niveles, sobre
+  // la rejilla limpia en la que corre la app.
+  'scripts/medir-niveles.mjs',
   // ⚠️ La sonda de los índices (2026-10-30). Va en LIMPIA aunque no mida una
   // regla: reconstruye la fuerza del dólar que la app ENSEÑA para ver si el
   // índice del dólar añade algo, y la app corre sobre la rejilla limpia. Con

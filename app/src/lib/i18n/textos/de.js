@@ -422,6 +422,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "Vernünftige Niveaus: R/B von 1:1 bis 1:3",
+    explica: "Dieselben Einstiege wie die App, aber mit anderen Niveaus: der Stop-loss beim 1,5-Fachen der normalen Tagesbewegung des Paares (der ATR) und der Take-profit an der nächsten Unterstützung oder dem nächsten Widerstand, immer zwischen 1:1 und 1:3. Liegt das Niveau näher, wird 1:1 gesetzt, liegt es weiter weg, 1:3. So riskiert kein Trade mehr, als er gewinnen will.",
+    ojo: "Es kann dieselben Paare wie die Signale der App zeigen: Der Einstieg ist gleich, die Niveaus ändern sich. Es ist ein Experiment: Risiko zu begrenzen garantiert keinen Gewinn, deshalb wird es mit echten Trades gemessen.",
+  },
   bandas: {
     titulo: 'Die Bandberührung (Bollinger)',
     explica:
@@ -1043,6 +1048,7 @@ export default {
       reversion: "Umkehr (Gegenregel)",
       bollinger: "Berührung des Bollinger-Bands",
       ruptura: "Strukturbruch",
+      razonable: "Vernünftige Niveaus (R/B 1:1 bis 1:3)",
     },
   },
   avisos: {
@@ -1243,6 +1249,7 @@ export default {
       reversion: "Die Gegenregel (Umkehr)",
       bollinger: "Bandberührung (Bollinger)",
       ruptura: "Strukturbruch",
+      razonable: "Vernünftige Niveaus (R/B 1:1 bis 1:3)",
       pausadas: "Pausierte Verkäufe",
     },
     ops: "Trades",
@@ -1253,6 +1260,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "VERNÜNFTIGE NIVEAUS",
+    razonableTitulo: "Verlauf von „vernünftige Niveaus“",
+    razonableIntro: "Die sechste Regel: dieselben Einstiege wie die App, aber mit dem Stop-loss beim 1,5-Fachen der Tagesbewegung des Paares und dem Take-profit am nächsten Niveau, immer zwischen 1:1 und 1:3. So riskiert kein Trade mehr, als er gewinnen will. ⚠️ Sie ist IN BEOBACHTUNG und nicht bestätigt: Risiko zu begrenzen garantiert keinen Gewinn. Keine Empfehlung.",
+    esperanza: "pro 1 riskiert",
+    esperanzaNota: "„Pro 1 riskiert“ verbindet Trefferquote und Größe von Gewinnen und Verlusten: +0,10 heißt, dass im Schnitt 10 Cent pro riskiertem Dollar gewonnen wurden, −0,10, dass sie verloren gingen. Das sagt wirklich, ob eine Regel gewinnt. Ohne Spread und Swap.",
     bollingerTitulo: 'Verlauf «Bandberührung»',
     bollingerIntro:
       'Die fünfte Regel: Einstieg, wenn der Kurs sein Bollinger-Band verlässt, mit Wette auf Rückkehr. ⚠️ Sie ist IN BEOBACHTUNG und nicht validiert, und zwei Dinge sind wichtig: diese Variante wurde NACH Sichtung der Backtest-Ergebnisse gewählt, und dort verlor sie bereits, sobald der nächtliche Swap mitgerechnet wurde. Keine Empfehlung.',

@@ -422,6 +422,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "Reasonable levels: R/R from 1:1 to 1:3",
+    explica: "The same entries as the app, but with different levels: the Stop-loss at 1.5 times what the pair moves on a normal day (the ATR) and the Take-profit at the nearest support or resistance, always between 1:1 and 1:3. If the level is closer it is set to 1:1, and if it is farther, to 1:3. That way no trade risks more than it aims to win.",
+    ojo: "It may repeat the same pairs as the app's signals: the entry is the same and the levels change. It is an experiment: managing risk does not guarantee winning, which is why it is measured with real trades.",
+  },
   bandas: {
     titulo: 'The band touch (Bollinger)',
     explica:
@@ -1043,6 +1048,7 @@ export default {
       reversion: "Reversal (contrary rule)",
       bollinger: "Bollinger band touch",
       ruptura: "Structure break",
+      razonable: "Reasonable levels (R/R 1:1 to 1:3)",
     },
   },
   avisos: {
@@ -1243,6 +1249,7 @@ export default {
       reversion: "The opposite rule (reversion)",
       bollinger: "Band touch (Bollinger)",
       ruptura: "Structure break",
+      razonable: "Reasonable levels (R/R 1:1 to 1:3)",
       pausadas: "Paused sells",
     },
     ops: "trades",
@@ -1253,6 +1260,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "REASONABLE LEVELS",
+    razonableTitulo: "History of “reasonable levels”",
+    razonableIntro: "The sixth rule: the SAME entries as the app, but with the Stop-loss at 1.5 times what the pair moves in a day and the Take-profit at the nearest level, always between 1:1 and 1:3. That way no trade risks more than it aims to win. ⚠️ It is UNDER OBSERVATION and not validated: managing risk does not guarantee winning. It is not a recommendation.",
+    esperanza: "per 1 risked",
+    esperanzaNota: "“Per 1 risked” combines the hit rate with the size of wins and losses: +0.10 means that on average 10 cents were won for every dollar risked, and −0.10 that they were lost. It is what really tells whether a rule wins. No spread or swap.",
     bollingerTitulo: '«Band touch» history',
     bollingerIntro:
       'The fifth rule: it enters when price leaves its Bollinger band and bets on a return. ⚠️ It is UNDER OBSERVATION and unvalidated, and two things matter: this version was chosen AFTER seeing the backtest results, and in that backtest it already lost once nightly swap was counted. Not a recommendation.',

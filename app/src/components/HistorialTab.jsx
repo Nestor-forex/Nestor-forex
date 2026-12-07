@@ -73,7 +73,9 @@ export default function HistorialTab() {
           <ReglaDestacada resumen={resumen} filas={filasCaida} />
 
           <div style={{ fontSize: 12.5, fontWeight: 600 }}>{t('historial.appTitulo')}</div>
-          <Resumen resumen={resumen} t={t} />
+          <Resumen resumen={resumen} porRiesgo={resumen.porRiesgo?.app} t={t} />
+          {/* La esperanza, explicada UNA vez, debajo del primer bloque que la enseña. */}
+          <p style={{ ...TEXTO, margin: 0, fontSize: 12 }}>{t('historial.esperanzaNota')}</p>
 
           {resumen.reversion.total > 0 && (
             <div style={{ ...BLOQUE_EXPERIMENTO }}>
@@ -81,7 +83,7 @@ export default function HistorialTab() {
                 <span style={{ fontSize: 12.5, fontWeight: 600 }}>{t('historial.reversionTitulo')}</span>
                 <Etiqueta>{t('historial.esReversion')}</Etiqueta>
               </div>
-              <Resumen resumen={{ todas: resumen.reversion }} t={t} />
+              <Resumen resumen={{ todas: resumen.reversion }} porRiesgo={resumen.porRiesgo?.reversion} t={t} />
               <AvisoSombra ops={resumen.reversion.total} />
               <p style={{ ...TEXTO, margin: 0 }}>{t('historial.reversionIntro')}</p>
               <PorRsi filas={filasReversion} t={t} />
@@ -107,7 +109,7 @@ export default function HistorialTab() {
                 <span style={{ fontSize: 12.5, fontWeight: 600 }}>{t('historial.rupturaTitulo')}</span>
                 <Etiqueta>{t('historial.esRuptura')}</Etiqueta>
               </div>
-              <Resumen resumen={{ todas: resumen.ruptura }} t={t} />
+              <Resumen resumen={{ todas: resumen.ruptura }} porRiesgo={resumen.porRiesgo?.ruptura} t={t} />
               <AvisoSombra ops={resumen.ruptura.total} />
               <p style={{ ...TEXTO, margin: 0 }}>{t('historial.rupturaIntro')}</p>
             </div>
@@ -129,9 +131,26 @@ export default function HistorialTab() {
                 <span style={{ fontSize: 12.5, fontWeight: 600 }}>{t('historial.bollingerTitulo')}</span>
                 <Etiqueta>{t('historial.esBollinger')}</Etiqueta>
               </div>
-              <Resumen resumen={{ todas: resumen.bollinger }} t={t} />
+              <Resumen resumen={{ todas: resumen.bollinger }} porRiesgo={resumen.porRiesgo?.bollinger} t={t} />
               <AvisoSombra ops={resumen.bollinger.total} />
               <p style={{ ...TEXTO, margin: 0 }}>{t('historial.bollingerIntro')}</p>
+            </div>
+          )}
+
+          {/* La SEXTA de sombra, desde el 2026-12-07: los niveles razonables.
+              Las mismas entradas que la app, con el R/B siempre entre 1:1 y 1:3.
+              Lo pidió Néstor: que la app hable sin arriesgar más de lo que busca
+              ganar. Se compara con el bloque de la app de arriba: mismas
+              entradas, otros niveles. */}
+          {resumen.razonable.total > 0 && (
+            <div style={{ ...BLOQUE_EXPERIMENTO }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 12.5, fontWeight: 600 }}>{t('historial.razonableTitulo')}</span>
+                <Etiqueta>{t('historial.esRazonable')}</Etiqueta>
+              </div>
+              <Resumen resumen={{ todas: resumen.razonable }} porRiesgo={resumen.porRiesgo?.razonable} t={t} />
+              <AvisoSombra ops={resumen.razonable.total} />
+              <p style={{ ...TEXTO, margin: 0 }}>{t('historial.razonableIntro')}</p>
             </div>
           )}
 
@@ -406,8 +425,15 @@ function FilaRsi({ etiqueta, c, t }) {
   )
 }
 
-function Resumen({ resumen, t }) {
+// ⚠️ LA ESPERANZA (2026-12-07), lo que junta acierto y tamaño: cuánto se gana o
+// se pierde de media por cada 1 arriesgado (ganada = su R/B, perdida = −1). Lo
+// pidió Néstor: «lo que protege es el R/B junto con el acierto, ¿cómo logramos
+// eso?». Sale de `porRiesgoDe`, la MISMA cuenta con la que `ReglaDestacada`
+// decide qué regla va primera: dos cuentas se separarían sin que nada fallara.
+// Sin costes (como los pips de al lado). `null` = no se puede calcular → «—».
+function Resumen({ resumen, porRiesgo, t }) {
   const { todas } = resumen
+  const er = porRiesgo?.porRiesgo
 
   return (
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -417,6 +443,13 @@ function Resumen({ resumen, t }) {
           etiqueta={t('historial.acierto')}
         />
         <Dato valor={todas.total || '—'} etiqueta={t('historial.operaciones')} />
+        {porRiesgo !== undefined && (
+          <Dato
+            valor={typeof er === 'number' && Number.isFinite(er) ? `${er >= 0 ? '+' : ''}${er.toFixed(2)}` : '—'}
+            etiqueta={t('historial.esperanza')}
+            color={typeof er === 'number' && Number.isFinite(er) ? (er >= 0 ? 'var(--green)' : 'var(--red)') : undefined}
+          />
+        )}
         <Dato
           valor={todas.total ? `${todas.pips >= 0 ? '+' : ''}${todas.pips}` : '—'}
           etiqueta={t('historial.pips')}
@@ -469,6 +502,7 @@ function Fila({ f, t, locale }) {
               —o sea igual que una de la app— desde que la regla entró en la
               sombra. Ver `useHistorial.js`. */}
           {f.tipo === 'bollinger' && <Etiqueta>{t('historial.esBollinger')}</Etiqueta>}
+          {f.tipo === 'razonable' && <Etiqueta>{t('historial.esRazonable')}</Etiqueta>}
         </div>
         <div style={{ fontSize: 12, fontWeight: 700, color: COLOR[estado] }}>
           {t('historial.' + estado)}

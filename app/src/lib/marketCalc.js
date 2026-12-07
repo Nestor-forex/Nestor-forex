@@ -788,6 +788,50 @@ export const nivelesApp = (p, compra) => ({
   tp: compra ? Math.max(p.hi20, p.c + 2 * p.atrAbs) : Math.min(p.lo20, p.c - 2 * p.atrAbs),
 })
 
+// ⚠️⚠️ LOS «NIVELES RAZONABLES» (2026-12-07): EL R/B SIEMPRE ENTRE 1:1 Y 1:3.
+//
+// Lo pidió Néstor al ver que las señales de la app salen casi siempre con más
+// riesgo que ganancia (55 de 63 por debajo de 1:1 en el registro real). El
+// motivo es `nivelesApp`: la app compra lo que viene subiendo y el mínimo de
+// 10 días queda lejos, mientras el objetivo tiene tope.
+//
+// Aquí las dos decisiones se separan:
+//   · el Stop-loss a `RIESGO_ATR_RAZONABLE` × ATR (lo que el par se mueve en un
+//     día normal), nunca pegado al ruido ni a una semana de distancia;
+//   · el Take-profit en el nivel de estructura MÁS CERCANO en la dirección de
+//     la operación (el extremo de 10 o de 20 días), SI cae entre 1 y 3 veces el
+//     riesgo. Más cerca → 1:1. Más lejos (o ninguno) → … ver abajo.
+//
+// ⚠️ Sin nivel por delante (el precio está en su extremo de 20 días) se pone
+// 1:1, no 1:3: sin estructura que lo justifique, apuntar lejos sería inventar.
+//
+// ⚠️ ESTO NO HACE GANAR A NADIE POR SÍ SOLO. La rejilla de 12 geometrías del
+// 2026-08-25 perdió en las doce: cambiar dónde van los niveles reparte el
+// resultado entre acierto y tamaño, no crea ventaja. Lo que compra es que NINGUNA
+// señal arriesgue más de lo que busca ganar, que es una norma de protección del
+// suscriptor y no una promesa de resultado.
+export const RIESGO_ATR_RAZONABLE = ATR_REVERSION
+export const RB_MIN_RAZONABLE = 1
+export const RB_MAX_RAZONABLE = 3
+
+export function nivelesRazonablesDe({ precio, atr, hi10, lo10, hi20, lo20 }, compra) {
+  if (![precio, atr].every(Number.isFinite) || atr <= 0) return null
+  const riesgo = RIESGO_ATR_RAZONABLE * atr
+  const delante = (compra ? [hi10, hi20].filter((x) => Number.isFinite(x) && x > precio)
+    : [lo10, lo20].filter((x) => Number.isFinite(x) && x < precio))
+    .map((x) => Math.abs(x - precio))
+  const veces = delante.length
+    ? Math.min(Math.max(Math.min(...delante) / riesgo, RB_MIN_RAZONABLE), RB_MAX_RAZONABLE)
+    : RB_MIN_RAZONABLE
+  return {
+    sl: compra ? precio - riesgo : precio + riesgo,
+    tp: compra ? precio + veces * riesgo : precio - veces * riesgo,
+  }
+}
+
+const nivelesRazonables = (p, compra) =>
+  nivelesRazonablesDe({ precio: p.c, atr: p.atrAbs, hi10: p.hi10, lo10: p.lo10, hi20: p.hi20, lo20: p.lo20 }, compra)
+
 /**
  * Lo que el ANALIZADOR necesita saber de un par, en la forma que entiende
  * `analizador.js` (que es GEMELO: la misma en las dos apps). Aquí se resuelve
@@ -853,8 +897,15 @@ export function fichaAnalisis(p, esc = {}) {
 const mkSetup = (p, lado, esc = {}, t, tipo = 'tendencia') => {
   const d = p.dec
   const compra = lado === 'COMPRA'
+  // ⚠️ Las reglas de vara simétrica y las de niveles razonables van ENUMERADAS:
+  // una regla nueva nace con la geometría de la app (ver `usaVaraSimetrica`).
   const simetrica = usaVaraSimetrica(tipo)
-  const { sl, tp } = simetrica ? nivelesSimetricos(p, compra) : nivelesApp(p, compra)
+  const razonable = tipo === 'razonable'
+  const { sl, tp } = simetrica
+    ? nivelesSimetricos(p, compra)
+    : razonable
+      ? nivelesRazonables(p, compra)
+      : nivelesApp(p, compra)
   const rr = Math.abs(tp - p.c) / Math.abs(p.c - sl)
   return {
     name: p.name,
@@ -927,8 +978,10 @@ const mkSetup = (p, lado, esc = {}, t, tipo = 'tendencia') => {
     //
     // El umbral de 1,5 sigue mandando en las señales de la app, que sí buscan
     // un objetivo más lejos que el stop.
-    rr: '1:' + rr.toFixed(1) + (rr < 1.5 && !simetrica ? t('calc_barrido.rbBajo') : ''),
-    rrOk: simetrica || rr >= 1.5,
+    // ⚠️ Tampoco a los niveles razonables: van entre 1:1 y 1:3 por construcción,
+    // y su 1:1 sale cuando no hay estructura que justifique apuntar más lejos.
+    rr: '1:' + rr.toFixed(1) + (rr < 1.5 && !simetrica && !razonable ? t('calc_barrido.rbBajo') : ''),
+    rrOk: simetrica || razonable || rr >= 1.5,
     inval: compra
       ? t('calc_barrido.invalCompra', { sl: sl.toFixed(d), b: p.b })
       : t('calc_barrido.invalVenta', { sl: sl.toFixed(d), q: p.q }),
@@ -1320,6 +1373,25 @@ export function derivarVista(
   const ventasPausadasRaw = incluirVentas ? [] : cands.filter((p) => cls(p) === 'VENTA').slice(0, topN)
   const setupsPausados = ventasPausadasRaw.map((p) => ({ ...mkSetup(p, 'VENTA', esc, t), pausada: true }))
 
+  // ⚠️ LOS NIVELES RAZONABLES, EN LA SOMBRA (2026-12-07). Las MISMAS entradas
+  // que la app —los 3 primeros de cada lado según `cls`, compras Y ventas, se
+  // propongan o estén en pausa—, con el R/B siempre entre 1:1 y 1:3 (ver
+  // `nivelesRazonablesDe`). Así habla tanto como la app y ninguna señal arriesga
+  // más de lo que busca ganar.
+  //
+  // ⚠️ NO depende de `incluirVentas`: el vigía llama con ventas encendidas y la
+  // app con ellas en pausa, y lo que se ve y lo que se anota tienen que ser lo
+  // mismo. Por eso se toman de `cands` con `cls` directamente.
+  //
+  // ⚠️ Va en su PROPIA lista, nunca dentro de `setups`: es un experimento y no
+  // se propone. El vigía la anota con `tipo: 'razonable'` (sombra).
+  const setupsRazonables = ['COMPRA', 'VENTA'].flatMap((lado) =>
+    cands
+      .filter((p) => cls(p) === lado && nivelesRazonables(p, lado === 'COMPRA'))
+      .slice(0, topN)
+      .map((p) => mkSetup(p, lado, esc, t, 'razonable'))
+  )
+
   // Lo que necesita el Analizador, un par por ficha. Va SIN filtrar por «Mis
   // pares» (ver `prueba-cableado.mjs`): ahí la persona elige el par a mano.
   const fichas = paresRaw.map((p) => fichaAnalisis(p, esc))
@@ -1337,6 +1409,7 @@ export function derivarVista(
     setupsPausados,
     setupsCaida,
     setupsBollinger,
+    setupsRazonables,
     correlaciones,
     riesgoSenales,
     compresionPares,

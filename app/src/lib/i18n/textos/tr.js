@@ -418,6 +418,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "Makul seviyeler: R/B 1:1 ile 1:3 arası",
+    explica: "Uygulamanın aynı girişleri, ama farklı seviyelerle: Stop-loss paritenin normal bir günde hareket ettiğinin 1,5 katında (ATR) ve Take-profit en yakın destek veya dirençte, her zaman 1:1 ile 1:3 arasında. Seviye daha yakınsa 1:1, daha uzaksa 1:3 konur. Böylece hiçbir işlem kazanmayı hedeflediğinden fazlasını riske atmaz.",
+    ojo: "Uygulamanın sinyalleriyle aynı pariteleri tekrarlayabilir: giriş aynıdır, seviyeler değişir. Bu bir deneydir: riski yönetmek kazancı garanti etmez, bu yüzden gerçek işlemlerle ölçülür.",
+  },
   bandas: {
     titulo: 'Bant dokunuşu (Bollinger)',
     explica:
@@ -1039,6 +1044,7 @@ export default {
       reversion: "Dönüş (karşıt kural)",
       bollinger: "Bollinger bandına dokunma",
       ruptura: "Yapı kırılımı",
+      razonable: "Makul seviyeler (R/B 1:1 ile 1:3 arası)",
     },
   },
   avisos: {
@@ -1239,6 +1245,7 @@ export default {
       reversion: "Ters kural (dönüş)",
       bollinger: "Bant teması (Bollinger)",
       ruptura: "Yapı kırılımı",
+      razonable: "Makul seviyeler (R/B 1:1 ile 1:3 arası)",
       pausadas: "Duraklatılan satışlar",
     },
     ops: "işlem",
@@ -1249,6 +1256,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "MAKUL SEVİYELER",
+    razonableTitulo: "«Makul seviyeler» geçmişi",
+    razonableIntro: "Altıncı kural: uygulamanın AYNI girişleri, ancak Stop-loss paritenin bir günlük hareketinin 1,5 katında ve Take-profit en yakın seviyede, her zaman 1:1 ile 1:3 arasında. Böylece hiçbir işlem kazanmayı hedeflediğinden fazlasını riske atmaz. ⚠️ GÖZLEM ALTINDA ve doğrulanmadı: riski yönetmek kazancı garanti etmez. Bir tavsiye değildir.",
+    esperanza: "riske edilen 1 başına",
+    esperanzaNota: "«Riske edilen 1 başına» isabet oranını ve kazanç ile kayıpların büyüklüğünü birleştirir: +0,10, riske edilen her dolar için ortalama 10 sent kazanıldığı, −0,10 ise kaybedildiği anlamına gelir. Bir kuralın kazanıp kazanmadığını asıl bu söyler. Spread ve swap hariç.",
     bollingerTitulo: '«Bant teması» geçmişi',
     bollingerIntro:
       'Beşinci kural: fiyat Bollinger bandından çıktığında girer ve geri döneceğine oynar. ⚠️ GÖZLEM ALTINDA ve doğrulanmamıştır; iki şey önemli: bu sürüm test sonuçları görüldükten SONRA seçildi ve o testte her gecenin swap maliyeti sayıldığında zaten kaybediyordu. Bir öneri değildir.',

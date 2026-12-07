@@ -205,6 +205,16 @@ console.log('\n11. El vigía sigue anotando las reversiones tras separarlas de l
     'y la quinta, la de «el toque de banda solo»',
     fuente.includes('vista.setupsBollinger')
   )
+  // Y la sexta, desde el 2026-12-07: los niveles razonables (las mismas entradas
+  // que la app con el R/B entre 1:1 y 1:3). Mismo peligro.
+  comprobar(
+    'y la sexta, la de los niveles razonables',
+    fuente.includes('vista.setupsRazonables')
+  )
+  comprobar(
+    '…y se anota con `vara: razonable`, para que un cambio de niveles no se promedie sin querer',
+    /tipo === 'razonable' \? \{ vara: 'razonable' \}/.test(fuente)
+  )
   // Y que se genere con las velas crudas, no con el barrido publicado: ahí no
   // están los máximos ni los mínimos y la regla no se puede calcular.
   comprobar(
