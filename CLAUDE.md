@@ -18544,7 +18544,7 @@ proveedor corregidos al bajar los precios.
   subiendo, así que casi nunca hay un nivel por delante que justifique apuntar
   más lejos. Quien lea «R/B de 1:1 a 1:3» tiene que saber que es casi siempre
   1:1.
-- **El reparto por el sentido de la operación sigue siendo el de siempre:** lo
+- **La conclusión sigue siendo la de siempre:** lo
   que falta es una entrada con ventaja, no otros niveles. Van ya rejilla de 12
   combinaciones, breakeven, stop móvil y ahora esto.
 
