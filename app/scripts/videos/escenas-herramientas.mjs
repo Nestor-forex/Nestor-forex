@@ -1058,7 +1058,7 @@ export const ESCENAS_HERRAMIENTAS = {
       await espera(p, 5.4)
       await r(`No se propone: la app lo anota para medirlo con operaciones reales, y en el Historial tendrá su bloque con cuántas le faltan para llegar a ${OPS_PARA_CREER}.`)
       await espera(p, 6)
-      await r('Cuidar el riesgo no garantiza ganar: lo que decide es el resultado con operaciones reales.')
+      await r('Cuidar el riesgo no quiere decir que se gane: lo que decide es el resultado con operaciones reales.')
       await espera(p, 4.6)
       await r(FIN)
       await espera(p, 2.8)

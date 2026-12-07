@@ -2076,10 +2076,6 @@
   "texto": "No se propone: la app lo anota para medirlo con operaciones reales, y en el Historial tendrá su bloque con cuántas le faltan para llegar a 150."
  },
  {
-  "id": "717f4ba69f7c",
-  "texto": "Cuidar el riesgo no garantiza ganar: lo que decide es el resultado con operaciones reales."
- },
- {
   "id": "939e95fd1bdd",
   "texto": "El paso queda resumido: Más fuerte euro · más débil franco suizo."
  },
@@ -2098,5 +2094,9 @@
  {
   "id": "9d5859a31f2f",
   "texto": "Hoy no hay ninguna señal que pase el umbral, así que esta sección no sale. Cuando las hay, aparece aquí, debajo de las de la app."
+ },
+ {
+  "id": "ef2eefbd7cc9",
+  "texto": "Cuidar el riesgo no quiere decir que se gane: lo que decide es el resultado con operaciones reales."
  }
 ]

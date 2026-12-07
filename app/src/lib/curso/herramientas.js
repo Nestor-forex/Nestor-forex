@@ -259,7 +259,7 @@ export const HERRAMIENTAS = Object.freeze([
     titulo: 'Niveles razonables: el riesgo entre 1:1 y 1:3',
     que: 'Un experimento con las mismas entradas que las señales de la app (en la de intradía, las del modo tendencia), pero con el Stop-loss a 1,5 ATR y el Take-profit en el nivel más cercano, siempre entre 1:1 y 1:3. Así ninguna operación arriesga más de lo que busca ganar.',
     video: { archivo: 'h-razonables', desc: 'Video con voz: dónde salen los niveles razonables en el tablero completo, cómo se ponen sus niveles y dónde se medirán.' },
-    noDice: ['Cuidar el riesgo no garantiza ganar: es un experimento y se mide con operaciones reales.', 'Le faltan operaciones para que su número signifique algo.'],
+    noDice: ['Cuidar el riesgo no quiere decir que se gane: es un experimento y se mide con operaciones reales.', 'Le faltan operaciones para que su número signifique algo.'],
     hazlo: { tab: 'barrido', boton: 'Ir al Barrido', texto: 'Entra al tablero completo y busca la sección «Niveles razonables».' },
   },
 ])
