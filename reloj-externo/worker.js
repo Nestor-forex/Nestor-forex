@@ -455,6 +455,20 @@ export const PROGRAMAS = [
   },
   {
     repo: 'Nestor-forex',
+    wf: 'agente-ia.yml',
+    nombre: 'Swing · agente de IA que decide solo',
+    programado: ['13:10', '13:40', '14:10'],
+    dias: [1, 2, 3, 4, 5],
+    mide: 'retraso',
+    pulsar: null,
+    noPulsaPorque:
+      'Un experimento, no un dato que alguien espere a una hora: llegar horas ' +
+      'tarde solo cambia sobre qué vela decide, y la vela queda anotada. Tiene ' +
+      'tres horarios de respaldo y decide una sola vez por día. Añadirlo al ' +
+      'reloj obligaría a volver a pegar el Worker en Cloudflare.',
+  },
+  {
+    repo: 'Nestor-forex',
     wf: 'puntualidad.yml',
     nombre: 'Swing · puntualidad',
     programado: ['04:35'],
