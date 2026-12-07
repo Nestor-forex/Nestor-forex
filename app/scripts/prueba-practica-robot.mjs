@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PERIODO_MS, resolverTodas } from './lib/practica-robot.mjs'
+import { PERIODO_MS, resolverTodas, resumenPublico } from './lib/practica-robot.mjs'
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 let mal = 0
@@ -92,6 +92,37 @@ const paso = wf.slice(wf.indexOf('Resolver las operaciones de práctica'))
 ok(paso.includes('node scripts/resolver-practica.mjs --aplicar'), 'el paso existe y aplica por defecto (el reloj lo pulsa sin inputs)')
 ok(/if: always\(\)/.test(paso.slice(0, 200)), 'corre aunque fallen los avisos')
 ok(/FIREBASE_SERVICE_ACCOUNT/.test(paso), 'lleva la llave de Firebase')
+
+console.log('\n7 · Las opiniones de la IA, con el mismo bucle (2026-12-06)')
+{
+  const pedidas = []
+  const bdOp = {
+    escritas: [],
+    async listar(col) {
+      pedidas.push(col)
+      const uid = col.split('/')[1]
+      if (!col.endsWith('/opinionesIA')) return []
+      const mias = { a: [{ ...base, metodo: 'simetrica', tarea: 'libre', version: 'v3', app: 'swing', vela: '2026-11-10', creado: '2026-11-10T15:00:00Z' }], r: [{ ...base, metodo: 'simetrica', tarea: 'escenarios', version: 'v3', app: 'swing', vela: '2026-11-10', creado: '2026-11-10T15:00:00Z', estado: 'perdida', r: -1 }] }
+      return (mias[uid] || []).map((o, i) => ({ ruta: `x/users/${uid}/opinionesIA/${i}`, id: String(i), ...o }))
+    },
+    async actualizar(ruta, campos) {
+      this.escritas.push({ ruta, campos })
+      return true
+    },
+  }
+  const todas = []
+  const o = await resolverTodas({ bd: bdOp, fichas: FICHAS, barridos: BARRIDOS, aplicar: true, coleccion: 'opinionesIA', soloAprobados: false, todas })
+  ok(pedidas.every((c) => c.endsWith('/opinionesIA')), 'lee la colección de las opiniones, no la de la práctica')
+  ok(pedidas.some((c) => c === 'users/r/opinionesIA'), 'las opiniones de una persona retirada también cuentan: se mide a la IA, no a la persona')
+  ok(o.ganadas === 1 && bdOp.escritas.length === 1 && bdOp.escritas[0].campos.estado === 'ganada', 'resuelve la abierta con las reglas de la práctica (acierta el 11-11)')
+  ok(todas.length === 2 && todas.find((x) => x.id === '0' && x.ruta.includes('/a/'))?.estado === 'ganada', 'la lista para el resumen lleva ya el resultado de esta vuelta')
+  const pub = resumenPublico(todas, Date.parse('2026-11-12T00:00:00Z'))
+  ok(pub.swing.ganadas === 1 && pub.swing.perdidas === 1 && pub.intradia.anotadas === 0, 'el resumen público separa las dos apps')
+  ok(pub.actualizadoEl === '2026-11-12T00:00:00.000Z', 'lleva la hora en que se armó')
+  ok(!JSON.stringify(pub).includes('users/'), 'el resumen público NO lleva rutas ni de quién es cada opinión')
+  const sc = readFileSync(join(AQUI, 'resolver-practica.mjs'), 'utf8')
+  ok(/coleccion: 'opinionesIA', soloAprobados: false/.test(sc) && /publico\/opinionesIA/.test(sc), 'el programa resuelve las opiniones y publica el resumen en publico/opinionesIA')
+}
 
 console.log(mal ? `\n✗ ${mal} comprobaciones fallaron\n` : '\n✓ todo bien\n')
 process.exit(mal ? 1 : 0)

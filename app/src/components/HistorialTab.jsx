@@ -1,6 +1,7 @@
 import { useIdioma } from '../lib/i18n'
 import AvisoSombra from './AvisoSombra'
 import ReglaDestacada from './ReglaDestacada'
+import OpinionesIA from './OpinionesIA'
 import SenalesSombra from './SenalesSombra'
 import TarjetaPlegable from './TarjetaPlegable'
 import { useHistorial } from '../lib/useHistorial'
@@ -140,6 +141,12 @@ export default function HistorialTab() {
               no en el Barrido a propósito: el Barrido es donde está lo que la
               app PROPONE, y esto no se propone. Ver `SenalesSombra.jsx`. */}
           <SenalesSombra senales={senales} />
+
+          {/* Las opiniones de la IA, medidas y a la vista (2026-12-06). Van
+              junto a las reglas en pruebas porque son lo mismo: algo que se
+              anota y se resuelve con precios reales, y que todavía no es una
+              señal. Ver `OpinionesIA.jsx`. */}
+          <OpinionesIA />
 
           {/* Una sola lista, en orden de fecha. Cada reversión lleva su
               etiqueta: sin ella, dos reglas OPUESTAS se leerían como si fueran

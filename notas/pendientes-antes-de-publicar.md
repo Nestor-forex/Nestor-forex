@@ -78,10 +78,14 @@ lo que se protege es el CONTENIDO.
 - ✅ **Los botones están en las dos apps** (2026-12-06): «Explícamelo con Qwen»
   en el calendario, las tasas, el COT y cada noticia; «Analizar con Qwen» (dos
   escenarios) y «Pregúntale a Qwen» en el Analizador.
-- **Falta la medición de las opiniones** (dónde se anotan y quién las resuelve).
-  Hoy se ENSEÑAN rotuladas, pero no se miden todavía.
+- ✅ **Las opiniones de la IA ya se anotan y se miden** (2026-12-06): con la
+  vara neutra 1:1, las resuelve el robot de la práctica cada 15 min y el
+  resumen sale en el Historial («Opiniones de la IA (Qwen)»). ⚠️ Hay que
+  publicar las reglas de Firestore después de fusionar.
 - **Falta comprobarlo de verdad** con una pregunta real desde la app publicada.
-- Qwen todavía **no tiene internet**: se le dice a la persona.
+- Qwen todavía **no tiene internet**: se le dice a la persona. Darle internet
+  CUESTA más (~0,007 USD por búsqueda en OpenRouter, más las páginas que lee):
+  pendiente de que Néstor decida. La medición diaria iría siempre SIN internet.
 
 ## 3. «IA integrada» en la web
 
