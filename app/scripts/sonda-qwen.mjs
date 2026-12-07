@@ -36,7 +36,7 @@
 // Lleva un TOPE: si lo gastado pasa de `TOPE_USD`, para. Y por encima están el
 // tope de la llave en OpenRouter (2 dólares al mes) y el de la cuenta (5).
 
-import { DIRECCIONES, MODELOS, TAREAS, AVISO_FINAL, AVISO_CORTO, ROTULO_OPINION, VERSION, mensajesDe, preguntarQwen } from '../../puente-qwen/worker.js'
+import { DIRECCIONES, MODELOS, TAREAS, TAREAS_CON_INTERNET, AVISO_FINAL, AVISO_CORTO, ROTULO_OPINION, VERSION, mensajesDe, preguntarQwen } from '../../puente-qwen/worker.js'
 import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, costeDe } from '../src/lib/qwenValidar.js'
 import { derivarVista } from '../src/lib/marketCalc.js'
 import { armarAnalisis, HERRAMIENTAS } from '../src/lib/analizador.js'
@@ -340,7 +340,10 @@ async function main() {
           console.log(`\n⚠️ Se pasó el tope de $${TOPE_USD}: se para aquí.`)
           break fuera
         }
-        const r = await preguntarQwen({ llave, direccion, modelo: MODELOS[clave], mensajes: mensajesDe(caso.tarea, caso.datos), maxTokens: TAREAS[caso.tarea].maxTokens + (pensar ? 4000 : 0), pensar })
+        // Con SONDA_INTERNET=1 la consulta libre y los dos escenarios buscan
+        // también en internet, como cuando la persona marca la casilla.
+        const internet = process.env.SONDA_INTERNET === '1' && TAREAS_CON_INTERNET.includes(caso.tarea)
+        const r = await preguntarQwen({ llave, direccion, modelo: MODELOS[clave], mensajes: mensajesDe(caso.tarea, caso.datos, { internet }), maxTokens: TAREAS[caso.tarea].maxTokens + (pensar ? 4000 : 0) + (internet ? 300 : 0), pensar, internet })
         // El coste que dice OpenRouter, y si no viene, el calculado.
         const coste = r.ok ? (Number.isFinite(r.uso?.cost) ? r.uso.cost : costeDe(r.uso, precios[clave])) : null
         if (Number.isFinite(coste)) gastado += coste
@@ -348,7 +351,11 @@ async function main() {
         filas.push({ clave, pensar, caso: caso.id, tarea: caso.tarea, ok: j.ok, fallos: j.fallos, envoltorio: j.envoltorio, ms: r.ms, coste, uso: r.uso })
         console.log(`\n── ${clave}${pensar ? ' +pensar' : ''} · ${caso.id} · ${r.ms} ms · ${Number.isFinite(coste) ? `$${coste.toFixed(5)}` : 'sin coste'} · ${j.ok ? '✓ cumple' : `✗ ${j.fallos.join(', ')}`}${j.envoltorio ? ' · (JSON con envoltorio)' : ''}`)
         if (r.uso) console.log(`   tokens: entrada ${r.uso.prompt_tokens} (caché ${r.uso.prompt_tokens_details?.cached_tokens ?? 0}) · salida ${r.uso.completion_tokens} (razonando ${r.uso.completion_tokens_details?.reasoning_tokens ?? 0})`)
-        console.log(r.ok ? `   ${String(r.contenido).replace(/\n/g, '\n   ').slice(0, 1200)}` : `   ${r.detalle}`)
+        if (internet && r.ok) {
+          console.log(`   internet: ${r.fuentes.length} fuentes · uso completo: ${JSON.stringify(r.uso)}`)
+          for (const f of r.fuentes) console.log(`     · ${f.titulo} — ${f.url}`)
+        }
+        console.log(r.ok ? `   ${String(r.contenido).replace(/\n/g, '\n   ').slice(0, internet ? 2400 : 1200)}` : `   ${r.detalle}`)
       }
     }
   }

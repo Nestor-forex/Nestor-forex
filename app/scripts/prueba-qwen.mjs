@@ -230,7 +230,7 @@ ok(puente.PROMPT_2.includes('Proporciona 2 escenarios operativos claros: Escenar
 ok(/NO digas cuál de los dos escenarios es mejor/.test(puente.SISTEMA_ESCENARIOS) && /SOLO en "opinion_ia"/.test(puente.SISTEMA_ESCENARIOS), 'su opinión de cuál ve más probable va SOLO en opinion_ia, nunca en el resumen (Néstor, 2026-12-06)')
 ok(puente.SISTEMA_ESCENARIOS.includes(puente.ROTULO_OPINION) && puente.SISTEMA_LIBRE.includes(puente.ROTULO_OPINION), 'las dos instrucciones llevan el rótulo de la opinión tal cual')
 ok(/OPINIÓN IA: PAR COMPRA/.test(puente.SISTEMA_LIBRE), 'la consulta libre pide la línea que deja medir la opinión')
-ok(puente.VERSION.startsWith('v3'), 'la versión cambió: las respuestas con opinión se cuentan aparte de las de antes')
+ok(puente.VERSION.startsWith('v4'), 'la versión cambió (v4: nombre propio e internet): sus respuestas se cuentan aparte de las de antes')
 
 // ── 6 · Las reglas sobre lo que contesta Qwen ────────────────────────────
 console.log('\n6 · Las reglas')
@@ -372,6 +372,54 @@ console.log('\nLa app y el puente dicen lo mismo (2026-12-06)')
   ok(puente.ORIGENES.includes(new URL(app.URL_PUENTE).protocol === 'https:' ? 'https://nestor-forex.github.io' : ''), 'el puente deja llamar desde la página de las apps')
   ok(es.qwen.aviso === puente.AVISO_CORTO && es.qwen.rotuloOpinion === puente.ROTULO_OPINION, 'en español la pantalla dice el aviso y el rótulo del puente, palabra por palabra')
 }
+
+// ── 9 · La búsqueda en internet (2026-12-07) ─────────────────────────────
+console.log('\n9 · Internet')
+ok(puente.TAREAS_CON_INTERNET.join() === 'libre,escenarios', 'internet solo en la consulta libre y en los dos escenarios (nunca en «Explícamelo», que se guarda en la caja)')
+ok(puente.sistemaDe('explica', true) === puente.SISTEMA_EXPLICA, 'pedir internet en «Explícamelo» no cambia sus instrucciones')
+ok(puente.sistemaDe('libre', false) === puente.SISTEMA_LIBRE && puente.sistemaDe('libre', true).startsWith(puente.SISTEMA_LIBRE), 'con internet las instrucciones son las mismas MÁS lo de internet')
+ok(/SOLO de DATOS: nunca de internet/.test(puente.sistemaDe('escenarios', true)) && /"internet"/.test(puente.sistemaDe('escenarios', true)), 'en los escenarios los niveles siguen saliendo de la app, y lo de internet va en su propia clave')
+ok(/Según la app/.test(puente.EXTRA_INTERNET) && /de qué sitio/.test(puente.EXTRA_INTERNET) && /no cambies el número de la app/.test(puente.EXTRA_INTERNET), 'con internet separa la app de internet, dice el sitio y no cambia los números de la app')
+ok(/No digas el nombre del modelo/.test(puente.SISTEMA_COMUN) && /Asistente Nestor/.test(puente.SISTEMA_COMUN), 'se presenta como el Asistente Nestor y no nombra el modelo (Néstor, 2026-12-07)')
+ok(!/Qwen/.test(puente.SISTEMA_COMUN + puente.SISTEMA_LIBRE + puente.SISTEMA_ESCENARIOS + puente.SISTEMA_EXPLICA + puente.EXTRA_INTERNET), 'las instrucciones no le dicen al modelo que se llama Qwen')
+ok(puente.mensajesDe('libre', { pregunta: 'hola' }, { internet: true })[0].content === puente.sistemaDe('libre', true), 'mensajesDe usa las instrucciones con internet cuando se pide')
+// El pedido a OpenRouter lleva la herramienta solo cuando se pide.
+const conHerr = async (internet, direccion = 'https://openrouter.ai/api/v1') => {
+  let cuerpo = null
+  await puente.preguntarQwen({ llave: 'x', direccion, modelo: 'm', mensajes: [], internet, fetchFn: async (u, i) => { cuerpo = JSON.parse(i.body); return new Response(sse('ok'), { status: 200 }) } })
+  return cuerpo
+}
+ok((await conHerr(true)).tools?.[0]?.type === 'openrouter:web_search', 'con internet el pedido lleva la herramienta de búsqueda de OpenRouter')
+ok(!('tools' in (await conHerr(false))), 'sin internet no la lleva')
+ok(!('tools' in (await conHerr(true, 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1'))), 'fuera de OpenRouter no se pide (no existe)')
+ok(puente.BUSQUEDA.parameters.max_uses <= 3 && puente.BUSQUEDA.parameters.max_results <= 5, 'como mucho 2 búsquedas y 4 resultados por consulta: el gasto queda acotado')
+// Las fuentes llegan como anotaciones.
+const conFuentes =
+  `data: ${JSON.stringify({ choices: [{ delta: { content: 'Según la app…' } }] })}\n\n` +
+  `data: ${JSON.stringify({ choices: [{ delta: { annotations: [{ type: 'url_citation', url_citation: { url: 'https://www.ejemplo.com/a', title: 'Ejemplo' } }, { type: 'url_citation', url_citation: { url: 'https://www.ejemplo.com/a', title: 'Repetida' } }, { type: 'url_citation', url_citation: { url: 'javascript:alert(1)', title: 'mala' } }] } }] })}\n\ndata: [DONE]\n`
+const jf = puente.juntarSSE(conFuentes)
+ok(jf.fuentes.length === 1 && jf.fuentes[0].url === 'https://www.ejemplo.com/a' && jf.fuentes[0].titulo === 'Ejemplo', 'lee las fuentes de las anotaciones, sin repetir y solo direcciones http(s)')
+ok(puente.limpiarFuentes(Array.from({ length: 20 }, (_, i) => ({ url: `https://x.com/${i}` }))).length === puente.MAX_FUENTES, `como mucho ${puente.MAX_FUENTES} fuentes`)
+// La puerta: internet solo donde se admite, y con su techo.
+const fI = falsoFetch({ respuesta: `Según la app el RSI está en 30. En internet (Reuters) dicen lo mismo. ${puente.AVISO_CORTO}` })
+const eI = env()
+const rI = await (await at(pedido({ tarea: 'libre', internet: true, datos: { pregunta: '¿Qué dicen hoy?' } }), eI, fI)).json()
+const cuerpoI = JSON.parse(fI.llamadas.find((x) => x.url.includes('/chat/completions')).init.body)
+ok(rI.ok && rI.internet === true && Array.isArray(rI.fuentes), 'la consulta libre con internet contesta y dice que usó internet')
+ok(cuerpoI.tools?.[0]?.type === 'openrouter:web_search', 'y el pedido llevó la herramienta')
+ok(eI.CUENTAS.m.get('i:2026-11-14') === '1' && eI.CUENTAS.m.get(`u:abcdefghij12345:2026-11-14`) === '1', 'cuenta UNA consulta de la persona (la misma de siempre) y una en el contador de internet')
+const fE = falsoFetch({ respuesta: 'hola' })
+await at(pedido({ tarea: 'explica', internet: true, datos: { titulo: 'CPI' } }), env(), fE)
+ok(!('tools' in JSON.parse(fE.llamadas.find((x) => x.url.includes('/chat/completions')).init.body)), '«Explícamelo» no busca en internet aunque se pida')
+const eT = env()
+eT.CUENTAS.m.set('i:2026-11-14', String(puente.TECHO_INTERNET_DIARIO))
+const rT = await at(pedido({ tarea: 'libre', internet: true, datos: { pregunta: 'x' } }), eT)
+ok(rT.status === 429 && (await rT.json()).codigo === 'techoInternet' && !eT.CUENTAS.m.has('u:abcdefghij12345:2026-11-14'), 'con el techo de internet del día lleno: 429 «techoInternet» y no gasta consulta')
+const rSin = await at(pedido({ tarea: 'libre', datos: { pregunta: 'x' } }), eT)
+ok(rSin.status === 200, 'sin internet se sigue pudiendo preguntar aunque el techo de internet esté lleno')
+const eF = env()
+await at(pedido({ tarea: 'libre', internet: true, datos: { pregunta: 'x' } }), eF, falsoFetch({ qwenStatus: 500 }))
+ok(eF.CUENTAS.m.get('i:2026-11-14') === '0', 'si la IA falla, también se devuelve la consulta de internet')
 
 console.log(fallos ? `\n✗ ${fallos} comprobación(es) fallaron` : '\n✓ todo bien')
 process.exit(fallos ? 1 : 0)
