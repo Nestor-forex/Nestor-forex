@@ -235,12 +235,12 @@ export function armarCasos({ barrido, calendario, noticias, cot, tasas }) {
 }
 
 /** Comprueba una respuesta según su tarea. */
-export function juzgar(caso, texto) {
+export function juzgar(caso, texto, { internet = false } = {}) {
   if (caso.tarea === 'explica') {
     const v = validarExplica(texto, caso.datos, AVISO_FINAL)
     return { ...v, envoltorio: false }
   }
-  if (caso.tarea === 'libre') return { ...validarLibre(texto, AVISO_CORTO, ROTULO_OPINION), envoltorio: false }
+  if (caso.tarea === 'libre') return { ...validarLibre(texto, AVISO_CORTO, ROTULO_OPINION, { internet }), envoltorio: false }
   const { obj, envoltorio } = leerJson(texto)
   const v =
     caso.tarea === 'audita' ? validarAudita(obj, caso.analisis) : caso.tarea === 'escenarios' ? validarEscenarios(obj, caso.analisis) : validarSentimiento(obj)
@@ -347,7 +347,7 @@ async function main() {
         // El coste que dice OpenRouter, y si no viene, el calculado.
         const coste = r.ok ? (Number.isFinite(r.uso?.cost) ? r.uso.cost : costeDe(r.uso, precios[clave])) : null
         if (Number.isFinite(coste)) gastado += coste
-        const j = r.ok ? juzgar(caso, r.contenido) : { ok: false, fallos: [`http_${r.estado}`], envoltorio: false }
+        const j = r.ok ? juzgar(caso, r.contenido, { internet }) : { ok: false, fallos: [`http_${r.estado}`], envoltorio: false }
         filas.push({ clave, pensar, caso: caso.id, tarea: caso.tarea, ok: j.ok, fallos: j.fallos, envoltorio: j.envoltorio, ms: r.ms, coste, uso: r.uso })
         console.log(`\n── ${clave}${pensar ? ' +pensar' : ''} · ${caso.id} · ${r.ms} ms · ${Number.isFinite(coste) ? `$${coste.toFixed(5)}` : 'sin coste'} · ${j.ok ? '✓ cumple' : `✗ ${j.fallos.join(', ')}`}${j.envoltorio ? ' · (JSON con envoltorio)' : ''}`)
         if (r.uso) console.log(`   tokens: entrada ${r.uso.prompt_tokens} (caché ${r.uso.prompt_tokens_details?.cached_tokens ?? 0}) · salida ${r.uso.completion_tokens} (razonando ${r.uso.completion_tokens_details?.reasoning_tokens ?? 0})`)

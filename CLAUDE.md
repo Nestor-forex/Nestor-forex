@@ -18195,3 +18195,96 @@ unos 0,007 USD por búsqueda con Exa (precio de su página el 2026-12-06), más
 los tokens de las páginas que lee Qwen, que pueden multiplicar el coste de cada
 consulta. Y la medición diaria de Qwen tiene que ir SIN internet para que sus
 resultados se puedan comparar entre días. Pendiente de que él decida.
+
+---
+
+# El «Asistente Nestor» y la búsqueda en internet (2026-12-07). En las dos apps
+
+Néstor, después de fusionar #227/#162: no quiere nombrar a Qwen en las apps
+(«es como promocionarla sin recibir beneficios y yo sí tengo que pagar por
+ella»). Eligió **«Asistente Nestor»**, con una explicación que deje claro que
+es una IA integrada en las apps y que también busca fuera. Y pidió internet:
+«me gusta hacer comparaciones con lo que yo analizo y lo que investigo por
+internet… si corrobora mi análisis me decido por lo mío, si difiere busco el
+porqué».
+
+**No cambia ninguna señal.** Los nombres internos del código (`qwen.js`,
+`useQwen`, `BotonQwen`…) se quedan: solo cambia lo que se ve.
+
+## El nombre
+
+- En los 13 idiomas de las dos apps, «Qwen» pasa a «Asistente Nestor» (en,
+  «Nestor Assistant»; de, «Nestor-Assistent»…). `prueba-qwen-app.mjs` (GEMELO)
+  falla si «Qwen» vuelve a salir en un texto de pantalla de cualquier idioma.
+- En el Analizador, «¿Qué es el Asistente Nestor?» (plegado): una IA
+  integrada en las apps, que ayuda con todo lo que tienen y, si se pide, busca
+  en internet; **funciona con un modelo de un proveedor externo** con
+  instrucciones escritas para estas apps; no da señales, no cambia números y
+  puede equivocarse.
+- ⚠️ **No se dice que «la desarrollamos nosotros»**: el modelo es de otro. Lo
+  honesto es «integrada y preparada para estas apps».
+- El puente (`SISTEMA_COMUN`) le dice que es el Asistente Nestor y que, si le
+  preguntan qué modelo es, **no nombre el modelo ni la empresa**.
+
+## Internet, a pedido
+
+```
+puente-qwen/worker.js   v4 · 2026-12-07: BUSQUEDA, TAREAS_CON_INTERNET, EXTRA_INTERNET…
+app/src/lib/qwen.js     pedirAlPuente({ internet }), fuentesSeguras        GEMELO
+app/src/components/QwenAnalizador.jsx   casilla por botón + QueEs         GEMELO
+app/src/components/RespuestaQwen.jsx    «Buscó también en internet» + Fuentes  GEMELO
+app/src/lib/opinionesIA.js  campo `internet`, id con `_web`, porInternet  GEMELO
+```
+
+- Solo en la **pregunta libre** y en los **dos escenarios**, cuando la persona
+  marca «Buscar también en internet». **Nunca en «Explícamelo»**: esas
+  respuestas se guardan en la caja y las lee todo el mundo.
+- OpenRouter `tools: [{ type: 'openrouter:web_search', parameters: { engine:
+  'exa', max_results: 4, max_uses: 2, max_characters: 2000 } }]` en
+  `/chat/completions` (el plugin `web` está retirado). Las páginas llegan como
+  anotaciones `url_citation`; el puente las limpia (solo http(s), sin repetir,
+  máx. 8) y la app vuelve a filtrarlas antes de pintar enlaces.
+- ⚠️ **Los números siguen siendo de la app**: separa «Según la app…» de «En
+  internet…», cita el sitio, y una cifra distinta en internet se dice como
+  diferencia. En los escenarios los niveles se siguen comprobando contra la app
+  (`validarEscenarios`); lo de internet va en su propia clave `internet`.
+- Gasta **la misma consulta** de las 5 del día. Techo aparte de **150 consultas
+  con internet al día** para toda la cuenta (`techoInternet`); si la IA falla,
+  se devuelve también.
+
+## Medido con la sonda antes de construir las pantallas
+
+Run del 2026-12-07, Qwen4-Max, sin pensar, con internet: **funciona**. Los dos
+escenarios cumplieron todas las reglas, con 4 fuentes cada uno (FXStreet,
+TradingView, ActionForex…), y el texto de internet decía «COINCIDE con la app…
+sus objetivos no están en DATOS; solo se usan niveles de la app». Una búsqueda
+por consulta.
+
+| | coste por consulta |
+|---|---:|
+| sin internet | 0,2-0,5 ¢ |
+| **con internet** | **1,1-1,6 ¢** |
+
+La pregunta libre salió «larga» (~280 palabras): con internet se le permiten
+260 y la regla deja hasta 290 (`MAX_PALABRAS_LIBRE_INTERNET`). «Largo» no es
+grave: se enseña igual.
+
+## La medición, con y sin internet
+
+Néstor no entendía «la medición iría siempre sin internet». La explicación: si
+la IA acierta más un día, hay que poder saber si fue la IA o lo que leyó ese
+día en internet. Por eso no se elige una: **las opiniones con internet se
+anotan con `internet: true`, en otro documento (`…_web`), y se cuentan aparte**.
+Así la tarjeta del Historial enseña «Con internet» y «Solo con la app» lado a
+lado, que es exactamente la comparación que él hace a mano. La anotación usa lo
+que dijo el PUENTE, no la casilla: con el puente viejo pegado, esa opinión se
+hizo sin internet y cuenta como tal.
+
+## ⚠️ Lo que falta, y es de Néstor
+
+1. **Pegar otra vez `worker.js` en Cloudflare** (v4). Sin eso la casilla no hace
+   nada (la app sigue funcionando sin internet).
+2. **Publicar las reglas de Firestore** (campo `internet` en las opiniones). Sin
+   eso anotar una opinión dice «falta activar el permiso».
+3. Si se usa mucho internet: **subir el tope de la llave `puente-cloudflare`**
+   en OpenRouter (3 USD/mes ≈ 200 consultas con internet).

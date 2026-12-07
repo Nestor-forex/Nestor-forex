@@ -116,6 +116,22 @@ suscriptores, es eso: el plan de pago de Workers (5 dólares al mes) lo sube.
 `worker.js` cambia en el repositorio, **no cambia allí solo**: hay que volver a
 pegarlo.
 
+### ⚠️ La versión v4 (2026-12-07) HAY QUE PEGARLA
+
+Desde el 2026-12-07 el puente se presenta como el **Asistente Nestor** (no dice
+el nombre del modelo) y puede **buscar en internet** cuando la persona marca la
+casilla. Para que funcione, **pegar otra vez `worker.js` entero** (paso 2 de
+arriba) y **Deploy**. La dirección del Worker tiene que contestar
+`"version":"v4 · 2026-12-07"`. Mientras no se pegue, la app sigue funcionando
+sin internet (el puente viejo no ve la casilla) y esas opiniones se cuentan como
+«sin internet».
+
+⚠️ **Con internet cada consulta cuesta más**: medido el 2026-12-07 con la sonda,
+entre **1,1 y 1,6 centavos de dólar** por consulta (contra 0,2-0,5 sin internet).
+La llave `puente-cloudflare` tiene un tope de 3 USD al mes, así que da para unas
+200 consultas con internet. Si se usa mucho, hay que subirle el tope en
+OpenRouter (Keys → la llave → límite).
+
 ### Lo que el puente hace solo
 
 - Solo atiende a quien tiene sesión en la app **y** está **aprobado**.
@@ -138,6 +154,11 @@ pegarlo.
   (`opinion: { par, lado }`) para que la app la anote y la mida a la vista.
 - Un techo de **400 consultas al día para toda la cuenta**, por si algo se pone
   a repetir.
+- **Internet, solo a pedido** (2026-12-07): en `libre` y `escenarios`, si la
+  app manda `internet: true`. Usa la herramienta `openrouter:web_search` (Exa,
+  2 búsquedas y 4 resultados como mucho). Devuelve `internet: true` y las
+  páginas que leyó (`fuentes`). Techo aparte: **150 consultas con internet al
+  día** para toda la cuenta. Nunca en `explica`.
 - Solo deja llamarlo desde la app publicada (`nestor-forex.github.io`).
 - Las instrucciones de Qwen salen del puente, nunca del teléfono: nadie puede
   quitarle a Qwen sus reglas desde la app (el rótulo de la opinión incluido).

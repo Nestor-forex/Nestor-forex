@@ -83,9 +83,11 @@ lo que se protege es el CONTENIDO.
   resumen sale en el Historial («Opiniones de la IA (Qwen)»). ⚠️ Hay que
   publicar las reglas de Firestore después de fusionar.
 - **Falta comprobarlo de verdad** con una pregunta real desde la app publicada.
-- Qwen todavía **no tiene internet**: se le dice a la persona. Darle internet
-  CUESTA más (~0,007 USD por búsqueda en OpenRouter, más las páginas que lee):
-  pendiente de que Néstor decida. La medición diaria iría siempre SIN internet.
+- ✅ **Internet a pedido** (2026-12-07): casilla «Buscar también en internet»
+  en el Analizador; sus opiniones se miden aparte. ⚠️ Hay que **pegar otra vez
+  el `worker.js` v4 en Cloudflare** y, si se usa mucho, **subir el tope de la
+  llave `puente-cloudflare`** (3 USD/mes ≈ 200 consultas con internet).
+- ✅ **En pantalla se llama «Asistente Nestor»**: no se nombra el modelo.
 
 ## 3. «IA integrada» en la web
 

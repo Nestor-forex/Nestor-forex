@@ -369,6 +369,7 @@ console.log('\nLa app y el puente dicen lo mismo (2026-12-06)')
   ok(app.MAX_PREGUNTA === puente.MAX_PREGUNTA, 'el tope de letras de la pregunta es el mismo')
   ok(app.LIMITE_DIARIO === puente.LIMITE_DIARIO, 'las consultas al día que dice la pantalla son las del puente')
   ok(app.TAREAS_APP.every((x) => x in puente.TAREAS), 'cada tarea que pide la app existe en el puente')
+  ok(JSON.stringify(app.TAREAS_CON_INTERNET) === JSON.stringify(puente.TAREAS_CON_INTERNET), 'las tareas que pueden buscar en internet son las mismas en la app y en el puente')
   ok(puente.ORIGENES.includes(new URL(app.URL_PUENTE).protocol === 'https:' ? 'https://nestor-forex.github.io' : ''), 'el puente deja llamar desde la página de las apps')
   ok(es.qwen.aviso === puente.AVISO_CORTO && es.qwen.rotuloOpinion === puente.ROTULO_OPINION, 'en español la pantalla dice el aviso y el rótulo del puente, palabra por palabra')
 }
