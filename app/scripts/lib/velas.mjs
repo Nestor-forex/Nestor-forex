@@ -19,6 +19,7 @@
 import { readFileSync } from 'node:fs'
 
 import { limpiar } from './rejilla-limpia.mjs'
+import { describirArreglo, sanearPares } from './sanear-velas.mjs'
 
 // Los 14 que muestra la app, en el formato que usa Twelve Data.
 export const PARES = [
@@ -285,16 +286,33 @@ export async function obtenerVelas(apiKey, { minBarras = 60, velas = 300, rejill
     if (i > 0) await esperar(PAUSA_MS)
     Object.assign(porParTodo, await bajarTanda(PARES.slice(i, i + POR_TANDA), apiKey, pedirDias))
   }
-  const porPar = pedirDias > velas ? recortarUltimas(porParTodo, velas) : porParTodo
+  // ⚠️ UN EXTREMO IMPOSIBLE NO ENTRA (2026-12-07): ver `sanear-velas.mjs`.
+  //
+  // Se sanea POR SEPARADO lo de siempre y la serie larga, a propósito: el
+  // recorrido mediano sale de la serie que se sanea, y si lo de siempre se
+  // saneara con la mediana de la larga, el barrido podría cambiar según se
+  // pidieran o no las medias. `prueba-medias-largas` exige que sea idéntico.
+  const recortado = pedirDias > velas ? recortarUltimas(porParTodo, velas) : porParTodo
+  const { porPar, arreglos } = sanearPares(recortado)
+  for (const a of arreglos) console.warn('⚠️ dato roto del proveedor, corregido:\n' + describirArreglo(a))
   const { fechas, rates, rangosPar } = armar(porPar)
 
   const cruda = { fechas, rates, rangosPar }
   const salida = rejilla === 'cruda' ? cruda : limpiar(cruda)
+  // Lo que se corrigió va también en la salida, para que el guion lo pueda
+  // contar en su informe y no solo en el registro.
+  salida.saneados = arreglos
 
   // La serie larga, con la MISMA rejilla, solo para las medias. Sin
   // `velasLargas` no existe y `computarBarrido` usa la de siempre.
   if (pedirDias > velas) {
-    const largoCrudo = armar(porParTodo)
+    const saneadoLargo = sanearPares(porParTodo)
+    for (const a of saneadoLargo.arreglos) {
+      if (!arreglos.some((b) => b.par === a.par && b.fecha === a.fecha && b.campo === a.campo)) {
+        console.warn('⚠️ dato roto del proveedor, corregido (serie larga):\n' + describirArreglo(a))
+      }
+    }
+    const largoCrudo = armar(saneadoLargo.porPar)
     const largo = rejilla === 'cruda' ? largoCrudo : limpiar(largoCrudo)
     // `rangosPar` va también para el laboratorio (`historia.json`): las
     // medias solo leen `fechas` y `rates`, así que el barrido no cambia.

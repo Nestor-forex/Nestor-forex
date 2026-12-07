@@ -45,9 +45,15 @@ console.log(`\nListón escrito el ${FECHA_REDACCION}, antes de esta corrida.`)
 console.log(`Se juzga: stop a ${DISTANCIA_JUZGADA} riesgo del mejor precio, desde el primer día.`)
 console.log('El veredicto lo calcula `juzgar()`, no lo argumenta nadie.\n')
 
-const { fechas, rates, rangosPar } = await obtenerVelas(leerLlave(), { velas: VELAS })
+const { fechas, rates, rangosPar, saneados = [] } = await obtenerVelas(leerLlave(), { velas: VELAS })
 const completo = computarBarrido(fechas, rates, rangosPar)
 console.log(`Días de mercado: ${fechas.length} · de ${fechas[0]} a ${fechas.at(-1)}`)
+// La primera corrida (2026-12-07) salió con tres variantes positivas por UNA
+// vela rota de NZD/USD. Desde entonces los extremos imposibles se corrigen al
+// bajar los precios, y aquí se dice cuántos: un número que dependa de eso no
+// puede leerse sin saberlo.
+console.log(`Extremos imposibles corregidos al bajar los precios: ${saneados.length}` +
+  (saneados.length ? ` (${saneados.map((a) => `${a.par} ${a.fecha}`).join(' · ')})` : ''))
 const CORTE = fechas[Math.floor((CALENTAMIENTO + fechas.length) / 2)]
 console.log(`Corte de las dos mitades: ${CORTE}\n`)
 
