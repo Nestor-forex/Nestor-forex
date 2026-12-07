@@ -18590,3 +18590,29 @@ el repo de Intradía (su `CLAUDE.md` tiene el detalle); aquí solo cambió
 
 ⚠️ No es la misma función: en Intradía los obstáculos son el extremo de 20
 velas y los pivotes de sesión, y la medición cuesta 28 créditos (4 tandas de 7).
+
+### La medición de Intradía (run 47897999417, 2026-12-07)
+
+Solo el modo tendencia, 34,4 meses de velas de una hora: los niveles razonables
+pierden **−0,102** por unidad de riesgo contra **−0,152** de la geometría de la
+app (952 de 5.125 señales de la app por debajo de 1:1; 0 con los razonables).
+Pierden menos, pero no ganan en ninguna mitad: NO PASA de referencia. Igual que
+aquí, en la práctica son la vara neutra (4.662 de 5.125 justo a 1:1). Detalle en
+el `CLAUDE.md` de Intradía.
+
+# Cuatro videos nuevos de herramientas, con voz (2026-12-07). En las dos apps
+
+En el curso, lista «Las herramientas, en video»: **Asistente Nestor**
+(`h-asistente`), **Paso a paso** (`h-pasoapaso`), **moneda de la cuenta**
+(`h-moneda`, con el usuario de ejemplo en euros: `?moneda=EUR&capital=10000`) y
+**niveles razonables** (`h-razonables`; sin la sección ese día, dice que hoy no
+hay ninguna). Voz Studio-B, pronunciación natural, grabados con los datos del
+2026-12-07.
+
+📌 La primera versión decía «cuidar el riesgo no garantiza ganar» y
+`prueba-curso.mjs` prohíbe /garantiz/ en herramientas y escenas: pasó a «no
+quiere decir que se gane». La voz se generó otra vez (el id cambia con el texto).
+
+📌 Ese día GitHub Actions tuvo un incidente: una corrida de la voz se quedó
+«queued» horas y no se dejaba cancelar («not queued yet»). La segunda, lanzada
+cuando volvió, tardó un minuto.
