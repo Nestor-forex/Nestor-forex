@@ -1,0 +1,78 @@
+name: El agente de IA que decide solo
+
+# «La Alpha Arena honesta» (2026-12-07). Cada día, de lunes a viernes, el
+# Asistente Nestor recibe los datos de las DOS apps (sus barridos publicados) y
+# decide SOLO en qué pares entraría y hacia dónde, o que en ninguno. Se guarda
+# en Firestore y lo resuelve el robot de la práctica (`avisos.yml`), con las
+# mismas reglas que las opiniones de la IA. Ver `app/src/lib/agenteIA.js`.
+#
+# ⚠️ ES UN EXPERIMENTO, NO UNA SEÑAL. No despierta ningún celular ni entra en
+# las listas de señales. La tarjeta del Historial lo dice antes de cualquier
+# número.
+#
+# ⚠️ UNA DECISIÓN POR APP Y DÍA. Hay tres horarios por si GitHub se salta uno
+# (está medido que se los salta): el programa mira si ese día ya tiene su
+# documento y, si lo tiene, no pregunta. Repetir no gasta nada.
+#
+# ⚠️ El reloj de fuera NO lo pulsa: está en la lista de `reloj-externo/worker.js`
+# con el motivo. Llegar horas tarde solo cambia sobre qué vela decide, y la
+# vela queda anotada.
+#
+# ⚠️ NECESITA DOS SECRETOS: `OPENROUTER_KEY` (la misma llave de la sonda, con
+# su tope de gasto en OpenRouter) y `FIREBASE_SERVICE_ACCOUNT`. Cuesta unos
+# 2 centavos al día (dos preguntas). No gasta créditos de Twelve Data.
+
+on:
+  schedule:
+    # 13:10 UTC = 8:10 de la mañana en Colombia, con Londres y Nueva York
+    # solapados. Los otros dos son el respaldo.
+    - cron: '10 13 * * 1-5'
+    - cron: '40 13 * * 1-5'
+    - cron: '10 14 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      solo_mirar:
+        description: 'Solo mirar: pregunta a la IA pero NO guarda nada'
+        type: boolean
+        default: false
+
+# No escribe en el repositorio: lo que guarda va a Firestore.
+permissions:
+  contents: read
+
+concurrency:
+  group: agente-ia
+  cancel-in-progress: false
+
+jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Instalar
+        working-directory: app
+        run: npm ci
+
+      - name: Comprobar el agente (sin internet)
+        working-directory: app
+        run: node scripts/prueba-agente-ia.mjs
+
+      - name: Decidir
+        working-directory: app
+        env:
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        # ⚠️ GUARDA SIEMPRE salvo que alguien marque «solo mirar» a mano: el
+        # valor por defecto tiene que ser el de producción.
+        run: |
+          if [ "${{ inputs.solo_mirar }}" = "true" ]; then
+            node scripts/agente-ia.mjs
+          else
+            node scripts/agente-ia.mjs --aplicar
+          fi

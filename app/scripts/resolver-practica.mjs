@@ -12,7 +12,7 @@
 // la rama `datos` de cada app.
 
 import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
-import { resolverTodas, resumenPublico } from './lib/practica-robot.mjs'
+import { resolverColeccionPlana, resolverTodas, resumenPublico, resumenPublicoAgente } from './lib/practica-robot.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
 const RAW = 'https://raw.githubusercontent.com/Nestor-forex'
@@ -81,7 +81,38 @@ if (APLICAR) {
     fallosResumen++
   }
 }
-r.fallos += o.fallos + fallosResumen
+// ── El agente de IA que decide solo (2026-12-07) ──────────────────────────
+// Sus operaciones no son de nadie: viven en `agenteIA`, y sus días (también
+// los que decidió no operar) en `agenteIA_dias`. Se resuelven con las MISMAS
+// reglas que la práctica y las opiniones.
+const opsAgente = []
+const a = await resolverColeccionPlana({ bd, coleccion: 'agenteIA', barridos: { swing, intradia }, aplicar: APLICAR, todas: opsAgente })
+let diasAgente = []
+try {
+  diasAgente = await bd.listar('agenteIA_dias')
+} catch (e) {
+  console.log(`  ⚠️ no se pudieron leer los días del agente: ${e?.message || e}`)
+  a.fallos++
+}
+const resumenAg = resumenPublicoAgente(opsAgente, diasAgente)
+console.log(`\n  agente de IA: ${diasAgente.length} días · ${opsAgente.length} operaciones · abiertas: ${a.abiertas}`)
+for (const app of ['swing', 'intradia']) {
+  const x = resumenAg[app]
+  console.log(`  ${app}: ${x.dias} días (${x.diasSinOperar} sin operar) · ${x.ganadas} acertadas · ${x.perdidas} falladas · ${x.abiertas} abiertas · ${x.sumaR} R`)
+}
+// ⚠️ Solo se publica si se pudieron leer los días: un resumen con cero días
+// escrito encima del bueno se leería como «el agente nunca decidió nada».
+if (APLICAR && diasAgente.length) {
+  try {
+    const ok = await bd.actualizar(`projects/${cuenta.project_id}/databases/(default)/documents/publico/agenteIA`, resumenAg)
+    if (!ok) a.fallos++
+  } catch (e) {
+    console.log(`  ⚠️ no se pudo publicar el resumen del agente: ${e?.message || e}`)
+    a.fallos++
+  }
+}
+
+r.fallos += o.fallos + fallosResumen + a.fallos
 if (r.fallos) {
   console.log(`\n⚠️ ${r.fallos} escrituras o lecturas fallaron. Se reintentan en la vuelta siguiente.\n`)
   process.exit(1)
