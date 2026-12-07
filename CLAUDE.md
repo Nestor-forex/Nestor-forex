@@ -18520,8 +18520,59 @@ vara neutra.
 
 **Proteger no cuesta dinero** (mide un pelo mejor que la de la app), pero
 **tampoco gana**: lo que falta sigue siendo una ENTRADA con ventaja, no otros
-niveles. Las mitades, el swap y el reparto del R/B salen de `niveles.yml`, que
-solo se puede lanzar después de fusionar.
+niveles.
+
+## La medición completa (run 47884135039, 2026-12-07, 14 créditos)
+
+1.326 días de mercado (2021-11-02 a 2026-12-07), mitades partidas en
+2024-07-15, spread por par, rejilla limpia. 14 extremos imposibles del
+proveedor corregidos al bajar los precios.
+
+| geometría | ops | acierto | hace falta | sin costes | con costes | 1ª mit | 2ª mit | +swap 0,5 | R/B < 1:1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| A. La de la app | 2.057 | 56 % | 57 % | −0,023 | **−0,033** | −0,038 | −0,028 | −0,086 | **1.713 de 2.072** |
+| **R. Niveles razonables** | 2.065 | 49 % | 50 % | −0,009 | **−0,027** | −0,029 | −0,024 | −0,068 | **0** |
+| N. Vara neutra 1:1 | 2.066 | 50 % | 51 % | −0,008 | −0,025 | −0,033 | −0,017 | −0,067 | 0 |
+
+- **Cumple la protección**: ninguna de 2.072 señales arriesga más de lo que
+  busca. La geometría de la app lo hacía en 1.713.
+- **Habla**: 35,9 señales al mes (la app 35,8; el listón pide ≥ 15).
+- **Pierde un pelo menos que la app y NO gana**, en ninguna mitad ni pagando
+  swap.
+- ⚠️ **En la práctica es la vara neutra:** 1.940 de 2.072 salen justo a 1:1 y
+  132 entre 1:1 y 1:3; **ninguna llega a 1:3**. La app compra lo que viene
+  subiendo, así que casi nunca hay un nivel por delante que justifique apuntar
+  más lejos. Quien lea «R/B de 1:1 a 1:3» tiene que saber que es casi siempre
+  1:1.
+- **El reparto por el sentido de la operación sigue siendo el de siempre:** lo
+  que falta es una entrada con ventaja, no otros niveles. Van ya rejilla de 12
+  combinaciones, breakeven, stop móvil y ahora esto.
+
+📌 **El listón no pudo dar su lectura de referencia en esa corrida**: `juzgar`
+exigía el reparto por par (`maxPorPar`), y ese reparto sale `null` a propósito
+cuando el total pierde (no hay ganancia que repartir). Arreglado el
+2026-12-07: si el total pierde, se juzga sin el reparto y ese criterio sale ❌
+diciendo por qué; si el total GANA y falta el reparto, sigue negándose a
+juzgar (`null` nunca es un aprobado). Con los números de arriba el veredicto
+de referencia sería **NO PASA** (no gana, ni en las mitades, ni con swap).
+
+## «¿Y tú no puedes saber cuándo serían las buenas entradas?» (Néstor, 2026-12-07)
+
+La respuesta honesta, que va a la par con todo lo medido: **no, y nadie lo sabe
+de antemano.** Lo que se puede hacer es poner ideas a prueba con un listón
+escrito antes y esperar el registro hacia adelante. Medido en este proyecto:
+trece familias de filtros e indicadores (RSI, ADX, confluencia, barrido de
+liquidez, COT, compresión, carry, Bollinger, FVG, Ichimoku, MACD, NFX-LSS,
+corte dólar/cruces en Intradía) no dan ventaja con costes; lo único que ha
+medido positivo en el banco son entradas que COMPRAN DEBILIDAD (la reversión,
+«comprar la caída») y el corte de la app a pares con dólar en Swing, todos en
+la sombra o sin encender, esperando sus 150 operaciones reales.
+
+Néstor decidió montar un **proyecto de investigación aparte** («Investigador»,
+en otra conversación) para buscar entradas con ventaja sin cargar esta. El
+prompt se le entregó el 2026-12-07 y no vive en este repositorio. Lo que salga
+de allí, si llega aquí, entra como cualquier otra idea: con su listón escrito
+antes, medido en el banco y a la sombra hasta pasar el registro hacia adelante.
 
 ⚠️ **El veredicto sale del registro hacia adelante** (150 operaciones reales,
 gana con costes y en las dos mitades, aguanta 0,5 de swap, mide mejor que la
