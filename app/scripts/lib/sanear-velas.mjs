@@ -72,15 +72,26 @@ export function sanearVelas(mapa, sym = '') {
 
   let cAyer = null
   for (const d of fechas) {
-    const v = mapa.get(d)
+    let v = mapa.get(d)
     let { h, l } = v
     // Sin recorrido mediano o sin cierre de ayer no hay contra qué comparar:
     // se deja como vino. Ante la duda, no tocar.
     if (med && finito(cAyer) && finito(v.c)) {
+      const tranquilo = Math.abs(v.c - cAyer) < CIERRE_TRANQUILO * med
+      // ⚠️ LA APERTURA TAMBIÉN PUEDE VENIR ROTA (EUR/CHF del 2024-01-02 abre en
+      // 0,974 con los dos cierres en 0,93). Si fuera parte del «cuerpo», el
+      // máximo roto se llevaría a OTRO número roto. Una apertura imposible se
+      // QUITA — sin ella la gráfica cae a barras de máximo-mínimo, que es lo
+      // honesto — y no se inventa otra.
+      if (tranquilo && finito(v.o) &&
+        (v.o - Math.max(cAyer, v.c) > VECES_MEDIANA * med || Math.min(cAyer, v.c) - v.o > VECES_MEDIANA * med)) {
+        arreglos.push({ par: sym, fecha: d, campo: 'o', antes: v.o, despues: null, veces: +(Math.abs(v.o - v.c) / med).toFixed(1) })
+        const { o: _quitada, ...sinApertura } = v
+        v = sinApertura
+      }
       const cuerpo = [cAyer, v.c, ...(finito(v.o) ? [v.o] : [])]
       const arriba = Math.max(...cuerpo)
       const abajo = Math.min(...cuerpo)
-      const tranquilo = Math.abs(v.c - cAyer) < CIERRE_TRANQUILO * med
       if (tranquilo && finito(h) && h - arriba > VECES_MEDIANA * med) {
         arreglos.push({ par: sym, fecha: d, campo: 'h', antes: h, despues: arriba, veces: +((h - arriba) / med).toFixed(1) })
         h = arriba
@@ -166,9 +177,16 @@ export function sanearPares(porPar) {
     const fechas = [...mapa.keys()].sort()
     let cAyer = null
     for (const d of fechas) {
-      const v = mapa.get(d)
+      let v = mapa.get(d)
       const cota = cotaDeCruce(patas, d, salida)
       if (cota && finito(cAyer) && finito(v.c)) {
+        // Una apertura fuera de la cota tampoco puede ser: se quita (ver arriba).
+        if (finito(v.o) && (v.o > cota.alto * (1 + MARGEN_CRUCE) || v.o < cota.bajo * (1 - MARGEN_CRUCE))) {
+          arreglos.push({ par: cruce, fecha: d, campo: 'o', antes: v.o, despues: null, cota: +(v.o > cota.alto ? cota.alto : cota.bajo).toPrecision(6) })
+          const { o: _quitada, ...sinApertura } = v
+          v = sinApertura
+          mapa.set(d, v)
+        }
         const cuerpo = [cAyer, v.c, ...(finito(v.o) ? [v.o] : [])]
         let { h, l } = v
         if (finito(h) && h > cota.alto * (1 + MARGEN_CRUCE) && h > Math.max(...cuerpo)) {
@@ -189,6 +207,9 @@ export function sanearPares(porPar) {
 
 /** Una línea por arreglo, para el registro del workflow. */
 export function describirArreglo(a) {
+  if (a.campo === 'o') {
+    return `   ${a.par} ${a.fecha}: apertura ${a.antes} quitada (imposible con los cierres de ese día y del anterior)`
+  }
   const que = a.campo === 'h' ? 'máximo' : 'mínimo'
   const porque = a.cota != null
     ? `sus dos patas contra el dólar no dan ${a.campo === 'h' ? 'más' : 'menos'} que ${a.cota}`

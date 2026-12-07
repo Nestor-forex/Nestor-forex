@@ -18398,3 +18398,71 @@ llave de la sonda, tope 2 USD/mes) y `FIREBASE_SERVICE_ACCOUNT`.
 ⚠️ **Hay que publicar las reglas de Firestore** o la tarjeta no puede leer el
 resumen. Y un workflow nuevo **no se puede lanzar desde una rama**: el MACD, el
 stop móvil y el agente se pulsan después de fusionar.
+
+---
+
+# MACD y stop móvil: NO pasan. Y un dato roto del proveedor que inventaba un resultado (2026-12-07)
+
+Los dos con su listón escrito antes. **Nada se enciende; ninguna señal cambia.**
+
+## MACD (run 47753365179) — ❌ NO PASA (3 de 6)
+
+1.326 días, vara neutra 1:1, con spread.
+
+| | ops | acierto | por 1R | 1ª mit | 2ª mit | +swap |
+|---|---:|---:|---:|---:|---:|---:|
+| **12·26·9 cruce con la señal ← juzgada** | 1.382 | 51 % | **−0,009** | +0,013 | −0,029 | −0,052 |
+| cruce del cero (info) | 623 | 53 % | +0,046 | +0,068 | +0,023 | −0,001 |
+| rápido 8·17·9 (info) | 1.777 | 50 % | −0,018 | | | |
+| lento 19·39·9 (info) | 1.075 | 51 % | −0,006 | | | |
+| CONTROL al revés | 1.382 | 49 % | −0,031 | | | |
+| la app | 2.427 | 49 % | −0,035 | | | −0,079 |
+
+Otros parámetros no lo salvan (Néstor pensaba que sí). El «cruce del cero» era
+información y elegirlo ahora sería troceo a posteriori; además pagando swap
+pierde. **Decimotercera familia medida que no sirve.**
+
+## ⚠️⚠️ El dato roto que inventaba un resultado
+
+En la primera corrida del stop móvil, tres variantes salieron **positivas**
+(hasta +0,143) con una operación que «ganaba» **131 veces** lo arriesgado. Era
+**NZD/USD del 2026-04-29 con máximo 1,71632** (el par estaba en 0,58): un dato
+roto de Twelve Data. No fallaba nada.
+
+Inflaba también la **tarjeta de Estacionalidad** (NZD/USD: abril 1,62× y los
+miércoles 1,46×, por esa vela) y el **laboratorio**.
+
+**`scripts/lib/sanear-velas.mjs`**, aplicado en `velas.mjs` antes de armar el
+barrido (PR #230 y el siguiente):
+- mecha de más de **8×** el recorrido mediano del par **con el cierre
+  tranquilo** (< 3×) → se lleva al cuerpo (un día de verdad extraordinario,
+  como el franco suizo en 2015, mueve el cierre);
+- en los cruces, un extremo fuera de la **cota de sus dos patas** contra el
+  dólar (+1 %) → igual. La cota es aritmética, no se elige;
+- **una apertura imposible se QUITA** (EUR/CHF del 2024-01-02 abría en 0,974
+  con los cierres en 0,93: si contara como cuerpo, el máximo roto se llevaría a
+  otro número roto);
+- cada arreglo se imprime en el registro y `medir-trailing` dice cuántos hubo.
+
+En 1.500 velas corrigió **10** extremos, casi todos en festivos (25 dic, 1-2
+ene) y en cruces con NZD o CHF. ⚠️ **La serie de Intradía NO tiene este
+filtro**; su último mes publicado está limpio, pero no está comprobado más
+atrás.
+
+## Stop móvil, re-medido con los datos limpios (run 47757309942) — ❌ NO PASA
+
+| | ops | en + | por 1R | 1ª mit | 2ª mit | +swap |
+|---|---:|---:|---:|---:|---:|---:|
+| objetivo fijo (la base) | 2.434 | 49 % | −0,041 | −0,037 | −0,046 | −0,084 |
+| **móvil a 1 riesgo ← juzgada** | 2.434 | 35 % | **−0,095** | −0,089 | −0,101 | −0,135 |
+| móvil a 1,5 riesgos | 2.434 | 32 % | −0,118 | | | |
+| móvil a 2 riesgos | 2.434 | 28 % | −0,153 | | | |
+| móvil a 1 tras ir +1 | 2.434 | 48 % | −0,067 | | | |
+
+**Las tres variantes «positivas» pasaron a negativas.** El mayor R bajó de 131
+a 8,8. Empeora en todo, también con la geometría real. Junto con el breakeven
+(2026-10-07), **cerrada la gestión del stop en Swing**.
+
+📌 La lección: **un resultado positivo inesperado se revisa antes de contarlo**.
+La pista estaba en el propio informe: la columna «mayor R» decía 131 en un
+sistema con riesgo de 1,5 ATR.
