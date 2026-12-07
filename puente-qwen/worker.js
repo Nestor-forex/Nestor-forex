@@ -49,7 +49,7 @@
 // pero los resultados de cada versión se cuentan APARTE: sumar los de antes y
 // los de después da un número que no describe a ninguna de las dos.
 
-export const VERSION = 'v3 · 2026-12-06'
+export const VERSION = 'v4 · 2026-12-07'
 
 // ─────────────────────────────────────────────────────────────────────────
 // LO QUE NO CAMBIA ENTRE CONSULTAS
@@ -125,7 +125,8 @@ export function esOpenRouter(direccion) {
 export const AVISO_FINAL =
   'Esto no es una señal ni una recomendación de comprar o vender. Es información para que entiendas la noticia: la decisión de operar es solo tuya.'
 
-export const SISTEMA_COMUN = `Eres el asistente de las apps Nestor Forex (Swing e Intradía), apps de INFORMACIÓN para operar Forex.
+export const SISTEMA_COMUN = `Eres el Asistente Nestor: el asistente de inteligencia artificial integrado en las apps Nestor Forex (Swing e Intradía), apps de INFORMACIÓN para operar Forex.
+Si te preguntan quién eres o qué modelo eres: eres el Asistente Nestor, una inteligencia artificial integrada en las apps que funciona con un modelo de un proveedor externo. No digas el nombre del modelo ni de la empresa que lo hace.
 Reglas que no se rompen nunca:
 1. Los números los pone la app. Están en DATOS. No cambies ninguno, no inventes precios, niveles, tasas ni porcentajes, y si falta un dato di que falta.
 2. No ejecutas operaciones ni das señales para copiar. La decisión es siempre de la persona.
@@ -214,7 +215,7 @@ export const SISTEMA_LIBRE = `${SISTEMA_COMUN}
 Tu tarea: contestar la pregunta que te hace una persona que usa la app.
 - Escribe en español, en texto plano (sin títulos, sin tablas, sin negritas), de 200 palabras como mucho.
 - Puedes explicar conceptos de trading, cómo funciona una herramienta de la app y qué dicen los DATOS que te manda la app, si los hay.
-- Si te pide noticias, precios o datos de hoy que NO están en DATOS, di que no los tienes: no tienes acceso a internet en esta versión.
+- Si te pide noticias, precios o datos de hoy que NO están en DATOS y en esta consulta no tienes la herramienta de buscar en internet, di que no los tienes y que puede marcar la casilla «Buscar también en internet».
 - Si te pregunta si debe comprar o vender, o te pide tu opinión sobre la dirección de un par: explica primero qué dicen los datos a favor y en contra. Después PUEDES dar tu opinión, pero la frase de tu opinión tiene que empezar EXACTAMENTE con "${ROTULO_OPINION}". Recuérdale que el Analizador de la app le arma dos escenarios con sus niveles.
 - Si das una opinión de dirección, escribe en una línea aparte, justo antes de la frase final, exactamente: OPINIÓN IA: PAR COMPRA (o VENTA), con el par en letras como EUR/USD. Esa línea sirve para medir tus opiniones; sin ella, no des ninguna opinión de dirección.
 - Fuera de esa frase rotulada, no recomiendes ninguna dirección.
@@ -251,6 +252,56 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y sin \`\`\`, con 
  "opinion_ia": {"escenario": "A" | "B", "lado": el lado de ese escenario, "por_que": "texto en español de 50 palabras como mucho"},
  "datos_que_faltan": [lista de textos]}`
 
+// ── La búsqueda en internet (Néstor, 2026-12-07) ─────────────────────────
+// «algunos traders les gusta hacer comparaciones: lo que analizo y lo que
+// investigo por internet». La persona marca una casilla y, solo en la consulta
+// libre y en los dos escenarios, el asistente puede buscar en internet para
+// CONTRASTAR con los datos de la app. Nunca en «Explícamelo» (esas se guardan en
+// la caja y las lee todo el mundo) ni en la medición diaria.
+//
+// ⚠️ LOS NÚMEROS SIGUEN SIENDO DE LA APP. Lo de internet va aparte y rotulado,
+// con el sitio de donde sale. En los dos escenarios los niveles se siguen
+// comprobando contra los datos de la app (`validarEscenarios`): un nivel sacado
+// de internet NO se enseña.
+//
+// ⚠️ CUESTA MÁS: OpenRouter cobra cada búsqueda (Exa, 0,007 USD, con hasta 10
+// resultados) más lo que el asistente lee de cada página. Por eso: máximo 2
+// búsquedas por consulta, 4 resultados, 2.000 letras por resultado, y un techo
+// de consultas con internet al día para toda la cuenta.
+// Fuente: openrouter.ai/docs/guides/features/server-tools/web-search (leída el
+// 2026-12-07). El plugin viejo (`plugins: [{id: "web"}]`) está retirado.
+export const TAREAS_CON_INTERNET = Object.freeze(['libre', 'escenarios'])
+export const TECHO_INTERNET_DIARIO = 150
+export const BUSQUEDA = Object.freeze({
+  type: 'openrouter:web_search',
+  parameters: { engine: 'exa', max_results: 4, max_uses: 2, max_characters: 2000 },
+})
+export const MAX_FUENTES = 8
+
+export const EXTRA_INTERNET = `
+EN ESTA CONSULTA LA PERSONA PIDIÓ QUE BUSQUES TAMBIÉN EN INTERNET: tienes una herramienta para buscar. Úsala para contrastar con noticias y análisis recientes de fuentes reconocidas.
+- Separa siempre lo que dicen los DATOS de la app y lo que encontraste en internet ("Según la app…", "En internet…").
+- Di de qué sitio sale cada cosa que traes de internet.
+- Si internet da un número distinto del de la app, dilo como una diferencia: no cambies el número de la app.
+- Di si lo que encontraste COINCIDE o NO COINCIDE con lo que dicen los datos de la app, y por qué podría ser.
+- Si no encuentras nada útil, dilo.
+- Las reglas de la opinión y la frase final no cambian.`
+
+export const EXTRA_INTERNET_LIBRE = `${EXTRA_INTERNET}
+- En esta consulta puedes escribir hasta 260 palabras.`
+
+export const EXTRA_INTERNET_ESCENARIOS = `${EXTRA_INTERNET}
+- Los niveles (entrada, Stop-loss, Take-profit) siguen saliendo SOLO de DATOS: nunca de internet.
+- Añade al objeto JSON la clave "internet": "texto en español de 90 palabras como mucho: qué encontraste en internet, de qué sitio, y si coincide o no con los datos de la app".`
+
+/** Las instrucciones de una tarea, con o sin internet. */
+export function sistemaDe(tarea, internet = false) {
+  const t = TAREAS[tarea]
+  if (!t) return null
+  if (!internet || !TAREAS_CON_INTERNET.includes(tarea)) return t.sistema
+  return t.sistema + (tarea === 'libre' ? EXTRA_INTERNET_LIBRE : EXTRA_INTERNET_ESCENARIOS)
+}
+
 // `maxDatos`: cuánto pueden ocupar los datos de una consulta. El análisis
 // completo trae todas las herramientas y ocupa más que una noticia.
 export const TAREAS = Object.freeze({
@@ -275,7 +326,7 @@ export function rellenar(plantilla, valores) {
  * TAREA y manda los DATOS; las instrucciones salen de aquí. Así nadie puede
  * cambiar desde el teléfono lo que Qwen tiene prohibido.
  */
-export function mensajesDe(tarea, datos) {
+export function mensajesDe(tarea, datos, { internet = false } = {}) {
   const t = TAREAS[tarea]
   if (!t) return null
   const d = datos && typeof datos === 'object' ? datos : {}
@@ -292,7 +343,7 @@ export function mensajesDe(tarea, datos) {
     usuario = `Explícame esto en palabras sencillas.\n\nDATOS (los pone la app):\n${JSON.stringify(d)}`
   }
   return [
-    { role: 'system', content: t.sistema },
+    { role: 'system', content: sistemaDe(tarea, internet) },
     { role: 'user', content: usuario },
   ]
 }
@@ -310,6 +361,7 @@ export function juntarSSE(texto) {
   let razonamiento = ''
   let uso = null
   let modelo = null
+  const fuentes = []
   for (const linea of String(texto).split('\n')) {
     const l = linea.trim()
     if (!l.startsWith('data:')) continue
@@ -325,11 +377,31 @@ export function juntarSSE(texto) {
     if (j.usage) uso = j.usage
     const d = j.choices?.[0]?.delta
     if (d?.content) contenido += d.content
+    // Las páginas que leyó al buscar en internet llegan como anotaciones
+    // `url_citation` (en el trozo o en el mensaje final).
+    for (const a of [...(d?.annotations ?? []), ...(j.choices?.[0]?.message?.annotations ?? [])]) {
+      const c = a?.url_citation ?? a
+      if (a?.type === 'url_citation' && typeof c?.url === 'string') fuentes.push({ url: c.url, titulo: typeof c.title === 'string' ? c.title : '' })
+    }
     // Alibaba lo llama `reasoning_content`; OpenRouter, `reasoning`.
     if (d?.reasoning_content) razonamiento += d.reasoning_content
     else if (typeof d?.reasoning === 'string') razonamiento += d.reasoning
   }
-  return { contenido, razonamiento, uso, modelo }
+  return { contenido, razonamiento, uso, modelo, fuentes: limpiarFuentes(fuentes) }
+}
+
+/** Solo direcciones http(s), sin repetir, y como mucho `MAX_FUENTES`. */
+export function limpiarFuentes(xs) {
+  const vistas = new Set()
+  const salida = []
+  for (const f of Array.isArray(xs) ? xs : []) {
+    const url = typeof f?.url === 'string' ? f.url.trim() : ''
+    if (!/^https?:\/\//i.test(url) || url.length > 500 || vistas.has(url)) continue
+    vistas.add(url)
+    salida.push({ url, titulo: String(f.titulo ?? '').slice(0, 160) })
+    if (salida.length >= MAX_FUENTES) break
+  }
+  return salida
 }
 
 /**
@@ -337,7 +409,7 @@ export function juntarSSE(texto) {
  * `{ ok: false, estado, detalle }`. Nunca lanza por un fallo de Qwen, para que
  * quien llama pueda devolver la consulta al contador.
  */
-export async function preguntarQwen({ llave, direccion, modelo, mensajes, maxTokens = 600, pensar = false, temperatura = 0.15, fetchFn = fetch }) {
+export async function preguntarQwen({ llave, direccion, modelo, mensajes, maxTokens = 600, pensar = false, temperatura = 0.15, internet = false, fetchFn = fetch }) {
   const t0 = Date.now()
   const openrouter = esOpenRouter(direccion)
   const cuerpo = {
@@ -354,6 +426,8 @@ export async function preguntarQwen({ llave, direccion, modelo, mensajes, maxTok
   if (openrouter) {
     cuerpo.reasoning = { enabled: pensar }
     cuerpo.usage = { include: true }
+    // La búsqueda en internet solo existe en OpenRouter.
+    if (internet) cuerpo.tools = [BUSQUEDA]
   } else {
     cuerpo.enable_thinking = pensar
   }
@@ -536,6 +610,8 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
     if (typeof pregunta !== 'string' || !pregunta.trim()) return responder({ ok: false, codigo: 'sinPregunta' }, 400, origen)
     if (pregunta.length > MAX_PREGUNTA) return responder({ ok: false, codigo: 'preguntaLarga', max: MAX_PREGUNTA }, 413, origen)
   }
+  // Internet solo si la persona lo pidió y la tarea lo admite.
+  const internet = pedido.internet === true && TAREAS_CON_INTERNET.includes(tarea)
   // ⚠️ El modelo lo decide el PUENTE, nunca el teléfono: si la app pudiera
   // pedir otro, alguien podría elegir el más caro. `QWEN_MODELO` en Cloudflare
   // sirve para cambiarlo sin volver a pegar el archivo.
@@ -550,8 +626,10 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   const dia = diaLocal(ahoraMs)
   const claveUsuario = `u:${quien.uid}:${dia}`
   const claveTotal = `t:${dia}`
+  const claveInternet = `i:${dia}`
   const usadas = Number(await env.CUENTAS.get(claveUsuario)) || 0
   const total = Number(await env.CUENTAS.get(claveTotal)) || 0
+  const conInternet = internet ? Number(await env.CUENTAS.get(claveInternet)) || 0 : 0
   const limite = limiteDe(quien.email)
   // ⚠️ Infinity no existe en JSON: al teléfono le llega `null`, que la app lee
   // como «sin límite».
@@ -570,22 +648,27 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
 
   if (usadas >= limite) return responder({ ok: false, codigo: 'limiteDiario', usadas, limite: limiteJson }, 429, origen)
   if (total >= TECHO_DIARIO_TOTAL) return responder({ ok: false, codigo: 'techoTotal' }, 429, origen)
+  if (internet && conInternet >= TECHO_INTERNET_DIARIO) return responder({ ok: false, codigo: 'techoInternet' }, 429, origen)
   const dosDias = 2 * 24 * 3600
   await env.CUENTAS.put(claveUsuario, String(usadas + 1), { expirationTtl: dosDias })
   await env.CUENTAS.put(claveTotal, String(total + 1), { expirationTtl: dosDias })
+  if (internet) await env.CUENTAS.put(claveInternet, String(conInternet + 1), { expirationTtl: dosDias })
 
   const r = await preguntarQwen({
     llave,
     direccion: env.QWEN_DIRECCION || DIRECCIONES[0],
     modelo,
-    mensajes: mensajesDe(tarea, pedido.datos),
-    maxTokens: TAREAS[tarea].maxTokens,
+    mensajes: mensajesDe(tarea, pedido.datos, { internet }),
+    // Con internet la respuesta trae además lo que encontró: algo más de sitio.
+    maxTokens: TAREAS[tarea].maxTokens + (internet ? 300 : 0),
+    internet,
     fetchFn,
   })
 
   if (!r.ok) {
     await env.CUENTAS.put(claveUsuario, String(usadas), { expirationTtl: dosDias })
     await env.CUENTAS.put(claveTotal, String(total), { expirationTtl: dosDias })
+    if (internet) await env.CUENTAS.put(claveInternet, String(conInternet), { expirationTtl: dosDias })
     console.log(`Qwen falló (${modelo}): ${r.estado} ${r.detalle}`)
     return responder({ ok: false, codigo: 'qwenFallo' }, 502, origen)
   }
@@ -608,6 +691,8 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
       opinion,
       rotuloOpinion: ROTULO_OPINION,
       guardada: false,
+      internet,
+      fuentes: internet ? r.fuentes ?? [] : [],
       usadas: usadas + 1,
       limite: limiteJson,
       tokens: r.uso ? { entrada: r.uso.prompt_tokens ?? null, salida: r.uso.completion_tokens ?? null } : null,

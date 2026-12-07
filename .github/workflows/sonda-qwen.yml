@@ -33,6 +33,10 @@ on:
         description: 'Probar solo sin el «modo de pensar», como atiende el puente a los suscriptores.'
         type: boolean
         default: false
+      internet:
+        description: 'La consulta libre y los dos escenarios buscan también en internet (cuesta más: unos 0,007 USD por búsqueda).'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -57,4 +61,5 @@ jobs:
           SONDA_MODELOS: ${{ inputs.modelos }}
           SONDA_TAREAS: ${{ inputs.tareas }}
           SONDA_SIN_PENSAR: ${{ inputs.sin_pensar && '1' || '0' }}
+          SONDA_INTERNET: ${{ inputs.internet && '1' || '0' }}
         run: node scripts/sonda-qwen.mjs
