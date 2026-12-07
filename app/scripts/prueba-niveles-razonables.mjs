@@ -161,6 +161,11 @@ console.log('\n8. El listón se niega a juzgar con datos que faltan')
   ok(juzgar({ ...base, senalesMes: 10 }).veredicto === 'noPasa', 'si no habla (menos de 15 al mes) no pasa')
   ok(juzgar({ ...base, ops: MIN_OPS - 1 }).veredicto === 'noPasa', `con menos de ${MIN_OPS} operaciones no pasa`)
   ok(juzgar({ ...base, segundaMitad: -0.01 }).veredicto === 'noPasa', 'perder en una mitad lo tumba')
+  const pierde = juzgar({ ...base, porRiesgo: -0.03, maxPorPar: null })
+  ok(pierde.sePudoMedir && pierde.veredicto === 'noPasa', 'si el total pierde, se juzga sin el reparto por par y no pasa')
+  ok(pierde.criterios.some((c) => /reparto|repartir/.test(c.dice) && !c.pasa), 'y el criterio del reparto dice por qué no aplica')
+  const sinReparto = juzgar({ ...base, maxPorPar: null })
+  ok(!sinReparto.sePudoMedir && sinReparto.faltan.includes('maxPorPar'), 'si el total gana y falta el reparto, no se juzga (null no es un aprobado)')
 }
 
 console.log(`\n${mal ? '✗' : '✓'} ${bien} bien · ${mal} MAL\n`)

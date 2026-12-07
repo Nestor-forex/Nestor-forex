@@ -93,8 +93,14 @@ export const RB_RANGO = Object.freeze([1, 3])
  */
 export function juzgar(d) {
   const n = (x) => typeof x === 'number' && Number.isFinite(x)
-  const campos = ['ops', 'porRiesgo', 'primeraMitad', 'segundaMitad', 'conSwap', 'appPorRiesgo', 'senalesMes', 'maxPorPar', 'rbMin', 'rbMax']
+  const campos = ['ops', 'porRiesgo', 'primeraMitad', 'segundaMitad', 'conSwap', 'appPorRiesgo', 'senalesMes', 'rbMin', 'rbMax']
   const faltan = campos.filter((c) => !n(d?.[c]))
+  // ⚠️ El reparto por par solo tiene sentido cuando HAY ganancia que repartir.
+  // Si el total no gana, `maxPorPar` llega `null` a propósito (dividir entre
+  // cero o entre una pérdida daría un número sin sentido) y el criterio sale
+  // ❌ con su motivo. Si el total gana y falta el reparto, eso SÍ es un dato
+  // que falta y no se juzga: un `null` nunca es un aprobado.
+  if (n(d?.porRiesgo) && d.porRiesgo > 0 && !n(d?.maxPorPar)) faltan.push('maxPorPar')
   if (faltan.length) return { veredicto: null, sePudoMedir: false, faltan, criterios: [] }
 
   const EPS = 1e-9
@@ -121,8 +127,10 @@ export function juzgar(d) {
     { nombre: `habla: al menos ${MIN_SENALES_MES} señales al mes`, pasa: ge(d.senalesMes, MIN_SENALES_MES), dice: `${d.senalesMes.toFixed(1)} al mes` },
     {
       nombre: `ningún par aporta más del ${MAX_POR_PAR * 100} %`,
-      pasa: d.maxPorPar <= MAX_POR_PAR + EPS,
-      dice: `el mayor aporta el ${(d.maxPorPar * 100).toFixed(0)} %`,
+      pasa: n(d.maxPorPar) && d.maxPorPar <= MAX_POR_PAR + EPS,
+      dice: n(d.maxPorPar)
+        ? `el mayor aporta el ${(d.maxPorPar * 100).toFixed(0)} %`
+        : 'no hay ganancia que repartir entre los pares: el total no gana',
     },
   ]
   return {
