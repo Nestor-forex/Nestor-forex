@@ -63,6 +63,21 @@ console.log('\n2. ⚠️ Un día de verdad extraordinario NO se borra')
   comprobar(`una mecha de 7 veces (por debajo de ${VECES_MEDIANA}) se queda`, r2.mapa.get(d2).l === 1.2434 - 0.07 && !r2.arreglos.length)
 }
 
+console.log('\n2b. ⚠️ Una apertura rota no sirve de «cuerpo»')
+{
+  // EUR/CHF del 2024-01-02: abre en 0,974 con los dos cierres en 0,93.
+  const m = serie(40, 0.93, 0.004)
+  const d = dia(m, 20)
+  m.set(d, { c: 0.93, h: 0.97885, l: 0.927, o: 0.97435 })
+  const { mapa, arreglos } = sanearVelas(m, 'EUR/CHF')
+  comprobar('el máximo se lleva a los cierres, no a la apertura rota', mapa.get(d).h === 0.93)
+  comprobar('la apertura rota se quita, no se inventa otra', !('o' in mapa.get(d)))
+  comprobar('y las dos cosas se cuentan', arreglos.some((a) => a.campo === 'o') && arreglos.some((a) => a.campo === 'h'))
+  comprobar('el registro dice que se quitó', /apertura 0\.97435 quitada/.test(describirArreglo(arreglos.find((a) => a.campo === 'o'))))
+  const bien = serie(40, 0.93, 0.004)
+  comprobar('una apertura normal se queda', sanearVelas(bien).mapa.get(dia(bien, 20)).o === 0.93)
+}
+
 console.log('\n3. Ante la duda, no tocar')
 {
   const m = serie(5)
