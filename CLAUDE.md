@@ -18578,3 +18578,15 @@ antes, medido en el banco y a la sombra hasta pasar el registro hacia adelante.
 gana con costes y en las dos mitades, aguanta 0,5 de swap, mide mejor que la
 app, ≥15 señales al mes, todas entre 1:1 y 1:3). Ningún número del banco lo
 aprueba.
+
+## Y en Intradía: la «opción 2» (2026-12-07)
+
+Néstor preguntó si esto se hacía también en Intradía. Medido antes en su
+registro real: allí el problema es menor (**42 de 171 señales del modo
+tendencia por debajo de 1:1, y 0 de 127 del modo rango**). Eligió medirlo con
+su propio listón y anotarlo en la sombra, **solo para el modo tendencia**. Va en
+el repo de Intradía (su `CLAUDE.md` tiene el detalle); aquí solo cambió
+`gemelos.mjs` (dos PRIMOS nuevos: el listón y la medición).
+
+⚠️ No es la misma función: en Intradía los obstáculos son el extremo de 20
+velas y los pivotes de sesión, y la medición cuesta 28 créditos (4 tandas de 7).
