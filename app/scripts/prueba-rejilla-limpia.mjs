@@ -350,6 +350,12 @@ const LIMPIA = [
   // El Ichimoku (2026-11-15): limpia por lo mismo que el FVG — su nube sale de
   // máximos y mínimos, y un sábado sin mercado los falsearía.
   'scripts/medir-ichimoku.mjs',
+  // El MACD (2026-12-07): limpia — sus medias contarían un sábado sin mercado
+  // como un día más y se moverían por un precio que no existió.
+  'scripts/medir-macd.mjs',
+  // El stop móvil (2026-12-07): limpia — mide las señales de la app tal como
+  // existen, y el stop se mueve con máximos y mínimos de días de mercado.
+  'scripts/medir-trailing.mjs',
 ]
 
 const llaman = readdirSync(new URL('./', import.meta.url))
