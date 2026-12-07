@@ -103,6 +103,26 @@ _⚠️ Las ventas siguen en pausa: la app no las propone y no hacen sonar el ce
 `
 }
 
+// ⚠️ LOS NIVELES RAZONABLES (2026-12-07). Las MISMAS entradas que la app con
+// el R/B siempre entre 1:1 y 1:3. Néstor: «las apps tienen que hablar pero sin
+// mentiras ni engaños». Van en su PROPIO bloque y marcados como experimento:
+// pueden repetir par y lado con los setups de arriba, y lo que cambia son los
+// niveles. La app los enseña en el tablero, así que el reporte también.
+const bloqueRazonables = (setupsRazonables) => {
+  if (!Array.isArray(setupsRazonables) || !setupsRazonables.length) return ''
+  const filas = setupsRazonables
+    .map(
+      (s) =>
+        `• *${s.name} ${s.lado}* — entrada ${s.entrada.split(' · ')[0]}, SL ${s.sl.split(' (')[0]}, TP ${s.tp} (R/B ${s.rr})`,
+    )
+    .join('\n')
+  return `\n*Regla en pruebas — niveles razonables (R/B entre 1:1 y 1:3):*
+${filas}
+
+_⚠️ Son las MISMAS entradas que la app, con el Stop-loss a 1,5 veces lo que el par se mueve en un día y el Take-profit en el nivel más cercano, siempre entre 1:1 y 1:3. Es un EXPERIMENTO: no son propuestas de la app y su registro real todavía no alcanza para creerle (hacen falta 150 operaciones). La decisión de operar es tuya._
+`
+}
+
 function formatoChat({
   fecha,
   monedas,
@@ -113,6 +133,7 @@ function formatoChat({
   setups,
   setupsReversion,
   setupsPausados,
+  setupsRazonables,
   corte,
   difMax,
   umbral,
@@ -147,7 +168,7 @@ ${li(vigilancia)}
 
 *Setups del top:*
 ${setups.length ? setups.map(niveles).join('\n') : '_Sin setups limpios hoy._'}${lineaUmbral({ difMax, umbral, haySenales })}${lineaBloqueados({ bloqueados, haySenales })}
-${bloquePausadas(setupsPausados)}${bloqueReversion(setupsReversion)}
+${bloquePausadas(setupsPausados)}${bloqueReversion(setupsReversion)}${bloqueRazonables(setupsRazonables)}
 _Riesgo: 1-2% del capital por operación. ${limitaciones}_`
 }
 

@@ -418,6 +418,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "妥当な水準：R/B 1:1〜1:3",
+    explica: "アプリと同じエントリーですが、水準が違います：Stop-loss は通貨ペアの普段の1日の値動き（ATR）の1.5倍、Take-profit は最も近いサポートまたはレジスタンスに置き、常に 1:1 から 1:3 の間です。水準が近ければ 1:1、遠ければ 1:3 にします。これでどの取引も、狙う利益より大きなリスクを取りません。",
+    ojo: "アプリのシグナルと同じ通貨ペアが出ることがあります：エントリーは同じで、水準だけが違います。これは実験です：リスクを管理しても勝てるとは限らないので、実際の取引で測定します。",
+  },
   bandas: {
     titulo: 'バンドタッチ（Bollinger）',
     explica:
@@ -1038,6 +1043,7 @@ export default {
       reversion: "反転（逆張りルール）",
       bollinger: "ボリンジャーバンドへの接触",
       ruptura: "構造のブレイク",
+      razonable: "妥当な水準（R/B 1:1〜1:3）",
     },
   },
   avisos: {
@@ -1238,6 +1244,7 @@ export default {
       reversion: "逆のルール（リバーサル）",
       bollinger: "バンドタッチ（Bollinger）",
       ruptura: "ストラクチャーブレイク",
+      razonable: "妥当な水準（R/B 1:1〜1:3）",
       pausadas: "停止中の売り",
     },
     ops: "件",
@@ -1248,6 +1255,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "妥当な水準",
+    razonableTitulo: "「妥当な水準」の履歴",
+    razonableIntro: "6つ目のルール：アプリと同じエントリーですが、Stop-loss は通貨ペアの1日の値動きの1.5倍、Take-profit は最も近い水準に置き、常に 1:1 から 1:3 の間です。これでどの取引も、狙う利益より大きなリスクを取りません。⚠️ 観察中で未検証です：リスクを管理しても勝てるとは限りません。推奨ではありません。",
+    esperanza: "リスク1あたり",
+    esperanzaNota: "「リスク1あたり」は勝率と損益の大きさをまとめた数字です：+0.10 はリスク1ドルあたり平均10セント勝ったこと、−0.10 は負けたことを意味します。ルールが本当に勝っているかを示すのはこれです。スプレッドとスワップは含みません。",
     bollingerTitulo: '「バンドタッチ」の記録',
     bollingerIntro:
       '5つ目のルール：価格がボリンジャーバンドを抜けたときに入り、戻りを狙います。⚠️ 観察中で未検証です。2点に注意してください。この版は検証結果を見た後に選ばれたもので、その検証では毎晩のスワップを含めると既に損失でした。推奨ではありません。',

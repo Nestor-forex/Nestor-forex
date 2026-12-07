@@ -422,6 +422,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "Niveaux raisonnables : R/B de 1:1 à 1:3",
+    explica: "Les mêmes entrées que l'app, mais avec d'autres niveaux : le Stop-loss à 1,5 fois ce que la paire bouge un jour normal (l'ATR) et le Take-profit au support ou à la résistance le plus proche, toujours entre 1:1 et 1:3. Si le niveau est plus près on met 1:1, et s'il est plus loin, 1:3. Ainsi aucune opération ne risque plus que ce qu'elle vise à gagner.",
+    ojo: "Elle peut répéter les mêmes paires que les signaux de l'app : l'entrée est la même et les niveaux changent. C'est une expérience : maîtriser le risque ne garantit pas de gagner, c'est pourquoi on la mesure avec des opérations réelles.",
+  },
   bandas: {
     titulo: 'Le contact de bande (Bollinger)',
     explica:
@@ -1043,6 +1048,7 @@ export default {
       reversion: "Retournement (règle contraire)",
       bollinger: "Toucher de bande de Bollinger",
       ruptura: "Cassure de structure",
+      razonable: "Niveaux raisonnables (R/B de 1:1 à 1:3)",
     },
   },
   avisos: {
@@ -1243,6 +1249,7 @@ export default {
       reversion: "La règle contraire (retour)",
       bollinger: "Toucher de bande (Bollinger)",
       ruptura: "Cassure de structure",
+      razonable: "Niveaux raisonnables (R/B de 1:1 à 1:3)",
       pausadas: "Les ventes en pause",
     },
     ops: "opérations",
@@ -1253,6 +1260,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "NIVEAUX RAISONNABLES",
+    razonableTitulo: "Historique des « niveaux raisonnables »",
+    razonableIntro: "La sixième règle : les MÊMES entrées que l'app, mais avec le Stop-loss à 1,5 fois ce que la paire bouge en une journée et le Take-profit au niveau le plus proche, toujours entre 1:1 et 1:3. Ainsi aucune opération ne risque plus que ce qu'elle vise à gagner. ⚠️ Elle est EN OBSERVATION et non validée : maîtriser le risque ne garantit pas de gagner. Ce n'est pas une recommandation.",
+    esperanza: "par 1 risqué",
+    esperanzaNota: "« Par 1 risqué » réunit le taux de réussite et la taille des gains et des pertes : +0,10 veut dire qu'en moyenne on a gagné 10 centimes par dollar risqué, et −0,10 qu'on les a perdus. C'est ce qui dit vraiment si une règle gagne. Sans spread ni swap.",
     bollingerTitulo: 'Historique du « contact de bande »',
     bollingerIntro:
       'La cinquième règle : elle entre quand le prix sort de sa bande de Bollinger et parie sur un retour. ⚠️ Elle est EN OBSERVATION et non validée, et deux points comptent : cette version a été choisie APRÈS avoir vu les résultats du test, et dans ce test elle perdait déjà en comptant le swap de chaque nuit. Ce n\'est pas une recommandation.',

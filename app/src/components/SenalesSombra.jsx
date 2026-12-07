@@ -205,6 +205,7 @@ const ETIQUETA = {
   caida: 'historial.esCaida',
   lss: 'historial.esRuptura',
   bollinger: 'historial.esBollinger',
+  razonable: 'historial.esRazonable',
 }
 
 const BLOQUE = {

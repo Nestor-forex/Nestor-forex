@@ -415,6 +415,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "合理水平：R/B 从 1:1 到 1:3",
+    explica: "与应用相同的入场点，但用不同的水平：Stop-loss 设在货币对平常一天波动的 1.5 倍处（ATR），Take-profit 设在最近的支撑或阻力位，始终在 1:1 到 1:3 之间。如果水平更近就设为 1:1，更远就设为 1:3。这样没有任何交易承担的风险超过它想赢得的。",
+    ojo: "它可能与应用的信号重复相同的货币对：入场点相同，只是水平不同。这是一项实验：控制风险并不保证盈利，所以要用真实交易来衡量。",
+  },
   bandas: {
     titulo: '触及布林带（Bollinger）',
     explica:
@@ -1034,6 +1039,7 @@ export default {
       reversion: "反转（逆向规则）",
       bollinger: "触及布林带",
       ruptura: "结构突破",
+      razonable: "合理水平（R/B 1:1 至 1:3）",
     },
   },
   avisos: {
@@ -1234,6 +1240,7 @@ export default {
       reversion: "反向规则（回归）",
       bollinger: "触及布林带（Bollinger）",
       ruptura: "结构突破",
+      razonable: "合理水平（R/B 1:1 至 1:3）",
       pausadas: "暂停的卖出",
     },
     ops: "笔",
@@ -1244,6 +1251,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "合理水平",
+    razonableTitulo: "「合理水平」的历史",
+    razonableIntro: "第六条规则：与应用相同的入场点，但 Stop-loss 设在货币对一天波动的 1.5 倍处，Take-profit 设在最近的水平，始终在 1:1 到 1:3 之间。这样没有任何交易承担的风险超过它想赢得的。⚠️ 它仍在观察中，未经验证：控制风险并不保证盈利。这不是建议。",
+    esperanza: "每承担 1 份风险",
+    esperanzaNota: "「每承担 1 份风险」把胜率和盈亏大小合在一起：+0.10 表示平均每承担 1 美元风险赚了 10 美分，−0.10 表示亏了这么多。这才真正说明一条规则是否赚钱。不含点差和隔夜利息。",
     bollingerTitulo: '「触及布林带」历史记录',
     bollingerIntro:
       '第五条规则：价格离开布林带时入场，押注其回归。⚠️ 它处于观察中且未经验证，有两点必须知道：这个版本是在看到回测结果之后才选定的，而在那次回测中，一旦计入每晚的隔夜利息它就已经亏损。这不是建议。',

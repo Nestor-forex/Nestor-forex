@@ -418,6 +418,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "합리적 수준: R/B 1:1~1:3",
+    explica: "앱과 같은 진입이지만 수준이 다릅니다: Stop-loss는 통화쌍의 평소 하루 움직임(ATR)의 1.5배, Take-profit은 가장 가까운 지지나 저항에 두며 항상 1:1에서 1:3 사이입니다. 수준이 더 가까우면 1:1, 더 멀면 1:3으로 둡니다. 그래서 어떤 거래도 얻으려는 것보다 더 큰 위험을 지지 않습니다.",
+    ojo: "앱의 신호와 같은 통화쌍이 나올 수 있습니다: 진입은 같고 수준만 바뀝니다. 이것은 실험입니다: 위험을 관리해도 이긴다는 보장이 없어서 실제 거래로 측정합니다.",
+  },
   bandas: {
     titulo: '밴드 터치 (Bollinger)',
     explica:
@@ -1038,6 +1043,7 @@ export default {
       reversion: "반전 (역방향 규칙)",
       bollinger: "볼린저 밴드 터치",
       ruptura: "구조 돌파",
+      razonable: "합리적 수준 (R/B 1:1~1:3)",
     },
   },
   avisos: {
@@ -1238,6 +1244,7 @@ export default {
       reversion: "반대 규칙(되돌림)",
       bollinger: "밴드 터치(Bollinger)",
       ruptura: "구조 돌파",
+      razonable: "합리적 수준 (R/B 1:1~1:3)",
       pausadas: "일시 중지된 매도",
     },
     ops: "건",
@@ -1248,6 +1255,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "합리적 수준",
+    razonableTitulo: "「합리적 수준」 기록",
+    razonableIntro: "여섯 번째 규칙: 앱과 같은 진입이지만 Stop-loss는 통화쌍의 하루 움직임의 1.5배, Take-profit은 가장 가까운 수준에 두며 항상 1:1에서 1:3 사이입니다. 그래서 어떤 거래도 얻으려는 것보다 더 큰 위험을 지지 않습니다. ⚠️ 관찰 중이며 검증되지 않았습니다: 위험을 관리해도 이긴다는 보장은 없습니다. 추천이 아닙니다.",
+    esperanza: "위험 1당",
+    esperanzaNota: "「위험 1당」은 적중률과 이익·손실의 크기를 함께 담은 숫자입니다: +0.10은 위험 1달러당 평균 10센트를 벌었다는 뜻이고, −0.10은 잃었다는 뜻입니다. 규칙이 정말 이기는지 알려 주는 것이 이것입니다. 스프레드와 스왑은 제외입니다.",
     bollingerTitulo: '「밴드 터치」 기록',
     bollingerIntro:
       '다섯 번째 규칙: 가격이 볼린저 밴드를 벗어날 때 진입해 복귀에 베팅합니다. ⚠️ 관찰 중이며 검증되지 않았고, 두 가지를 알아야 합니다. 이 버전은 백테스트 결과를 본 뒤에 선택됐고, 그 백테스트에서 매일 밤의 스왑을 계산하면 이미 손실이었습니다. 추천이 아닙니다.',

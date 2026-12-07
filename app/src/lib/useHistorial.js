@@ -182,6 +182,9 @@ export function unir(senales, resultados) {
   // de una señal de la app en la misma lista. Que el cajón funcionara es lo
   // que lo volvió invisible.
   const filasBollinger = senales.filter((s) => s.tipo === 'bollinger').map(conResultado).sort(masNuevaPrimero)
+  // Y la sexta (2026-12-07): los niveles razonables. Sin esta línea caerían en
+  // `filasOtras` y saldrían en la lista SIN etiqueta — el descuido de Bollinger.
+  const filasRazonable = senales.filter((s) => s.tipo === 'razonable').map(conResultado).sort(masNuevaPrimero)
 
   // ⚠️⚠️ EL CAJÓN DE LO QUE NADIE HA INVENTADO TODAVÍA, y es la pieza que
   // faltaba las TRES veces que este fallo mordió.
@@ -201,7 +204,7 @@ export function unir(senales, resultados) {
   // propósito no se lista: puesta entre las demás se leería como una
   // recomendación que la app nunca hizo. Lo mismo las señales viejas sin
   // `tipo`. Aquí solo cae lo que de verdad no conoce nadie.
-  const CONOCIDOS = new Set(['tendencia', 'reversion', 'caida', 'lss', 'bollinger'])
+  const CONOCIDOS = new Set(['tendencia', 'reversion', 'caida', 'lss', 'bollinger', 'razonable'])
   const filasOtras = senales
     .filter((s) => s.sombra && s.tipo && !CONOCIDOS.has(s.tipo))
     .map(conResultado)
@@ -213,6 +216,7 @@ export function unir(senales, resultados) {
     ...filasCaida,
     ...filasRuptura,
     ...filasBollinger,
+    ...filasRazonable,
     ...filasOtras,
   ].sort(masNuevaPrimero)
 
@@ -222,6 +226,7 @@ export function unir(senales, resultados) {
     filasCaida,
     filasRuptura,
     filasBollinger,
+    filasRazonable,
     filasOtras,
     filasTodas,
     resumen: resumir(resultados),

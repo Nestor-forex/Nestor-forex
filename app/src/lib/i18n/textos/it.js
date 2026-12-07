@@ -418,6 +418,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "Livelli ragionevoli: R/B da 1:1 a 1:3",
+    explica: "Gli stessi ingressi dell'app, ma con altri livelli: lo Stop-loss a 1,5 volte quanto si muove la coppia in un giorno normale (l'ATR) e il Take-profit al supporto o alla resistenza più vicini, sempre tra 1:1 e 1:3. Se il livello è più vicino si mette 1:1, se è più lontano 1:3. Così nessuna operazione rischia più di quanto punta a guadagnare.",
+    ojo: "Può ripetere le stesse coppie dei segnali dell'app: l'ingresso è lo stesso e cambiano i livelli. È un esperimento: curare il rischio non garantisce di vincere, ed è per questo che si misura con operazioni reali.",
+  },
   bandas: {
     titulo: 'Il tocco di banda (Bollinger)',
     explica:
@@ -1039,6 +1044,7 @@ export default {
       reversion: "Inversione (regola contraria)",
       bollinger: "Tocco della banda di Bollinger",
       ruptura: "Rottura di struttura",
+      razonable: "Livelli ragionevoli (R/B da 1:1 a 1:3)",
     },
   },
   avisos: {
@@ -1239,6 +1245,7 @@ export default {
       reversion: "La regola contraria (inversione)",
       bollinger: "Tocco di banda (Bollinger)",
       ruptura: "Rottura di struttura",
+      razonable: "Livelli ragionevoli (R/B da 1:1 a 1:3)",
       pausadas: "Le vendite in pausa",
     },
     ops: "operazioni",
@@ -1249,6 +1256,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "LIVELLI RAGIONEVOLI",
+    razonableTitulo: "Storico dei «livelli ragionevoli»",
+    razonableIntro: "La sesta regola: gli STESSI ingressi dell'app, ma con lo Stop-loss a 1,5 volte quanto si muove la coppia in un giorno e il Take-profit al livello più vicino, sempre tra 1:1 e 1:3. Così nessuna operazione rischia più di quanto punta a guadagnare. ⚠️ È IN OSSERVAZIONE e non convalidata: curare il rischio non garantisce di vincere. Non è una raccomandazione.",
+    esperanza: "per ogni 1 rischiato",
+    esperanzaNota: "«Per ogni 1 rischiato» unisce la percentuale di successo e la dimensione di guadagni e perdite: +0,10 vuol dire che in media si sono guadagnati 10 centesimi per ogni dollaro rischiato, e −0,10 che si sono persi. È ciò che dice davvero se una regola vince. Senza spread né swap.",
     bollingerTitulo: 'Storico del «tocco di banda»',
     bollingerIntro:
       'La quinta regola: entra quando il prezzo esce dalla sua banda di Bollinger e scommette sul ritorno. ⚠️ È IN OSSERVAZIONE e non validata, e due cose contano: questa versione è stata scelta DOPO aver visto i risultati del test, e in quel test perdeva già contando lo swap di ogni notte. Non è una raccomandazione.',

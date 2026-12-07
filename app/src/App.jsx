@@ -211,7 +211,7 @@ export default function App() {
   // niveles distintos: el fallo de siempre. Con el `tipo` dentro no hay dos
   // claves iguales.
   const detalle = detalleId
-    ? [...mercado.setups, ...mercado.setupsReversion, ...mercado.setupsBollinger, ...(mercado.setupsPausados ?? [])].find(
+    ? [...mercado.setups, ...mercado.setupsReversion, ...mercado.setupsBollinger, ...(mercado.setupsRazonables ?? []), ...(mercado.setupsPausados ?? [])].find(
         (s) => claveSetup(s) === detalleId,
       )
     : null
@@ -478,6 +478,7 @@ export default function App() {
             setupsReversion={vista.setupsReversion}
             setupsPausados={vista.setupsPausados}
             setupsBollinger={vista.setupsBollinger}
+            setupsRazonables={vista.setupsRazonables}
             correlaciones={vista.correlaciones}
             compresionPares={vista.compresionPares}
             riesgoSenales={vista.riesgoSenales}

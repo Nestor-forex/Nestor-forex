@@ -184,6 +184,9 @@ export function useMarketData({ thr = 0.5, topN = 3 } = {}) {
     // — el 2026-10-20 sacó GBP/USD VENTA y GBP/JPY VENTA mientras la app
     // proponía las dos en COMPRA. Mezclarlas sería ilegible.
     setupsBollinger: vista?.setupsBollinger ?? [],
+    // Los niveles razonables (2026-12-07): las mismas entradas que la app con el
+    // R/B entre 1:1 y 1:3, en su propia sección del tablero. Es un experimento.
+    setupsRazonables: vista?.setupsRazonables ?? [],
     // ⚠️ ESTAS DOS FALTABAN, y por eso sus tarjetas NO SE VEÍAN en la app
     // publicada (encontrado el 2026-10-07). `derivarVista` las calculaba,
     // `App.jsx` las pasaba y `TableroCompleto` las recibía con `= []` por

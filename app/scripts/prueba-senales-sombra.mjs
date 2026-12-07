@@ -35,7 +35,7 @@ const senal = (x) => ({ id: `${x.par}|${x.lado}|${x.tipo}`, vistoEl: `${x.cierre
 console.log('\n1. La lista de reglas va A MANO, y «tendencia» NO está')
 {
   ok(Object.isFrozen(REGLAS_SOMBRA), 'está congelada: no se le añade nada en caliente')
-  for (const r of ['reversion', 'caida', 'lss', 'bollinger']) {
+  for (const r of ['reversion', 'caida', 'lss', 'bollinger', 'razonable']) {
     ok(REGLAS_SOMBRA.includes(r), `incluye \`${r}\``)
   }
   // ⚠️ Una señal de sombra con tipo 'tendencia' es una VENTA PAUSADA — una
@@ -84,7 +84,7 @@ console.log('\n4. ⚠️ Una regla sin señales SIGUE SALIENDO')
   // Esconderla dejaría en pantalla solo lo que parece estar pasando algo, que
   // es cómo se fabrica un espejismo. Misma decisión que los grupos con n = 0
   // de `Diagnostico`.
-  ok(g.filter((x) => !x.senales.length).length === 3, 'las otras tres también salen, vacías')
+  ok(g.filter((x) => !x.senales.length).length === REGLAS_SOMBRA.length - 1, `las otras ${REGLAS_SOMBRA.length - 1} también salen, vacías`)
 }
 
 console.log('\n5. Sin NADA anotado, la tarjeta entera no se pinta')
@@ -200,6 +200,11 @@ console.log('\n9. ⚠️ Bollinger está en la lista del Historial, con su etiqu
 
   const tab = readFileSync(new URL('../src/components/HistorialTab.jsx', import.meta.url), 'utf8')
   ok(/f\.tipo === 'bollinger' && <Etiqueta>/.test(tab), 'cada fila de Bollinger lleva su etiqueta en la lista')
+  // Y la sexta (2026-12-07), por el mismo motivo: sin esto caería en el cajón
+  // y saldría SIN etiqueta, igual que una señal de la app.
+  ok(/filasRazonable/.test(hist), '`unir()` tiene su propia lista de los niveles razonables')
+  ok(/CONOCIDOS = new Set\(\[[^\]]*'razonable'/.test(hist), '…y está entre los tipos CONOCIDOS')
+  ok(/f\.tipo === 'razonable' && <Etiqueta>/.test(tab), 'cada fila de los niveles razonables lleva su etiqueta')
   // Y la tarjeta nueva está montada: sin esto se habría escrito entera sin que
   // nadie la viera, que es el fallo de `Correlacion` del 2026-10-07.
   ok(/<SenalesSombra senales=\{senales\}/.test(tab), 'la tarjeta está montada y recibe las señales')

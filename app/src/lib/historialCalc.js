@@ -234,6 +234,11 @@ export function resumir(resultados) {
   // dentro: esa variante se eligió DESPUÉS de ver los resultados, así que su
   // veredicto sale solo del registro hacia adelante.
   const deBollinger = todasJuzgadas.filter((r) => r.tipo === 'bollinger')
+  // ⚠️ Y DESDE EL 2026-12-07 SON SEIS. Los «niveles razonables»: las MISMAS
+  // entradas que la app con el R/B siempre entre 1:1 y 1:3 (`tipo:
+  // 'razonable'`). Lo pidió Néstor para que la app hable sin arriesgar más de lo
+  // que busca ganar. Listón en `scripts/lib/preregistro-niveles-razonables.mjs`.
+  const deRazonable = todasJuzgadas.filter((r) => r.tipo === 'razonable')
 
   // ⚠️⚠️ «COMPRAR LA CAÍDA» SE PARTE EN DOS, Y NO ES UN CAPRICHO (2026-10-12).
   //
@@ -275,7 +280,7 @@ export function resumir(resultados) {
   // Éste es el ÚNICO cubo que se define por descarte, y a propósito: su trabajo
   // es precisamente recoger lo que nadie enumeró. Todos los demás se definen
   // por lo que SON.
-  const CONOCIDOS = new Set(['reversion', 'caida', 'lss', 'bollinger'])
+  const CONOCIDOS = new Set(['reversion', 'caida', 'lss', 'bollinger', 'razonable'])
   const otros = todasJuzgadas.filter((r) => r.tipo && !CONOCIDOS.has(r.tipo) && r.tipo !== 'tendencia')
 
   // Lo mismo, en unidades de riesgo, para poder comparar reglas entre sí. Se
@@ -287,6 +292,7 @@ export function resumir(resultados) {
     caida: { total: deCaida.length, porRiesgo: porRiesgoDe(deCaida) },
     reversion: { total: deReversion.length, porRiesgo: porRiesgoDe(deReversion) },
     bollinger: { total: deBollinger.length, porRiesgo: porRiesgoDe(deBollinger) },
+    razonable: { total: deRazonable.length, porRiesgo: porRiesgoDe(deRazonable) },
     ruptura: { total: deRuptura.length, porRiesgo: porRiesgoDe(deRuptura) },
     // Las ventas de la app que se anotan sin proponerse. Van en la comparación
     // para que nadie pueda decir que se dejó fuera algo que iba mejor.
@@ -303,6 +309,7 @@ export function resumir(resultados) {
     caidaVieja: cuenta(deCaidaVieja),
     ruptura: cuenta(deRuptura),
     bollinger: cuenta(deBollinger),
+    razonable: cuenta(deRazonable),
     otros: cuenta(otros),
     ventasPausadas: cuenta(ventasPausadas),
     // Se mantiene el cubo junto para no romper a quien ya lo lee, pero lo

@@ -46,6 +46,7 @@ function Chip({ children, color }) {
 const ETIQUETA_REGLA = {
   reversion: 'historial.esReversion',
   bollinger: 'historial.esBollinger',
+  razonable: 'historial.esRazonable',
 }
 
 function SetupCard({ s, t, onVerSetup }) {
@@ -159,7 +160,7 @@ function RazonList({ items, emptyText }) {
   )
 }
 
-export default function TableroCompleto({ onVolver, onVerSetup, filtro = null, loading, error, stale, guardadoEl, monedas, pares, compras, ventas, vigilancia, setups, setupsReversion = [], setupsPausados = [], setupsBollinger = [], correlaciones = [], riesgoSenales = [], compresionPares = [], corte, fp = null, mt5Hora = null, generadoEl, horasViejo, costePorAntiguedad }) {
+export default function TableroCompleto({ onVolver, onVerSetup, filtro = null, loading, error, stale, guardadoEl, monedas, pares, compras, ventas, vigilancia, setups, setupsReversion = [], setupsPausados = [], setupsBollinger = [], setupsRazonables = [], correlaciones = [], riesgoSenales = [], compresionPares = [], corte, fp = null, mt5Hora = null, generadoEl, horasViejo, costePorAntiguedad }) {
   const { t, locale } = useIdioma()
   // Cómo le va de verdad a la regla de reversión, contado en vivo. Ver el
   // porqué en `useResumenReal`: este número estuvo escrito a mano y se quedó
@@ -499,6 +500,38 @@ export default function TableroCompleto({ onVolver, onVerSetup, filtro = null, l
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {setupsBollinger.map((s) => (
+                <SetupCard key={s.name + s.lado} s={s} t={t} onVerSetup={onVerSetup} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ⚠️ LOS NIVELES RAZONABLES, LA SEXTA REGLA EN PRUEBAS (2026-12-07).
+            Lo pidió Néstor: las señales de la app casi siempre arriesgan más
+            de lo que buscan ganar, y «las apps tienen que hablar pero sin
+            mentiras ni engaños». Son las MISMAS entradas que la app con el R/B
+            siempre entre 1:1 y 1:3, así que pueden repetir par y lado con la
+            sección de arriba: la diferencia son los niveles, y el texto lo dice.
+
+            ⚠️ Como con Bollinger, ningún número del banco escrito a mano: lo
+            real lo cuenta `AvisoSombra` leyendo el historial en vivo. */}
+        {!loading && !error && setupsRazonables.length > 0 && (
+          <section style={{ marginTop: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <h2 className="section-title" style={{ margin: 0 }}>{t('razonable.titulo')}</h2>
+              <Chip color="var(--amber)">{t('reversion.marca')}</Chip>
+            </div>
+            <p style={{ margin: '10px 0 0', fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              {t('razonable.explica')}
+            </p>
+            <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--amber)', lineHeight: 1.6 }}>
+              {t('razonable.ojo')}
+            </p>
+            <div style={{ margin: '12px 0 14px' }}>
+              <AvisoSombra ops={real.resumen?.razonable?.total ?? null} />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {setupsRazonables.map((s) => (
                 <SetupCard key={s.name + s.lado} s={s} t={t} onVerSetup={onVerSetup} />
               ))}
             </div>

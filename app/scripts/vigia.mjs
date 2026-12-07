@@ -219,6 +219,10 @@ const todosLosSetups = [
   // reversión y «comprar la caída», y hay una comprobación que exige que el
   // vigía lea las cuatro listas.
   ...vista.setupsBollinger,
+  // La sexta, desde el 2026-12-07: las mismas entradas que la app con el R/B
+  // siempre entre 1:1 y 1:3. Misma advertencia: sin esta línea su historial
+  // deja de crecer sin dar ningún error.
+  ...vista.setupsRazonables,
   ...setupsRuptura,
 ]
 
@@ -297,6 +301,9 @@ for (const { id, s } of nuevas) {
       // igual y no hay que reescribir nada. Su ausencia en una línea de
       // `caida` es justo lo que la marca como de la geometría vieja.
       ...(usaVaraSimetrica(s.tipo) ? { vara: 'simetrica' } : {}),
+      // Los niveles razonables dicen también con qué vara se anotaron, por la
+      // misma razón: si un día cambian, las de antes no se promedian sin querer.
+      ...(s.tipo === 'razonable' ? { vara: 'razonable' } : {}),
       // Solo va cuando es verdad: así las líneas ya escritas del historial se
       // siguen leyendo igual (sin el campo = no es de sombra) y no hay que
       // reescribir nada.

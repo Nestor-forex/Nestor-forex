@@ -422,6 +422,11 @@ export default {
   // propósito: en este proyecto hay dos casos escritos de un número a mano que
   // se quedó viejo enseñando una pérdida como ganancia. Las cifras reales las
   // cuenta `AvisoSombra` leyendo el historial en vivo.
+  razonable: {
+    titulo: "Níveis razoáveis: R/B de 1:1 a 1:3",
+    explica: "As mesmas entradas do app, mas com outros níveis: o Stop-loss a 1,5 vez o que o par se move em um dia normal (o ATR) e o Take-profit no suporte ou na resistência mais próximos, sempre entre 1:1 e 1:3. Se o nível estiver mais perto, fica 1:1; se estiver mais longe, 1:3. Assim nenhuma operação arrisca mais do que busca ganhar.",
+    ojo: "Pode repetir os mesmos pares dos sinais do app: a entrada é a mesma e os níveis mudam. É um experimento: cuidar do risco não garante ganhar, e por isso é medido com operações reais.",
+  },
   bandas: {
     titulo: 'O toque de banda (Bollinger)',
     explica:
@@ -1043,6 +1048,7 @@ export default {
       reversion: "Reversão (regra contrária)",
       bollinger: "Toque da banda de Bollinger",
       ruptura: "Ruptura de estrutura",
+      razonable: "Níveis razoáveis (R/B de 1:1 a 1:3)",
     },
   },
   avisos: {
@@ -1243,6 +1249,7 @@ export default {
       reversion: "A regra contrária (reversão)",
       bollinger: "Toque de banda (Bollinger)",
       ruptura: "Rompimento de estrutura",
+      razonable: "Níveis razoáveis (R/B de 1:1 a 1:3)",
       pausadas: "As vendas em pausa",
     },
     ops: "operações",
@@ -1253,6 +1260,11 @@ export default {
   },
   historial: {
     esBollinger: 'BOLLINGER',
+    esRazonable: "NÍVEIS RAZOÁVEIS",
+    razonableTitulo: "Histórico de «níveis razoáveis»",
+    razonableIntro: "A sexta regra: as MESMAS entradas do app, mas com o Stop-loss a 1,5 vez o que o par se move em um dia e o Take-profit no nível mais próximo, sempre entre 1:1 e 1:3. Assim nenhuma operação arrisca mais do que busca ganhar. ⚠️ Está EM OBSERVAÇÃO e sem validar: cuidar do risco não garante ganhar. Não é uma recomendação.",
+    esperanza: "por cada 1 arriscado",
+    esperanzaNota: "«Por cada 1 arriscado» junta o acerto e o tamanho do que se ganha e se perde: +0,10 quer dizer que em média se ganharam 10 centavos por dólar arriscado, e −0,10 que se perderam. É o que realmente diz se uma regra ganha. Sem spread nem swap.",
     bollingerTitulo: 'Histórico do «toque de banda»',
     bollingerIntro:
       'A quinta regra: entra quando o preço sai da sua banda de Bollinger e aposta no retorno. ⚠️ Está EM OBSERVAÇÃO e sem validar, e há duas coisas a saber: esta versão foi escolhida DEPOIS de ver os resultados do teste, e nesse teste já perdia ao contar o swap de cada noite. Não é uma recomendação.',

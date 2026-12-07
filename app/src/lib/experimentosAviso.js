@@ -18,6 +18,7 @@ export const OPCIONES = [
   { clave: 'reversion', etiqueta: 'avisosExp.op.reversion' },
   { clave: 'bollinger', etiqueta: 'avisosExp.op.bollinger' },
   { clave: 'ruptura', etiqueta: 'avisosExp.op.ruptura' },
+  { clave: 'razonable', etiqueta: 'avisosExp.op.razonable' },
 ]
 
 // Lo que vale mientras alguien no ha tocado ningún interruptor.
@@ -35,7 +36,7 @@ export const defectoPara = (esAdmin) => (esAdmin ? DEFECTO_ADMIN : DEFECTO_MIEMB
 // aquí sonarían dos veces.
 export const DE_LA_APP = new Set(['app'])
 
-const POR_TIPO = { reversion: 'reversion', caida: 'caida', bollinger: 'bollinger', lss: 'ruptura' }
+const POR_TIPO = { reversion: 'reversion', caida: 'caida', bollinger: 'bollinger', lss: 'ruptura', razonable: 'razonable' }
 
 /** A qué interruptor pertenece una señal del vigía, o null si a ninguno. */
 export function claveDeSenal(s) {
