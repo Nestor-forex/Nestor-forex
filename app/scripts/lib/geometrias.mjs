@@ -39,6 +39,8 @@
 //
 // Cada geometría recibe los datos crudos del par y devuelve { sl, tp }.
 
+import { nivelesRazonablesDe } from '../../src/lib/marketCalc.js'
+
 // Cuánto se mueve un día normal. Todas las cotas se miden en esto y no en
 // pips: 20 pips son mucho en EUR/CHF y poco en GBP/JPY, y una cota en pips
 // trataría igual a los dos.
@@ -110,6 +112,18 @@ export function estructuraAcotada(c, compra, { minATR = 1, maxATR = 2.5, veces =
   }
 }
 
+// Los «niveles razonables» (2026-12-07): stop a 1,5 ATR y objetivo en el nivel
+// de estructura más cercano si cae entre 1 y 3 veces el riesgo (si no, 1:1 o
+// 1:3). ⚠️ NO es una copia: llama a la MISMA función que usa la app para anotar
+// el experimento, así el banco mide exactamente lo que el vigía anota.
+// `res`/`sup` del crudo son el máximo y el mínimo de 20 días.
+export function razonable(c, compra) {
+  return nivelesRazonablesDe(
+    { precio: c.precio, atr: c.atrAbs, hi10: c.hi10, lo10: c.lo10, hi20: c.res, lo20: c.sup },
+    compra
+  )
+}
+
 // Las que compara el banco de pruebas.
 //
 // El "cuántas veces el riesgo" es la decisión de fondo y por eso hay tres: un
@@ -123,4 +137,6 @@ export const GEOMETRIAS = [
   ['C. Estructura acotada 1-2,5 ATR → 1,5×', (c, compra) => estructuraAcotada(c, compra, { veces: 1.5 })],
   ['D. Estructura acotada 1-2,5 ATR → 2×', (c, compra) => estructuraAcotada(c, compra)],
   ['E. Estructura acotada 1-2,5 ATR → 3×', (c, compra) => estructuraAcotada(c, compra, { veces: 3 })],
+  // Añadida el 2026-12-07: la que anota el experimento de los niveles razonables.
+  ['R. Niveles razonables (R/B 1:1 a 1:3)', razonable],
 ]

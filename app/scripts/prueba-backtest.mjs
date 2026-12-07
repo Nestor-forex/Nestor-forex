@@ -10,7 +10,7 @@
 // Lo que de verdad importa aquí es la comprobación 2: que no mire el futuro.
 
 import { generarSenales } from './lib/backtest-nucleo.mjs'
-import { GEOMETRIAS, actual, atrFijo, estructuraAcotada, simetrica } from './lib/geometrias.mjs'
+import { GEOMETRIAS, actual, atrFijo, estructuraAcotada, razonable, simetrica } from './lib/geometrias.mjs'
 import { resolver } from './lib/resolver.mjs'
 import { computarBarrido } from '../src/lib/marketCalc.js'
 
@@ -228,6 +228,10 @@ console.log('\n6. Las geometrías cumplen lo que prometen')
   // buscando la explicación donde no está.
   for (const [nombre, geo] of GEOMETRIAS) {
     if (geo === actual) continue // la de hoy usa hi10/lo10, no es simétrica por diseño
+    // Los niveles razonables apuntan al nivel de estructura MÁS CERCANO, que aquí
+    // no está a la misma distancia arriba que abajo. Su espejo se comprueba en
+    // `prueba-niveles-razonables.mjs` con una estructura simétrica.
+    if (geo === razonable) continue
     const espejo = { ...enTendencia, hi10: 1.26, lo10: 1.14 }
     const compra = geo(espejo, true)
     const venta = geo(espejo, false)

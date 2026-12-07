@@ -1,0 +1,41 @@
+name: ¿De dónde parten los niveles razonables?
+
+# Las mismas entradas que la app, con el Stop-loss a 1,5 ATR y el Take-profit
+# en el nivel más cercano entre 1:1 y 1:3 (ver `nivelesRazonablesDe` en
+# app/src/lib/marketCalc.js), sobre ~5 años de velas diarias reales.
+#
+# NO decide nada: el veredicto de esta regla sale de su registro hacia adelante
+# (app/scripts/lib/preregistro-niveles-razonables.mjs). Solo lectura: no escribe
+# nada en ninguna parte. Gasta 14 créditos de Twelve Data. Solo a mano.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Lo que no necesita internet va primero: si algo está roto, mejor
+      # saberlo antes de gastar los créditos del día.
+      - name: Comprobar que no falta ningún import
+        working-directory: app
+        run: npm install --silent && npm run lint
+      - name: Comprobar los niveles razonables
+        working-directory: app
+        run: node scripts/prueba-niveles-razonables.mjs
+      - name: Comprobar el motor del banco de pruebas
+        working-directory: app
+        run: node scripts/prueba-backtest.mjs
+      - name: Medir
+        working-directory: app
+        env:
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+        run: node scripts/medir-niveles.mjs
