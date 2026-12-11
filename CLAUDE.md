@@ -18616,3 +18616,41 @@ quiere decir que se gane». La voz se generó otra vez (el id cambia con el text
 📌 Ese día GitHub Actions tuvo un incidente: una corrida de la voz se quedó
 «queued» horas y no se dejaba cancelar («not queued yet»). La segunda, lanzada
 cuando volvió, tardó un minuto.
+
+---
+
+# Todo lo que está en pruebas, en un solo sitio: Historial → «Experimentos» (2026-12-11). En las dos apps
+
+Néstor: «para mí es un poco confuso ver todos los experimentos… que todo lo que
+es experimentos se encuentre en un solo lugar». **No cambia ninguna señal ni
+cómo se anota o se mide nada**: solo dónde se ve.
+
+```
+src/components/SelectorHistorial.jsx  «Señales de la app» | «Experimentos»   GEMELO
+src/components/EnlaceExperimentos.jsx la tarjeta-enlace del Barrido          GEMELO
+src/lib/historialEstilos.js           BLOQUE_EXPERIMENTO y TEXTO             GEMELO
+src/components/ExperimentosTab.jsx    la pantalla de los experimentos        PRIMO
+src/components/HistorialPiezas.jsx    Resumen, Fila, Aviso… (sacadas del Historial)  PRIMO
+src/components/SetupCard.jsx          sacada del tablero, para usarla en los dos      PRIMO
+```
+
+- `tab === 'experimentos'` es una pestaña sin botón propio en la barra de
+  abajo: el botón Historial se marca activo en las dos (`BottomNav`, gemelo).
+- **«Experimentos»** junta, con el aviso de que nada es una señal ANTES de
+  cualquier número: cómo va cada regla (ReglaDestacada y los bloques con
+  `AvisoSombra`), lo que señalan hoy (reversión, Bollinger, niveles
+  razonables — sacados del tablero), Lo que mide positivo, las ventas en pausa
+  con sus tarjetas, las señales que dieron, Opiniones de la IA, el agente de
+  IA, la lista de sus filas y los **interruptores de avisos de experimentos**
+  (`AvisosExperimentos`, que antes estaban en el Barrido).
+- **Historial** se queda solo con las señales de la app.
+- El **Barrido** lleva la tarjeta-enlace y el **tablero completo** una tarjeta
+  con «Ver Experimentos»; de las ventas en pausa solo queda una línea con
+  cuántas hay.
+- Las claves de pantalla son `experimentos.*` (13 idiomas): `exp.*` ya existía
+  para exportar.
+- `prueba-sombra.mjs` bloque 11 (en las dos apps) falla si un experimento
+  vuelve al tablero, al Barrido o al Historial de la app.
+- Curso: m0-1, m0-2, m11-2, h-asistente y h-razonables apuntan a «Historial →
+  Experimentos», y sus videos se regrabaron en las dos apps con voz
+  (`irAExperimentos` en `banco.mjs`).

@@ -29,6 +29,14 @@ que veas cómo evolucionan, no para copiarlas. Cada experimento necesita llegar 
 La app **no está conectada a tu bróker**: nunca abre, cierra ni bloquea nada.
 Las operaciones las abres tú, en tu plataforma.
 
+**Dónde está todo lo que está en pruebas (desde el 2026-12-11):** en la pestaña
+**Historial**, arriba hay dos botones: **«Señales de la app»** y
+**«Experimentos»**. En «Experimentos» está **todo** lo que la app anota en
+pruebas, junto: cómo va cada regla, lo que señalan hoy, las ventas en pausa,
+las señales que dieron, las opiniones de la IA, el agente de IA y los
+interruptores para recibir sus avisos. El **Barrido** y el tablero completo se
+quedan con la información de la app, y llevan un enlace que te lleva allí.
+
 **En qué app está cada herramienta:**
 
 | Herramienta | Swing | Intradía |
@@ -508,14 +516,16 @@ la decisión es tuya*.
 
 ## 9 · Lo que señalaron las reglas en pruebas
 
-**Dónde:** pestaña **Historial**, tarjeta plegable.
+**Dónde:** pestaña **Historial** → botón **«Experimentos»** de arriba, tarjeta
+plegable.
 
 **Para qué sirve:** acompañar los experimentos desde dentro. Además de cuánto
 aciertan, ves **las señales que dieron**: qué par, hacia dónde, con qué
 Stop-loss, Take-profit y relación riesgo/beneficio, y la fecha en que salieron.
 Cada una lleva la etiqueta de su regla y si el swap juega a favor o en contra.
 
-**Paso a paso:** abre **Historial**, toca **VER** en la tarjeta y lee la lista.
+**Paso a paso:** abre **Historial**, toca **«Experimentos»** arriba, toca **VER**
+en la tarjeta y lee la lista.
 Más arriba, en los porcentajes de cada regla, verás cuántas operaciones reales
 lleva de las 150 que hacen falta y cuánto puede moverse ese número por
 casualidad.
@@ -528,7 +538,8 @@ para que no parezca que falta.
 
 ## 10 · Lo que mide positivo (solo Swing)
 
-**Dónde:** pestaña **Barrido** → **Ver tablero completo →**, al final.
+**Dónde:** pestaña **Historial** → **«Experimentos»** (hasta el 2026-12-11
+estaba al final del tablero completo).
 
 **Para qué sirve:** enseñar lo único que ha pasado un listón completo en el
 banco de pruebas —la app de Swing **solo con los pares que llevan dólar**—, con
@@ -543,8 +554,9 @@ sus 14 pares.
 
 ## 11 · Ventas en pausa, a la vista (solo Swing)
 
-**Dónde:** en el tablero completo, dentro de **«Mejores para vender»**, y en el
-reporte diario.
+**Dónde:** pestaña **Historial** → **«Experimentos»**, sección **«Ventas en
+pausa»**, y en el reporte diario. En el tablero completo, dentro de «Mejores
+para vender», solo queda una línea que dice cuántas hay y dónde verlas.
 
 **Para qué sirve:** las señales de venta de la app están **en pausa** desde
 agosto de 2026 porque medían peor. Antes, si un par pasaba el umbral para
@@ -860,7 +872,7 @@ de qué página sale cada cosa y te deja los enlaces.
 sola y se resuelve con precios reales (Stop-loss y Take-profit a 1,5 ATR, 1:1).
 Las que da CON internet se cuentan aparte de las que da SIN internet, para que
 se puedan comparar. El resultado de todas, sin decir de quién es cada una, está
-en el Historial: tarjeta «Opiniones de la IA (Asistente Nestor)», con su
+en Historial → «Experimentos»: tarjeta «Opiniones de la IA (Asistente Nestor)», con su
 acierto, su ± y cuántas le faltan para llegar a 150. Para no perder hace falta
 más del 50 %.
 
