@@ -405,9 +405,9 @@ export default {
     marca: 'EXPERIMENTO',
     titulo: 'A regra contrária',
     explica:
-      'Estes sinais fazem o OPOSTO dos de cima: compram a moeda que caiu, não a que sobe. É a única regra que mediu positivo neste projeto. Aparecem à parte, de propósito, para nunca se confundirem com os sinais normais.',
+      'Estes sinais fazem o OPOSTO dos da app: compram a moeda que caiu, não a que sobe. É a única regra que mediu positivo neste projeto. Aparecem à parte, de propósito, para nunca se confundirem com os sinais normais.',
     ojoContrario:
-      'Por isso o mesmo par pode aparecer aqui como BUY e acima como SELL. Não é um erro: é exatamente o que significa «contrária».',
+      'Por isso o mesmo par pode aparecer aqui como BUY e nos sinais da app como SELL. Não é um erro: é exatamente o que significa «contrária».',
     enBanco: 'No banco de provas (5 anos)',
     enReal: 'Em operações reais até hoje',
     aviso:
@@ -432,7 +432,7 @@ export default {
     explica:
       'Estes sinais NÃO olham a força das moedas: olham se o preço saiu da sua banda normal. Compram quando sai por baixo e vendem quando sai por cima. No banco de provas mediu um pouco a favor contando só o spread, e CONTRA contando o swap de cada noite — ou seja, nem a sua própria prova a aprova. Está aqui para poderes acompanhá-la, não para a operar.',
     ojoContrario:
-      'Pode assinalar os MESMOS pares que os sinais de cima e com a direção ao contrário. Não é um erro: não olha para o mesmo. Se vês um par repetido com o lado contrário, são duas regras diferentes a opinar.',
+      'Pode assinalar os MESMOS pares que os sinais da app e com a direção ao contrário. Não é um erro: não olha para o mesmo. Se vês um par repetido com o lado contrário, são duas regras diferentes a opinar.',
   },
 
   setup: {
@@ -1202,7 +1202,7 @@ export default {
     desc: "Em que grupo de pares cada regra mediu bem, e quais de hoje caem lá",
     paraQue: "Para ver se um sinal de hoje cai no grupo de pares onde a sua regra mediu bem ou no que mediu mal. NÃO diz qual operar e não desliga nenhum: o app continua a propor os seus 14 pares como antes.",
     avance: ({ n }) => `${n} sinais no grupo bom`,
-    aviso: "ISTO NÃO É O QUE O APP PROPÕE NEM UM SINAL NOVO: são os mesmos sinais de cima, agrupados de outra forma. E o corte foi encontrado OLHANDO os resultados, sobre os mesmos dias, portanto nenhum registo para a frente o confirmou ainda. Nada foi ligado nem desligado.",
+    aviso: "ISTO NÃO É O QUE O APP PROPÕE NEM UM SINAL NOVO: são os mesmos sinais de hoje —os da app e os das regras em teste— agrupados de outra forma. E o corte foi encontrado OLHANDO os resultados, sobre os mesmos dias, portanto nenhum registo para a frente o confirmou ainda. Nada foi ligado nem desligado.",
     montonDolar: "só em pares com dólar",
     montonCruces: "só em cruzados (os que não levam dólar)",
     pasa: "PASSOU O CRITÉRIO",
@@ -1286,7 +1286,7 @@ export default {
     reversionIntro:
       'As mesmas contas, mas da regra que compra o que caiu. Ficam à parte de propósito: são experimentos diferentes e juntá-los não responde a nenhuma das perguntas.',
     titulo: 'Histórico de sinais',
-    intro: 'O que a app propôs e o que aconteceu depois. As experiências estão mais abaixo, cada uma com a sua própria conta.',
+    intro: "O que a app propôs e o que aconteceu depois. O que está em teste fica à parte, em “Experiências”.",
     appTitulo: 'Os sinais da app',
     pie: 'Os pips saem do objetivo e do stop que a app colocou: NÃO incluem o spread nem o swap, por isso numa conta real o resultado é algo pior. Se no mesmo dia se tocar o stop e o objetivo conta como perdida, porque a vela diária não diz qual aconteceu primeiro. O dia em que o sinal aparece não conta: a entrada é ao seu fecho.',
     cargando: 'Carregando o histórico…',
@@ -1780,5 +1780,25 @@ export default {
     diaNinguna: "Decidiu não abrir nenhuma operação.",
     diaConOps: ({ n }) => `Operações abertas: ${n}`,
     pie: "«Dias sem operar» são os dias em que a IA decidiu ficar de fora: também contam. «Dias não válidos» são os dias em que a resposta não cumpriu as regras. O resumo da IA aparece como foi escrito, em espanhol.",
+  },
+  // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
+  experimentos: {
+    titulo: "Experiências",
+    selApp: "Sinais da app",
+    selExperimentos: "Experiências",
+    intro: "Tudo o que está em teste, num só lugar: as regras que a app anota sem as propor, o que sinalizam hoje, as opiniões da IA e os avisos que recebes.",
+    aviso: ({ liston }) => `Nada do que vês aqui é um sinal para copiar. São experiências: a app anota-as todos os dias e resolve-as com preços reais para saber se funcionam. Cada uma precisa de chegar a ${liston} operações reais antes de o seu número significar algo.`,
+    resultadosTitulo: "Como vai cada regra",
+    hoyTitulo: "O que sinalizam hoje",
+    hoyIntro: "Os sinais de hoje de cada regra em teste, com os seus níveis. Podem repetir um par da app na direção contrária: são regras diferentes.",
+    hoyVacio: "Hoje nenhuma regra em teste tem sinal.",
+    pausadasTitulo: "Vendas em pausa acima do limiar",
+    listaTitulo: "Todos os seus sinais, por data",
+    enlaceTitulo: "Experiências",
+    enlaceTablero: "Os sinais das regras em teste estão agora juntos em Histórico → Experiências, com os seus resultados e avisos.",
+    verExperimentos: "Ver as experiências →",
+    pausadasEnExperimentos: ({ n }) => `Vendas em pausa que passaram hoje o limiar: ${n}. Os seus níveis estão em Histórico → Experiências.`,
+    enlaceBarrido: "As experiências —os seus resultados, o que sinalizam hoje e os seus avisos no telemóvel— estão juntas em Histórico → Experiências.",
+    ver: "Ver",
   },
 }

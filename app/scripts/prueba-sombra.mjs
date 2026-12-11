@@ -103,7 +103,8 @@ console.log('\n7. ⚠️ NINGUNA regla de la sombra se enseña sin su aviso')
 // puede aparecer en positivo sin el aviso al lado. Si se añadiera sin él, no
 // fallaría nada: se vería un porcentaje bonito y nadie se enteraría.
 {
-  const PANTALLA = readFileSync(fileURLToPath(new URL('../src/components/HistorialTab.jsx', import.meta.url)), 'utf8')
+  // Desde el 2026-12-07 los bloques de cada regla viven en «Experimentos».
+  const PANTALLA = readFileSync(fileURLToPath(new URL('../src/components/ExperimentosTab.jsx', import.meta.url)), 'utf8')
 
   comprobar('la pantalla importa `AvisoSombra`', /import AvisoSombra from '\.\/AvisoSombra'/.test(PANTALLA))
 
@@ -248,6 +249,46 @@ console.log('\n10. ⚠️⚠️ «Qué es esta app»: el listón se LEE y no se 
 
   const barrido = readFileSync(fileURLToPath(new URL('../src/components/BarridoTab.jsx', import.meta.url)), 'utf8')
   comprobar('está enchufada en la pestaña Barrido', /<QueEsEstaApp\s*\/>/.test(barrido))
+}
+
+console.log('\n11 · TODO lo que está en pruebas vive en «Experimentos» (2026-12-07)')
+// Néstor: «para mí es un poco confuso ver todos los experimentos». Se juntaron
+// en Historial → Experimentos y el tablero se quedó con lo que la app propone.
+// Esto vigila que no vuelva a repartirse: un experimento al lado de una señal
+// de la app se lee como una señal más, y no fallaría nada.
+{
+  const leerC = (n) => readFileSync(fileURLToPath(new URL(`../src/components/${n}`, import.meta.url)), 'utf8')
+  const sinComentarios = (x) => x.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^\s*\/\/.*$/gm, '')
+  const tablero = sinComentarios(leerC('TableroCompleto.jsx'))
+  for (const cosa of ['setupsReversion', 'setupsBollinger', 'setupsRazonables', '<MidePositivo', '<AvisoSombra']) {
+    comprobar(`el tablero ya no pinta ${cosa}`, !tablero.includes(cosa))
+  }
+  comprobar('el tablero lleva el enlace a Experimentos', /onIrExperimentos/.test(tablero))
+
+  const hist = sinComentarios(leerC('HistorialTab.jsx'))
+  for (const cosa of ['<AvisoSombra', '<ReglaDestacada', '<OpinionesIA', '<AgenteIA', '<SenalesSombra']) {
+    comprobar(`«Señales de la app» ya no pinta ${cosa}`, !hist.includes(cosa))
+  }
+  comprobar('«Señales de la app» lista solo las de la app (`filas`)', /filas\.map\(/.test(hist) && !/filasTodas/.test(hist))
+
+  const exp = leerC('ExperimentosTab.jsx')
+  const iAviso = exp.indexOf("t('experimentos.aviso'")
+  comprobar('⚠️ en Experimentos el aviso va ANTES de cualquier número', iAviso > 0 && iAviso < exp.indexOf('<ReglaDestacada') && iAviso < exp.indexOf('<Resumen'))
+  comprobar('el aviso lee el listón (no lo escribe)', /t\('experimentos\.aviso', \{ liston: OPS_PARA_CREER \}\)/.test(exp))
+  for (const cosa of ['<ReglaDestacada', '<SenalesSombra', '<OpinionesIA', '<AgenteIA', '<MidePositivo', 'setupsPausados.map', '{avisos}']) {
+    comprobar(`Experimentos pinta ${cosa}`, exp.includes(cosa))
+  }
+
+  const app = readFileSync(fileURLToPath(new URL('../src/App.jsx', import.meta.url)), 'utf8')
+  const iBarrido = app.indexOf("{tab === 'barrido' && (")
+  const finBarrido = app.indexOf("{tab === 'diario' && (")
+  const barrido = app.slice(iBarrido, finBarrido)
+  comprobar('el Barrido ya no monta los avisos de los experimentos', iBarrido > 0 && !barrido.includes('<AvisosExperimentos'))
+  comprobar('…y lleva el enlace para llegar a ellos', barrido.includes('<EnlaceExperimentos'))
+  comprobar('la pestaña de Experimentos existe y recibe los avisos', /tab === 'experimentos' && \(\s*<ExperimentosTab[\s\S]{0,1200}avisos=\{<AvisosExperimentos/.test(app))
+  comprobar('el Historial recibe con qué cambiar de vista', /<HistorialTab onTab=\{setTab\} \/>/.test(app))
+  const nav = leerC('BottomNav.jsx')
+  comprobar('la barra de abajo marca «Historial» también en Experimentos', /it\.tab === 'historial' && tab === 'experimentos'/.test(nav))
 }
 
 console.log(fallos === 0 ? '\n✓ todo bien.\n' : `\n✗ ${fallos} comprobación(es) fallaron.\n`)

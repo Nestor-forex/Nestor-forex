@@ -401,9 +401,9 @@ export default {
     marca: 'DENEY',
     titulo: 'Ters kural',
     explica:
-      'Bu sinyaller yukarıdakilerin TAM TERSİNİ yapar: yükseleni değil, düşen para birimini alır. Bu projede pozitif ölçülen tek kuraldır. Normal sinyallerle asla karıştırılmasın diye bilerek ayrı gösteriliyor.',
+      'Bu sinyaller uygulamanın sinyallerinin TAM TERSİNİ yapar: yükseleni değil, düşen para birimini alır. Bu projede pozitif ölçülen tek kuraldır. Normal sinyallerle asla karıştırılmasın diye bilerek ayrı gösteriliyor.',
     ojoContrario:
-      'Bu yüzden aynı parite burada BUY, yukarıda SELL görünebilir. Hata değil: «ters» tam olarak bu demek.',
+      'Bu yüzden aynı parite burada BUY, uygulamanın sinyallerinde SELL görünebilir. Hata değil: «ters» tam olarak bu demek.',
     enBanco: 'Test tezgâhında (5 yıl)',
     enReal: 'Bugüne kadarki gerçek işlemlerde',
     aviso:
@@ -428,7 +428,7 @@ export default {
     explica:
       'Bu sinyaller para birimlerinin gücüne BAKMAZ: fiyatın normal bandının dışına çıkıp çıkmadığına bakar. Aşağı taşarsa alır, yukarı taşarsa satar. Test tezgâhında yalnızca spread sayıldığında hafif lehte, her gecenin swap’ı sayıldığında ALEYHTE ölçtü — yani kendi testi bile onu onaylamıyor. Burada takip edebilmen için var, işlem açmak için değil.',
     ojoContrario:
-      'Yukarıdaki sinyallerle AYNI pariteleri, yönü ters olacak şekilde gösterebilir. Bu bir hata değil: aynı şeye bakmıyor. Aynı paritenin ters yönle tekrar çıkması, iki ayrı kuralın farklı düşündüğü anlamına gelir.',
+      'Uygulamanın sinyalleriyle AYNI pariteleri, yönü ters olacak şekilde gösterebilir. Bu bir hata değil: aynı şeye bakmıyor. Aynı paritenin ters yönle tekrar çıkması, iki ayrı kuralın farklı düşündüğü anlamına gelir.',
   },
 
   setup: {
@@ -1198,7 +1198,7 @@ export default {
     desc: "Her kuralın hangi parite grubunda iyi ölçtüğü ve bugünkülerden hangilerinin oraya düştüğü",
     paraQue: "Bugünkü bir sinyalin, kuralının iyi ölçtüğü parite grubuna mı yoksa kötü ölçtüğü gruba mı düştüğünü görmek için. Hangisinin işleme alınacağını SÖYLEMEZ ve hiçbirini kapatmaz: uygulama 14 paritesini eskisi gibi önermeye devam ediyor.",
     avance: ({ n }) => `İyi grupta ${n} sinyal`,
-    aviso: "BU, UYGULAMANIN ÖNERDİĞİ ŞEY DEĞİL VE YENİ BİR SİNYAL DE DEĞİL: yukarıdaki aynı sinyaller, başka biçimde gruplanmış. Ayrıca bu ayrım sonuçlara BAKTIKTAN sonra, aynı günler üzerinde bulundu; yani ileriye dönük hiçbir kayıt onu henüz doğrulamadı. Hiçbir şey açılmadı ya da kapatılmadı.",
+    aviso: "BU, UYGULAMANIN ÖNERDİĞİ ŞEY DEĞİL VE YENİ BİR SİNYAL DE DEĞİL: bugünün aynı sinyalleri —uygulamanınkiler ve test edilen kurallarınkiler— başka biçimde gruplanmış. Ayrıca bu ayrım sonuçlara BAKTIKTAN sonra, aynı günler üzerinde bulundu; yani ileriye dönük hiçbir kayıt onu henüz doğrulamadı. Hiçbir şey açılmadı ya da kapatılmadı.",
     montonDolar: "yalnızca dolarlı paritelerde",
     montonCruces: "yalnızca çaprazlarda (dolarsız olanlar)",
     pasa: "ÇUBUĞU GEÇTİ",
@@ -1282,7 +1282,7 @@ export default {
     reversionIntro:
       'Aynı hesap, ama düşeni alan kural için. Bilerek ayrı tutuluyor: bunlar farklı deneyler ve birleştirmek soruların hiçbirini yanıtlamaz.',
     titulo: 'Sinyal geçmişi',
-    intro: 'Uygulamanın önerdiği ve sonrasında olanlar. Deneyler daha aşağıda, her biri kendi hesabıyla.',
+    intro: "Uygulamanın önerdiği ve sonrasında olanlar. Test edilenler ayrı, “Deneyler” bölümünde.",
     appTitulo: 'Uygulamanın sinyalleri',
     pie: 'Pip’ler uygulamanın koyduğu hedef ve stoptan çıkar: spread ve swap DAHİL DEĞİLDİR, dolayısıyla gerçek bir hesapta sonuç bir miktar daha kötüdür. Aynı gün hem stop hem hedef görülürse kayıp sayılır, çünkü günlük mum hangisinin önce olduğunu söylemez. Sinyalin çıktığı gün sayılmaz: giriş o günün kapanışındadır.',
     cargando: 'Geçmiş yükleniyor…',
@@ -1776,5 +1776,25 @@ export default {
     diaNinguna: "Hiç işlem açmamaya karar verdi.",
     diaConOps: ({ n }) => `Açtığı işlemler: ${n}`,
     pie: "«İşlemsiz günler», yapay zekânın dışarıda kalmayı seçtiği günlerdir: onlar da sayılır. «Geçersiz günler», cevabının kurallara uymadığı günlerdir. Yapay zekânın özeti olduğu gibi, İspanyolca gösterilir.",
+  },
+  // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
+  experimentos: {
+    titulo: "Deneyler",
+    selApp: "Uygulamanın sinyalleri",
+    selExperimentos: "Deneyler",
+    intro: "Test edilen her şey tek yerde: uygulamanın önermeden kaydettiği kurallar, bugünkü sinyalleri, yapay zekânın görüşleri ve hangi bildirimleri aldığın.",
+    aviso: ({ liston }) => `Burada gördüğün hiçbir şey kopyalanacak bir sinyal değil. Bunlar deneyler: uygulama onları her gün kaydeder ve işe yarayıp yaramadığını anlamak için gerçek fiyatlarla sonuçlandırır. Her birinin sayısının bir anlam taşıması için ${liston} gerçek işleme ulaşması gerekir.`,
+    resultadosTitulo: "Her kural nasıl gidiyor",
+    hoyTitulo: "Bugünkü sinyalleri",
+    hoyIntro: "Test edilen her kuralın bugünkü sinyalleri ve seviyeleri. Uygulamanın bir paritesini ters yönde verebilirler: farklı kurallardır.",
+    hoyVacio: "Bugün test edilen hiçbir kuralın sinyali yok.",
+    pausadasTitulo: "Eşiği geçen duraklatılmış satışlar",
+    listaTitulo: "Tüm sinyalleri, tarihe göre",
+    enlaceTitulo: "Deneyler",
+    enlaceTablero: "Test edilen kuralların sinyalleri artık sonuçları ve bildirimleriyle birlikte Geçmiş → Deneyler bölümünde.",
+    verExperimentos: "Deneyleri gör →",
+    pausadasEnExperimentos: ({ n }) => `Bugün eşiği geçen duraklatılmış satışlar: ${n}. Seviyeleri Geçmiş → Deneyler bölümünde.`,
+    enlaceBarrido: "Deneyler —sonuçları, bugünkü sinyalleri ve telefon bildirimleri— Geçmiş → Deneyler bölümünde bir arada.",
+    ver: "Gör",
   },
 }

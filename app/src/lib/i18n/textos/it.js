@@ -401,9 +401,9 @@ export default {
     marca: 'ESPERIMENTO',
     titulo: 'La regola contraria',
     explica:
-      "Questi segnali fanno l'OPPOSTO di quelli sopra: comprano la valuta che è scesa, non quella che sale. È l'unica regola che ha misurato positivo in questo progetto. Sono mostrati a parte, di proposito, per non confonderli mai con i segnali normali.",
+      "Questi segnali fanno l'OPPOSTO di quelli dell'app: comprano la valuta che è scesa, non quella che sale. È l'unica regola che ha misurato positivo in questo progetto. Sono mostrati a parte, di proposito, per non confonderli mai con i segnali normali.",
     ojoContrario:
-      'Per questo la stessa coppia può comparire qui come BUY e sopra come SELL. Non è un errore: è esattamente ciò che significa «contraria».',
+      'Per questo la stessa coppia può comparire qui come BUY e nei segnali dell’app come SELL. Non è un errore: è esattamente ciò che significa «contraria».',
     enBanco: 'Nel banco di prova (5 anni)',
     enReal: 'In operazioni reali finora',
     aviso:
@@ -421,14 +421,14 @@ export default {
   razonable: {
     titulo: "Livelli ragionevoli: R/B da 1:1 a 1:3",
     explica: "Gli stessi ingressi dell'app, ma con altri livelli: lo Stop-loss a 1,5 volte quanto si muove la coppia in un giorno normale (l'ATR) e il Take-profit al supporto o alla resistenza più vicini, sempre tra 1:1 e 1:3. Se il livello è più vicino si mette 1:1, se è più lontano 1:3. Così nessuna operazione rischia più di quanto punta a guadagnare.",
-    ojo: "Può ripetere le stesse coppie dei segnali dell'app: l'ingresso è lo stesso e cambiano i livelli. È un esperimento: curare il rischio non garantisce di vincere, ed è per questo che si misura con operazioni reali.",
+    ojo: "Può ripetere le stesse coppie dei segnali dell’app: l'ingresso è lo stesso e cambiano i livelli. È un esperimento: curare il rischio non garantisce di vincere, ed è per questo che si misura con operazioni reali.",
   },
   bandas: {
     titulo: 'Il tocco di banda (Bollinger)',
     explica:
       'Questi segnali NON guardano la forza delle valute: guardano se il prezzo è uscito dalla sua banda normale. Comprano quando esce in basso e vendono quando esce in alto. Al banco di prova ha misurato un po’ a favore contando solo lo spread, e CONTRO contando lo swap di ogni notte — quindi nemmeno la sua stessa prova la approva. È qui per poterla seguire, non per operarla.',
     ojoContrario:
-      'Può segnalare le STESSE coppie dei segnali sopra e con la direzione rovesciata. Non è un errore: non guarda la stessa cosa. Una coppia ripetuta con il lato opposto sono due regole diverse che non concordano.',
+      'Può segnalare le STESSE coppie dei segnali dell’app e con la direzione rovesciata. Non è un errore: non guarda la stessa cosa. Una coppia ripetuta con il lato opposto sono due regole diverse che non concordano.',
   },
 
   setup: {
@@ -1198,7 +1198,7 @@ export default {
     desc: "In quale gruppo di coppie ogni regola ha misurato bene, e quali di oggi ci cadono",
     paraQue: "Per vedere se un segnale di oggi cade nel gruppo di coppie dove la sua regola ha misurato bene o in quello dove ha misurato male. NON dice quale operare e non ne spegne nessuno: l’app continua a proporre le sue 14 coppie come prima.",
     avance: ({ n }) => `${n} segnali nel gruppo buono`,
-    aviso: "QUESTO NON È QUELLO CHE PROPONE L’APP NÉ UN SEGNALE NUOVO: sono gli stessi segnali di sopra, raggruppati in altro modo. E il taglio è stato trovato GUARDANDO i risultati, sugli stessi giorni, quindi nessun registro in avanti lo ha ancora confermato. Non si è acceso né spento niente.",
+    aviso: "QUESTO NON È QUELLO CHE PROPONE L’APP NÉ UN SEGNALE NUOVO: sono gli stessi segnali di oggi —quelli dell’app e quelli delle regole in prova— raggruppati in altro modo. E il taglio è stato trovato GUARDANDO i risultati, sugli stessi giorni, quindi nessun registro in avanti lo ha ancora confermato. Non si è acceso né spento niente.",
     montonDolar: "solo in coppie con dollaro",
     montonCruces: "solo nei cross (quelli senza dollaro)",
     pasa: "HA SUPERATO L’ASTA",
@@ -1282,7 +1282,7 @@ export default {
     reversionIntro:
       'Gli stessi conti, ma della regola che compra ciò che è sceso. Vanno a parte di proposito: sono esperimenti diversi e unirli non risponde a nessuna delle domande.',
     titulo: 'Storico dei segnali',
-    intro: "Ciò che l'app ha proposto e cosa è successo dopo. Gli esperimenti sono più in basso, ognuno con il proprio conto.",
+    intro: "Ciò che l'app ha proposto e cosa è successo dopo. Ciò che è in prova sta a parte, in «Esperimenti».",
     appTitulo: "I segnali dell'app",
     pie: 'I pip derivano dall’obiettivo e dallo stop impostati dall’app: NON includono spread né swap, quindi su un conto reale il risultato è un po’ peggiore. Se nello stesso giorno vengono toccati stop e obiettivo conta come persa, perché la candela giornaliera non dice quale sia arrivato prima. Il giorno in cui appare il segnale non conta: l’ingresso è alla sua chiusura.',
     cargando: 'Caricamento dello storico…',
@@ -1776,5 +1776,25 @@ export default {
     diaNinguna: "Ha deciso di non aprire nessuna operazione.",
     diaConOps: ({ n }) => `Operazioni aperte: ${n}`,
     pie: "I «giorni senza operare» sono i giorni in cui l'IA ha scelto di restare fuori: contano anche loro. I «giorni non validi» sono quelli in cui la sua risposta non rispettava le regole. Il riassunto dell'IA è riportato così com'è, in spagnolo.",
+  },
+  // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
+  experimentos: {
+    titulo: "Esperimenti",
+    selApp: "Segnali dell'app",
+    selExperimentos: "Esperimenti",
+    intro: "Tutto ciò che è in prova, in un solo posto: le regole che l'app annota senza proporle, cosa segnalano oggi, le opinioni dell'IA e quali avvisi ricevi.",
+    aviso: ({ liston }) => `Niente di ciò che vedi qui è un segnale da copiare. Sono esperimenti: l'app li annota ogni giorno e li risolve con prezzi reali per sapere se funzionano. Ognuno deve arrivare a ${liston} operazioni reali prima che il suo numero significhi qualcosa.`,
+    resultadosTitulo: "Come va ogni regola",
+    hoyTitulo: "Cosa segnalano oggi",
+    hoyIntro: "I segnali di oggi di ogni regola in prova, con i loro livelli. Possono ripetere una coppia dell'app nella direzione opposta: sono regole diverse.",
+    hoyVacio: "Oggi nessuna regola in prova ha un segnale.",
+    pausadasTitulo: "Vendite in pausa oltre la soglia",
+    listaTitulo: "Tutti i loro segnali, per data",
+    enlaceTitulo: "Esperimenti",
+    enlaceTablero: "I segnali delle regole in prova ora sono insieme in Storico → Esperimenti, con i loro risultati e avvisi.",
+    verExperimentos: "Vedi gli esperimenti →",
+    pausadasEnExperimentos: ({ n }) => `Vendite in pausa che hanno superato oggi la soglia: ${n}. I loro livelli sono in Storico → Esperimenti.`,
+    enlaceBarrido: "Gli esperimenti —i loro risultati, cosa segnalano oggi e i loro avvisi sul telefono— sono insieme in Storico → Esperimenti.",
+    ver: "Vedi",
   },
 }

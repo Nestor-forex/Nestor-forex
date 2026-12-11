@@ -405,9 +405,9 @@ export default {
     marca: 'EXPERIMENT',
     titulo: 'The opposite rule',
     explica:
-      'These signals do the OPPOSITE of the ones above: they buy the currency that fell, not the one that is rising. It is the only rule that has measured positive in this project. They are shown separately, on purpose, so they are never confused with the normal signals.',
+      'These signals do the OPPOSITE of the app signals: they buy the currency that fell, not the one that is rising. It is the only rule that has measured positive in this project. They are shown separately, on purpose, so they are never confused with the normal signals.',
     ojoContrario:
-      'That is why the same pair can show up here as BUY and above as SELL. It is not an error: it is exactly what «opposite» means.',
+      'That is why the same pair can show up here as BUY and in the app signals as SELL. It is not an error: it is exactly what «opposite» means.',
     enBanco: 'In the test bench (5 years)',
     enReal: 'In real trades so far',
     aviso:
@@ -432,7 +432,7 @@ export default {
     explica:
       'These signals do NOT look at currency strength: they look at whether price left its normal band. They buy when it breaks out below and sell when it breaks out above. On the test bench it measured slightly in favour counting spread only, and AGAINST once the nightly swap is counted — so not even its own test approves it. It is here so you can follow it, not to trade it.',
     ojoContrario:
-      'It can flag the SAME pairs as the signals above, with the direction reversed. That is not a bug: it is not looking at the same thing. A repeated pair with the opposite side means two different rules disagreeing.',
+      'It can flag the SAME pairs as the app signals, with the direction reversed. That is not a bug: it is not looking at the same thing. A repeated pair with the opposite side means two different rules disagreeing.',
   },
 
   setup: {
@@ -1202,7 +1202,7 @@ export default {
     desc: "Which group of pairs each rule has measured well in, and which of today fall there",
     paraQue: "To see whether today's signal falls in the group of pairs where its rule has measured well or in the one where it measured badly. It does NOT say which to trade and it turns none off: the app still proposes its 14 pairs just as before.",
     avance: ({ n }) => `${n} signals in the good group`,
-    aviso: "THIS IS NOT WHAT THE APP PROPOSES, NOR A NEW SIGNAL: they are the same signals from above, grouped differently. And the split was found by LOOKING at the results, over the same days, so no forward record has confirmed it yet. Nothing has been turned on or off.",
+    aviso: "THIS IS NOT WHAT THE APP PROPOSES, NOR A NEW SIGNAL: they are the same signals of today —the app’s and those of the rules under test— grouped differently. And the split was found by LOOKING at the results, over the same days, so no forward record has confirmed it yet. Nothing has been turned on or off.",
     montonDolar: "only in dollar pairs",
     montonCruces: "only in crosses (the ones without the dollar)",
     pasa: "PASSED THE BAR",
@@ -1286,7 +1286,7 @@ export default {
     reversionIntro:
       'The same tally, but for the rule that buys what fell. Kept separate on purpose: these are different experiments, and merging them answers none of the questions.',
     titulo: 'Signal history',
-    intro: 'What the app proposed and what happened next. The experiments are further down, each with its own count.',
+    intro: "What the app proposed and what happened next. What is under test is kept apart, in “Experiments”.",
     appTitulo: "The app's signals",
     pie: 'The pips come from the target and stop the app set: they do NOT include spread or swap, so in a real account the result is somewhat worse. If stop and target are both hit on the same day it counts as a loss, because the daily candle does not say which came first. The day the signal appears does not count: entry is at its close.',
     cargando: 'Loading history…',
@@ -1780,5 +1780,25 @@ export default {
     diaNinguna: "It decided not to open any trade.",
     diaConOps: ({ n }) => `Trades it opened: ${n}`,
     pie: "\"Days without trading\" are the days the AI chose to stay out: they count too. \"Invalid days\" are the days its answer did not follow the rules. The AI's summary is shown as written, in Spanish.",
+  },
+  // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
+  experimentos: {
+    titulo: "Experiments",
+    selApp: "App signals",
+    selExperimentos: "Experiments",
+    intro: "Everything under test, in one place: the rules the app logs without proposing them, what they signal today, the AI opinions and which alerts you get.",
+    aviso: ({ liston }) => `Nothing you see here is a signal to copy. These are experiments: the app logs them every day and resolves them with real prices to find out whether they work. Each one needs ${liston} real trades before its number means anything.`,
+    resultadosTitulo: "How each rule is doing",
+    hoyTitulo: "What they signal today",
+    hoyIntro: "Today's signals from each rule under test, with their levels. They can repeat a pair from the app in the opposite direction: they are different rules.",
+    hoyVacio: "No rule under test has a signal today.",
+    pausadasTitulo: "Paused sells that passed the threshold",
+    listaTitulo: "All their signals, by date",
+    enlaceTitulo: "Experiments",
+    enlaceTablero: "The signals of the rules under test are now together in History → Experiments, with their results and alerts.",
+    verExperimentos: "See the experiments →",
+    pausadasEnExperimentos: ({ n }) => `Paused sells that passed the threshold today: ${n}. Their levels are in History → Experiments.`,
+    enlaceBarrido: "The experiments —their results, what they signal today and their phone alerts— are together in History → Experiments.",
+    ver: "See",
   },
 }

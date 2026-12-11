@@ -198,7 +198,10 @@ console.log('\n9. ⚠️ Bollinger está en la lista del Historial, con su etiqu
   ok(/filasBollinger/.test(hist), '`unir()` tiene su propia lista de Bollinger')
   ok(/CONOCIDOS = new Set\(\[[^\]]*'bollinger'/.test(hist), '…y está entre los tipos CONOCIDOS, para no caer en el cajón')
 
-  const tab = readFileSync(new URL('../src/components/HistorialTab.jsx', import.meta.url), 'utf8')
+  // Desde el 2026-12-07 la fila vive en `HistorialPiezas.jsx` (la comparten las
+  // dos vistas del Historial) y la tarjeta en «Experimentos».
+  const tab = readFileSync(new URL('../src/components/HistorialPiezas.jsx', import.meta.url), 'utf8')
+  const expTab = readFileSync(new URL('../src/components/ExperimentosTab.jsx', import.meta.url), 'utf8')
   ok(/f\.tipo === 'bollinger' && <Etiqueta>/.test(tab), 'cada fila de Bollinger lleva su etiqueta en la lista')
   // Y la sexta (2026-12-07), por el mismo motivo: sin esto caería en el cajón
   // y saldría SIN etiqueta, igual que una señal de la app.
@@ -207,7 +210,7 @@ console.log('\n9. ⚠️ Bollinger está en la lista del Historial, con su etiqu
   ok(/f\.tipo === 'razonable' && <Etiqueta>/.test(tab), 'cada fila de los niveles razonables lleva su etiqueta')
   // Y la tarjeta nueva está montada: sin esto se habría escrito entera sin que
   // nadie la viera, que es el fallo de `Correlacion` del 2026-10-07.
-  ok(/<SenalesSombra senales=\{senales\}/.test(tab), 'la tarjeta está montada y recibe las señales')
+  ok(/<SenalesSombra senales=\{senales\}/.test(expTab), 'la tarjeta está montada y recibe las señales')
 }
 
 console.log('')

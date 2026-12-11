@@ -405,9 +405,9 @@ export default {
     marca: 'EXPERIMENT',
     titulo: 'Die umgekehrte Regel',
     explica:
-      'Diese Signale tun das GEGENTEIL der obigen: Sie kaufen die Währung, die gefallen ist, nicht die steigende. Es ist die einzige Regel, die in diesem Projekt positiv gemessen wurde. Sie werden bewusst getrennt angezeigt, damit sie nie mit den normalen Signalen verwechselt werden.',
+      'Diese Signale tun das GEGENTEIL der Signale der App: Sie kaufen die Währung, die gefallen ist, nicht die steigende. Es ist die einzige Regel, die in diesem Projekt positiv gemessen wurde. Sie werden bewusst getrennt angezeigt, damit sie nie mit den normalen Signalen verwechselt werden.',
     ojoContrario:
-      'Deshalb kann dasselbe Paar hier als BUY und oben als SELL erscheinen. Das ist kein Fehler, sondern genau das, was «umgekehrt» bedeutet.',
+      'Deshalb kann dasselbe Paar hier als BUY und bei den Signalen der App als SELL erscheinen. Das ist kein Fehler, sondern genau das, was «umgekehrt» bedeutet.',
     enBanco: 'Im Testlauf (5 Jahre)',
     enReal: 'In echten Trades bis heute',
     aviso:
@@ -432,7 +432,7 @@ export default {
     explica:
       'Diese Signale schauen NICHT auf die Währungsstärke, sondern darauf, ob der Preis sein normales Band verlassen hat. Sie kaufen beim Ausbruch nach unten und verkaufen beim Ausbruch nach oben. Im Prüfstand lag sie leicht im Plus, wenn nur der Spread zählt, und im MINUS, sobald der Swap jeder Nacht mitzählt — nicht einmal der eigene Test billigt sie also. Sie steht hier, damit du sie verfolgen kannst, nicht um sie zu handeln.',
     ojoContrario:
-      'Sie kann DIESELBEN Paare wie die Signale oben nennen, mit umgekehrter Richtung. Das ist kein Fehler: sie schaut auf etwas anderes. Ein Paar, das mit der Gegenseite auftaucht, sind zwei verschiedene Regeln, die sich widersprechen.',
+      'Sie kann DIESELBEN Paare wie die Signale der App nennen, mit umgekehrter Richtung. Das ist kein Fehler: sie schaut auf etwas anderes. Ein Paar, das mit der Gegenseite auftaucht, sind zwei verschiedene Regeln, die sich widersprechen.',
   },
 
   setup: {
@@ -1202,7 +1202,7 @@ export default {
     desc: "In welcher Paargruppe jede Regel gut gemessen hat und welche von heute dort landen",
     paraQue: "Um zu sehen, ob ein Signal von heute in die Paargruppe fällt, in der seine Regel gut gemessen hat, oder in die mit schlechtem Ergebnis. Es sagt NICHT, welches zu handeln ist, und schaltet keines ab: die App schlägt weiterhin ihre 14 Paare vor.",
     avance: ({ n }) => `${n} Signale in der guten Gruppe`,
-    aviso: "DAS IST NICHT, WAS DIE APP VORSCHLÄGT, UND KEIN NEUES SIGNAL: es sind dieselben Signale von oben, nur anders gruppiert. Und die Aufteilung wurde durch ANSEHEN der Ergebnisse gefunden, über dieselben Tage, also hat sie noch keine Aufzeichnung nach vorn bestätigt. Es wurde nichts ein- oder ausgeschaltet.",
+    aviso: "DAS IST NICHT, WAS DIE APP VORSCHLÄGT, UND KEIN NEUES SIGNAL: es sind dieselben Signale von heute —die der App und die der getesteten Regeln— nur anders gruppiert. Und die Aufteilung wurde durch ANSEHEN der Ergebnisse gefunden, über dieselben Tage, also hat sie noch keine Aufzeichnung nach vorn bestätigt. Es wurde nichts ein- oder ausgeschaltet.",
     montonDolar: "nur in Dollar-Paaren",
     montonCruces: "nur in Cross-Paaren (ohne Dollar)",
     pasa: "HAT DIE HÜRDE GESCHAFFT",
@@ -1286,7 +1286,7 @@ export default {
     reversionIntro:
       'Dieselbe Rechnung, aber für die Regel, die das Gefallene kauft. Bewusst getrennt: das sind verschiedene Experimente, und zusammengelegt beantworten sie keine der Fragen.',
     titulo: 'Signalverlauf',
-    intro: 'Was die App vorgeschlagen hat und was danach passierte. Die Experimente stehen weiter unten, jedes mit eigener Rechnung.',
+    intro: "Was die App vorgeschlagen hat und was danach passierte. Was getestet wird, steht getrennt unter „Experimente“.",
     appTitulo: 'Die Signale der App',
     pie: 'Die Pips stammen aus dem Ziel und dem Stop, die die App gesetzt hat: Spread und Swap sind NICHT enthalten, im echten Konto fällt das Ergebnis also etwas schlechter aus. Werden Stop und Ziel am selben Tag berührt, zählt es als Verlust, denn die Tageskerze sagt nicht, was zuerst kam. Der Tag, an dem das Signal erscheint, zählt nicht: der Einstieg ist zu seinem Schluss.',
     cargando: 'Verlauf wird geladen…',
@@ -1780,5 +1780,25 @@ export default {
     diaNinguna: "Er hat entschieden, keinen Trade zu eröffnen.",
     diaConOps: ({ n }) => `Eröffnete Trades: ${n}`,
     pie: "„Tage ohne Trade“ sind die Tage, an denen die KI draußen bleiben wollte: Sie zählen auch. „Ungültige Tage“ sind die Tage, an denen ihre Antwort die Regeln nicht erfüllt hat. Die Zusammenfassung der KI steht unverändert auf Spanisch.",
+  },
+  // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
+  experimentos: {
+    titulo: "Experimente",
+    selApp: "Signale der App",
+    selExperimentos: "Experimente",
+    intro: "Alles, was getestet wird, an einem Ort: die Regeln, die die App notiert, ohne sie vorzuschlagen, was sie heute anzeigen, die Meinungen der KI und welche Hinweise du bekommst.",
+    aviso: ({ liston }) => `Nichts hier ist ein Signal zum Kopieren. Es sind Experimente: Die App notiert sie jeden Tag und wertet sie mit echten Preisen aus, um zu sehen, ob sie funktionieren. Jedes braucht ${liston} echte Trades, bevor seine Zahl etwas bedeutet.`,
+    resultadosTitulo: "Wie jede Regel abschneidet",
+    hoyTitulo: "Was sie heute anzeigen",
+    hoyIntro: "Die heutigen Signale jeder getesteten Regel, mit ihren Niveaus. Sie können ein Paar der App in der Gegenrichtung zeigen: Es sind andere Regeln.",
+    hoyVacio: "Heute hat keine getestete Regel ein Signal.",
+    pausadasTitulo: "Pausierte Verkäufe über der Schwelle",
+    listaTitulo: "Alle ihre Signale, nach Datum",
+    enlaceTitulo: "Experimente",
+    enlaceTablero: "Die Signale der getesteten Regeln stehen jetzt gesammelt unter Verlauf → Experimente, mit ihren Ergebnissen und Hinweisen.",
+    verExperimentos: "Experimente ansehen →",
+    pausadasEnExperimentos: ({ n }) => `Pausierte Verkäufe, die heute die Schwelle überschritten haben: ${n}. Ihre Niveaus stehen unter Verlauf → Experimente.`,
+    enlaceBarrido: "Die Experimente —ihre Ergebnisse, was sie heute anzeigen und ihre Hinweise aufs Handy— stehen gesammelt unter Verlauf → Experimente.",
+    ver: "Ansehen",
   },
 }
