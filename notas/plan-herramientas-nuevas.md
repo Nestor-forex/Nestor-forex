@@ -110,7 +110,11 @@ Documento entero: https://claude.ai/artifact/F6nS6fKu17vpCuhDrJByZk
   paquetes de consultas del Asistente pagados por adelantado.
 - Néstor quiere separar Swing e Intradía y la recomendación es que sí, con lo
   común (curso, comunidad, Asistente, perfil) en los tres planes y la completa
-  destacada. Idea: la completa con 8 consultas diarias al Asistente.
+  destacada. **Decidido (Néstor, 2026-12-12): la completa trae 8 consultas
+  diarias al Asistente en vez de 5.** Se programa junto con los planes (hoy el
+  puente tiene un solo `LIMITE_DIARIO = 5`).
+- Néstor dice que estos precios están «muy por debajo de sus expectativas»,
+  aunque le parece lógico el razonamiento. Pendiente de decidir.
 - Motivo de no lanzar a 19,99/24,99/34,99: KairosBias bajó de 29 a 15 USD con
   plan gratis, y TradingView Essential cuesta 14,95.
 - Costo por suscriptor: ~2,10 USD al mes normal, ~4,20 en el peor caso
