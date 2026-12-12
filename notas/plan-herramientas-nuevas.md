@@ -94,6 +94,33 @@ Más «paga 1 mes, recibe 6 semanas». Antes estaba escrito 15 USD/mes con 1 mes
 (2026-09-15). Sigue pendiente el precio por región (Venezuela, Argentina). **Lo
 decide Néstor.**
 
+## Precios: la recomendación actualizada (2026-12-12, SIN decidir)
+
+Documento entero: https://claude.ai/artifact/F6nS6fKu17vpCuhDrJByZk
+
+| plan | mes | año |
+|---|---:|---:|
+| Gratis | 0 | — |
+| Swing | 16,99 USD | 169 USD |
+| Intradía | 16,99 USD | 169 USD |
+| Plataforma completa | 24,99 USD | 249 USD |
+
+- Fundadores (100 primeros, precio congelado): 12,99 y 18,99. Región (Venezuela,
+  Argentina…): 9,99 y 14,99. Prueba de 14 días. Extras: seguimiento 3 USD/mes y
+  paquetes de consultas del Asistente pagados por adelantado.
+- Néstor quiere separar Swing e Intradía y la recomendación es que sí, con lo
+  común (curso, comunidad, Asistente, perfil) en los tres planes y la completa
+  destacada. Idea: la completa con 8 consultas diarias al Asistente.
+- Motivo de no lanzar a 19,99/24,99/34,99: KairosBias bajó de 29 a 15 USD con
+  plan gratis, y TradingView Essential cuesta 14,95.
+- Costo por suscriptor: ~2,10 USD al mes normal, ~4,20 en el peor caso
+  (Asistente, Firebase y la comisión de Paddle de 5 % + 0,50).
+- Separar planes exige marcar en la ficha de cada miembro a qué app tiene acceso
+  (hoy solo existe «aprobado»).
+- Nombre propuesto para dejar de decir «apps»: **Nestor Forex Desk** (Desk Swing
+  y Desk Intradía); alternativas Terminal, 360 y Lab. Evitar Signals/Señales,
+  Pro, Profit, AI y Pulse (existe FX Pulse). Falta comprobar marca y dominio.
+
 ## Orden acordado con Néstor (2026-11-16)
 
 **Primero, en este orden: 1 → 2 → 4 → 5 → 6 → 9 → 10.** Después, una por una:
