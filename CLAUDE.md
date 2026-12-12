@@ -18654,3 +18654,55 @@ src/components/SetupCard.jsx          sacada del tablero, para usarla en los dos
 - Curso: m0-1, m0-2, m11-2, h-asistente y h-razonables apuntan a «Historial →
   Experimentos», y sus videos se regrabaron en las dos apps con voz
   (`irAExperimentos` en `banco.mjs`).
+
+---
+
+# La comunidad: el muro y las opiniones (2026-12-12). En las dos apps
+
+Néstor confirmó que el Asistente Nestor y «Buscar también en internet»
+funcionan, y pidió: arrancar con el muro de la comunidad, un espacio de
+sugerencias, recomendaciones, felicitaciones y reseñas para mostrar en la web,
+y cambiar el nombre «Señales de la app». Decidió por `AskUserQuestion`:
+
+| | eligió |
+|---|---|
+| el muro | **él aprueba todo antes de que se vea** |
+| las opiniones | **nombre o seudónimo; el correo privado** |
+| el nuevo nombre | **«Medición de la app»** |
+| el calendario de pagos | **Google Calendar y mensaje aquí** (falta que dé la lista de pagos y fechas) |
+
+```
+src/lib/comunidad.js            filtro, límites, campos públicos      GEMELO
+src/lib/useComunidad.js         muro, opiniones, opinionesPublicas    GEMELO
+src/components/Comunidad.jsx    la pantalla                           GEMELO
+src/components/EnlaceComunidad.jsx  la tarjeta del Barrido            GEMELO
+src/components/OpinionesPublicas.jsx  «Lo que dicen los suscriptores» GEMELO
+scripts/prueba-comunidad.mjs                                          GEMELO
+```
+
+Son **182 gemelos**. Se entra desde una tarjeta del Barrido
+(`tab === 'comunidad'`); al administrador la tarjeta le dice cuántas
+publicaciones esperan revisión.
+
+- **`muro/{id}`**: nace `pendiente` y solo el administrador lo pasa a
+  `aprobado` o `rechazado` (con motivo opcional que ve el autor). Las
+  aprobadas las leen los miembros aprobados. Una sola colección para las dos
+  apps, con `app`.
+- **`opiniones/{id}`**: las lee el administrador y su autor (llevan el
+  correo si lo dejó).
+- **`opinionesPublicas/{id}`**: lo que sale en la web. **Lo lee cualquiera
+  sin sesión y NUNCA lleva correo ni uid.** Las reglas exigen que la persona
+  haya autorizado y que la firma y el texto sean los que escribió.
+  Hoy sale en `curso.html`; cuando exista la página de venta, va ahí.
+
+⚠️ **`revisarPublicacion` frena dirección (comprar/vender, buy/sell,
+largo/corto) junto a un nivel o un precio, y los enlaces.** Hablar de comprar
+sin niveles pasa: es análisis. No es la única defensa — todo lo revisa el
+administrador —, sirve para explicar el motivo al momento.
+
+⚠️ Solo escriben miembros aprobados: así no hace falta antispam. **Hay que
+publicar las reglas de Firestore** o enviar dice «falta activar el permiso».
+
+El nombre del Historial pasó a **«Medición de la app»** (botón, título,
+comparación de reglas e interruptores de avisos, 13 idiomas). Los videos que
+enseñan el botón viejo no se regrabaron.
