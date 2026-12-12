@@ -82,7 +82,7 @@ lo que se protege es el CONTENIDO.
   vara neutra 1:1, las resuelve el robot de la práctica cada 15 min y el
   resumen sale en el Historial («Opiniones de la IA (Qwen)»). ⚠️ Hay que
   publicar las reglas de Firestore después de fusionar.
-- **Falta comprobarlo de verdad** con una pregunta real desde la app publicada.
+- ✅ **Comprobado por Néstor (2026-12-12):** el Asistente Nestor y «Buscar también en internet» funcionan bien desde la app publicada.
 - ✅ **Internet a pedido** (2026-12-07): casilla «Buscar también en internet»
   en el Analizador; sus opiniones se miden aparte. ⚠️ Hay que **pegar otra vez
   el `worker.js` v4 en Cloudflare** y, si se usa mucho, **subir el tope de la
@@ -196,3 +196,17 @@ para antes de publicar, junto con la caja fuerte:
   publicar en silencio. Hay un recordatorio programado para el 2027-11-10.
 - El token del reloj de Cloudflare también caduca: lo canta `puntualidad.yml`
   en rojo.
+
+## 12. La comunidad (2026-12-12)
+
+- ✅ **Construida en las dos apps:** el muro (todo lo aprueba Néstor antes de
+  que se vea; la app frena al momento lo que parece una operación para copiar)
+  y «Tu opinión sobre la app» (sugerencias, recomendaciones, felicitaciones y
+  reseñas, firmadas con nombre o seudónimo; el correo es privado).
+- ⚠️ **Hay que publicar las reglas de Firestore** (Actions → «Publicar las
+  reglas de Firestore», casilla «aplicar») o enviar dice «falta activar el
+  permiso».
+- Las opiniones que él publica salen hoy en la página del curso
+  («Lo que dicen los suscriptores»). Cuando exista la página de venta, van ahí.
+- Solo pueden escribir los miembros aprobados. Si algún día se quieren
+  opiniones de visitantes de la web sin cuenta, hace falta un antispam.
