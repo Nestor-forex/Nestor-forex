@@ -20,6 +20,8 @@ import Noticias from './components/Noticias'
 import HistorialTab from './components/HistorialTab'
 import ExperimentosTab from './components/ExperimentosTab'
 import EnlaceExperimentos from './components/EnlaceExperimentos'
+import EnlaceComunidad from './components/EnlaceComunidad'
+import Comunidad from './components/Comunidad'
 import TableroCompleto from './components/TableroCompleto'
 import Curso from './components/Curso'
 import Recorrido from './components/Recorrido'
@@ -301,6 +303,7 @@ export default function App() {
                       Experimentos (2026-12-07), con todo lo demás que está en
                       pruebas. Aquí queda el camino para llegar. */}
                   <EnlaceExperimentos onIr={() => { setTab('experimentos'); window.scrollTo?.(0, 0) }} />
+                  <EnlaceComunidad uid={authUser.uid} esAdmin={esAdmin} onIr={() => { setTab('comunidad'); window.scrollTo?.(0, 0) }} />
                   {/* ⚠️ EL CALENDARIO SE MUDÓ AQUÍ DESDE EL TABLERO COMPLETO
                       (2026-09-15), y el motivo lo dio Néstor con tres palabras:
                       **«¿dónde está el calendario?»**.
@@ -451,6 +454,7 @@ export default function App() {
                 />
               )}
               {tab === 'avisos' && <MisAvisos uid={authUser.uid} perfil={perfil} />}
+              {tab === 'comunidad' && <Comunidad uid={authUser.uid} esAdmin={esAdmin} nombre={perfil?.nombre} />}
               {tab === 'calc' && <CalculadoraTab ratesUSD={mercado.ratesUSD} loadingTasas={mercado.loading} errorTasas={mercado.error} uid={authUser.uid} ficha={perfil} />}
               {tab === 'admin' && esAdmin && (
                 <MiembrosTab usuarios={miembros.usuarios} cargando={miembros.cargando} onAprobar={miembros.aprobar} onRetirar={miembros.retirar} onFijarVence={miembros.fijarVence} />

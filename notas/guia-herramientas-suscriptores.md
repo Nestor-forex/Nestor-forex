@@ -30,7 +30,7 @@ La app **no está conectada a tu bróker**: nunca abre, cierra ni bloquea nada.
 Las operaciones las abres tú, en tu plataforma.
 
 **Dónde está todo lo que está en pruebas (desde el 2026-12-11):** en la pestaña
-**Historial**, arriba hay dos botones: **«Señales de la app»** y
+**Historial**, arriba hay dos botones: **«Medición de la app»** y
 **«Experimentos»**. En «Experimentos» está **todo** lo que la app anota en
 pruebas, junto: cómo va cada regla, lo que señalan hoy, las ventas en pausa,
 las señales que dieron, las opiniones de la IA, el agente de IA y los
@@ -887,3 +887,33 @@ más del 50 %.
 
 ⚠️ Para la web: no presentar al asistente como algo que acierta. Su opinión se
 mide y todavía son muy pocas para decir nada.
+
+
+---
+
+## Comunidad (las dos apps, desde el 2026-12-12)
+
+**Dónde está:** en el Barrido, la tarjeta «Comunidad» → «Entrar».
+
+**Para qué sirve:** compartir análisis, dudas y lo que vas aprendiendo con
+los demás miembros, y decirnos qué te parece la app.
+
+**El muro, paso a paso:**
+1. Escribe tu análisis o tu pregunta y elige cómo firmar (tu nombre, un
+   seudónimo o tus iniciales).
+2. Pulsa «Enviar para revisión».
+3. El desarrollador lo revisa. Si lo publica, sale en el muro para todos los
+   miembros; si no, te dice por qué en «Lo que tú enviaste».
+
+**Lo que NO se puede publicar:** operaciones para copiar (comprar o vender
+con precio de entrada, Stop-loss o Take-profit) ni enlaces. Si escribes algo
+así, la app te lo dice al momento y te pide contarlo como análisis.
+
+**Tu opinión sobre la app:** sugerencias, recomendaciones, felicitaciones o
+una reseña con estrellas. La lee el desarrollador. Si marcas «Autorizo que se
+publique», puede salir en la página web **solo con la firma que elegiste**.
+Tu correo, si lo dejas, es para que te puedan responder: **nunca sale en la
+web**.
+
+**Lo que NO hace:** nada de lo que leas en el muro es una señal ni una
+recomendación de la app. La decisión de operar es tuya.
