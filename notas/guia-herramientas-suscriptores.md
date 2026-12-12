@@ -30,7 +30,7 @@ La app **no está conectada a tu bróker**: nunca abre, cierra ni bloquea nada.
 Las operaciones las abres tú, en tu plataforma.
 
 **Dónde está todo lo que está en pruebas (desde el 2026-12-11):** en la pestaña
-**Historial**, arriba hay dos botones: **«Señales de la app»** y
+**Historial**, arriba hay dos botones: **«Medición de la app»** y
 **«Experimentos»**. En «Experimentos» está **todo** lo que la app anota en
 pruebas, junto: cómo va cada regla, lo que señalan hoy, las ventas en pausa,
 las señales que dieron, las opiniones de la IA, el agente de IA y los

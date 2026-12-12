@@ -1038,7 +1038,7 @@ export default {
     push: "실험 · 신호가 아닙니다",
     op: {
       caida: "하락 매수",
-      app: "앱 신호 (매수)",
+      app: "앱 측정 (매수)",
       pausadas: "일시 중지된 앱 매도",
       reversion: "반전 (역방향 규칙)",
       bollinger: "볼린저 밴드 터치",
@@ -1240,7 +1240,7 @@ export default {
     comparaTitulo: "다른 규칙과의 비교(실거래 기록)",
     regla: {
       caida: "하락 매수",
-      app: "앱의 신호",
+      app: "앱의 측정",
       reversion: "반대 규칙(되돌림)",
       bollinger: "밴드 터치(Bollinger)",
       ruptura: "구조 돌파",
@@ -1280,9 +1280,9 @@ export default {
     reversionTitulo: '반대 규칙 기록',
     reversionIntro:
       '같은 집계이지만 떨어진 통화를 사는 규칙의 것입니다. 의도적으로 따로 둡니다. 서로 다른 실험이라 합치면 어느 질문에도 답하지 못합니다.',
-    titulo: '신호 기록',
+    titulo: "측정 기록",
     intro: "앱이 제안한 것과 그 이후에 일어난 일. 테스트 중인 것은 “실험”에 따로 있습니다.",
-    appTitulo: '앱의 신호',
+    appTitulo: "앱의 측정",
     pie: '이 pip은 앱이 정한 목표가와 손절가에서 나옵니다. 스프레드와 스왑은 포함되어 있지 않으므로 실제 계좌에서는 결과가 다소 나쁩니다. 같은 날 손절과 목표를 모두 건드리면 패배로 셉니다. 일봉은 어느 쪽이 먼저였는지 알려주지 않기 때문입니다. 신호가 나온 당일은 세지 않습니다. 진입은 그날 종가입니다.',
     cargando: '기록을 불러오는 중…',
     error: '기록을 불러오지 못했습니다. 연결을 확인해 주세요.',
@@ -1779,7 +1779,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "실험",
-    selApp: "앱의 신호",
+    selApp: "앱의 측정",
     selExperimentos: "실험",
     intro: "테스트 중인 모든 것을 한곳에: 앱이 기록만 하고 제안하지 않는 규칙, 오늘의 신호, AI의 의견, 받게 될 알림.",
     aviso: ({ liston }) => `여기 있는 것은 따라 할 신호가 아닙니다. 실험입니다. 앱이 매일 기록하고 실제 가격으로 결과를 내서 효과가 있는지 확인합니다. 각 실험은 숫자가 의미를 가지려면 실제 거래 ${liston}건이 필요합니다.`,

@@ -1043,7 +1043,7 @@ export default {
     push: "Experiment · kein Signal",
     op: {
       caida: "Den Fall kaufen",
-      app: "Signale der App (Käufe)",
+      app: "Messung der App (Käufe)",
       pausadas: "Pausierte Verkäufe der App",
       reversion: "Umkehr (Gegenregel)",
       bollinger: "Berührung des Bollinger-Bands",
@@ -1245,7 +1245,7 @@ export default {
     comparaTitulo: "Wie sie im Vergleich zu den anderen Regeln steht (echtes Protokoll)",
     regla: {
       caida: "Den Fall kaufen",
-      app: "Die Signale der App",
+      app: "Die Messung der App",
       reversion: "Die Gegenregel (Umkehr)",
       bollinger: "Bandberührung (Bollinger)",
       ruptura: "Strukturbruch",
@@ -1285,9 +1285,9 @@ export default {
     reversionTitulo: 'Verlauf der umgekehrten Regel',
     reversionIntro:
       'Dieselbe Rechnung, aber für die Regel, die das Gefallene kauft. Bewusst getrennt: das sind verschiedene Experimente, und zusammengelegt beantworten sie keine der Fragen.',
-    titulo: 'Signalverlauf',
+    titulo: "Verlauf der Messung",
     intro: "Was die App vorgeschlagen hat und was danach passierte. Was getestet wird, steht getrennt unter „Experimente“.",
-    appTitulo: 'Die Signale der App',
+    appTitulo: "Die Messung der App",
     pie: 'Die Pips stammen aus dem Ziel und dem Stop, die die App gesetzt hat: Spread und Swap sind NICHT enthalten, im echten Konto fällt das Ergebnis also etwas schlechter aus. Werden Stop und Ziel am selben Tag berührt, zählt es als Verlust, denn die Tageskerze sagt nicht, was zuerst kam. Der Tag, an dem das Signal erscheint, zählt nicht: der Einstieg ist zu seinem Schluss.',
     cargando: 'Verlauf wird geladen…',
     error: 'Verlauf konnte nicht geladen werden. Prüfe die Verbindung.',
@@ -1784,7 +1784,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "Experimente",
-    selApp: "Signale der App",
+    selApp: "Messung der App",
     selExperimentos: "Experimente",
     intro: "Alles, was getestet wird, an einem Ort: die Regeln, die die App notiert, ohne sie vorzuschlagen, was sie heute anzeigen, die Meinungen der KI und welche Hinweise du bekommst.",
     aviso: ({ liston }) => `Nichts hier ist ein Signal zum Kopieren. Es sind Experimente: Die App notiert sie jeden Tag und wertet sie mit echten Preisen aus, um zu sehen, ob sie funktionieren. Jedes braucht ${liston} echte Trades, bevor seine Zahl etwas bedeutet.`,

@@ -1043,7 +1043,7 @@ export default {
     push: "Experimento · não é um sinal",
     op: {
       caida: "Comprar a queda",
-      app: "Sinais do app (compras)",
+      app: "Medição da app (compras)",
       pausadas: "Vendas do app em pausa",
       reversion: "Reversão (regra contrária)",
       bollinger: "Toque da banda de Bollinger",
@@ -1245,7 +1245,7 @@ export default {
     comparaTitulo: "Como ela vai em relação às outras regras (registro real)",
     regla: {
       caida: "Comprar a queda",
-      app: "Os sinais do app",
+      app: "A medição da app",
       reversion: "A regra contrária (reversão)",
       bollinger: "Toque de banda (Bollinger)",
       ruptura: "Rompimento de estrutura",
@@ -1285,9 +1285,9 @@ export default {
     reversionTitulo: 'Histórico da regra contrária',
     reversionIntro:
       'As mesmas contas, mas da regra que compra o que caiu. Ficam à parte de propósito: são experimentos diferentes e juntá-los não responde a nenhuma das perguntas.',
-    titulo: 'Histórico de sinais',
+    titulo: "Histórico da medição",
     intro: "O que a app propôs e o que aconteceu depois. O que está em teste fica à parte, em “Experiências”.",
-    appTitulo: 'Os sinais da app',
+    appTitulo: "A medição da app",
     pie: 'Os pips saem do objetivo e do stop que a app colocou: NÃO incluem o spread nem o swap, por isso numa conta real o resultado é algo pior. Se no mesmo dia se tocar o stop e o objetivo conta como perdida, porque a vela diária não diz qual aconteceu primeiro. O dia em que o sinal aparece não conta: a entrada é ao seu fecho.',
     cargando: 'Carregando o histórico…',
     error: 'Não foi possível carregar o histórico. Verifique a conexão.',
@@ -1784,7 +1784,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "Experiências",
-    selApp: "Sinais da app",
+    selApp: "Medição da app",
     selExperimentos: "Experiências",
     intro: "Tudo o que está em teste, num só lugar: as regras que a app anota sem as propor, o que sinalizam hoje, as opiniões da IA e os avisos que recebes.",
     aviso: ({ liston }) => `Nada do que vês aqui é um sinal para copiar. São experiências: a app anota-as todos os dias e resolve-as com preços reais para saber se funcionam. Cada uma precisa de chegar a ${liston} operações reais antes de o seu número significar algo.`,

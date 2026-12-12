@@ -1039,7 +1039,7 @@ export default {
     push: "Esperimento · non è un segnale",
     op: {
       caida: "Comprare il calo",
-      app: "Segnali dell'app (acquisti)",
+      app: "Misurazione dell'app (acquisti)",
       pausadas: "Vendite dell'app in pausa",
       reversion: "Inversione (regola contraria)",
       bollinger: "Tocco della banda di Bollinger",
@@ -1241,7 +1241,7 @@ export default {
     comparaTitulo: "Come va rispetto alle altre regole (registro reale)",
     regla: {
       caida: "Comprare il calo",
-      app: "I segnali dell'app",
+      app: "La misurazione dell'app",
       reversion: "La regola contraria (inversione)",
       bollinger: "Tocco di banda (Bollinger)",
       ruptura: "Rottura di struttura",
@@ -1281,9 +1281,9 @@ export default {
     reversionTitulo: 'Storico della regola contraria',
     reversionIntro:
       'Gli stessi conti, ma della regola che compra ciò che è sceso. Vanno a parte di proposito: sono esperimenti diversi e unirli non risponde a nessuna delle domande.',
-    titulo: 'Storico dei segnali',
+    titulo: "Storico della misurazione",
     intro: "Ciò che l'app ha proposto e cosa è successo dopo. Ciò che è in prova sta a parte, in «Esperimenti».",
-    appTitulo: "I segnali dell'app",
+    appTitulo: "La misurazione dell'app",
     pie: 'I pip derivano dall’obiettivo e dallo stop impostati dall’app: NON includono spread né swap, quindi su un conto reale il risultato è un po’ peggiore. Se nello stesso giorno vengono toccati stop e obiettivo conta come persa, perché la candela giornaliera non dice quale sia arrivato prima. Il giorno in cui appare il segnale non conta: l’ingresso è alla sua chiusura.',
     cargando: 'Caricamento dello storico…',
     error: 'Impossibile caricare lo storico. Controlla la connessione.',
@@ -1780,7 +1780,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "Esperimenti",
-    selApp: "Segnali dell'app",
+    selApp: "Misurazione dell'app",
     selExperimentos: "Esperimenti",
     intro: "Tutto ciò che è in prova, in un solo posto: le regole che l'app annota senza proporle, cosa segnalano oggi, le opinioni dell'IA e quali avvisi ricevi.",
     aviso: ({ liston }) => `Niente di ciò che vedi qui è un segnale da copiare. Sono esperimenti: l'app li annota ogni giorno e li risolve con prezzi reali per sapere se funzionano. Ognuno deve arrivare a ${liston} operazioni reali prima che il suo numero significhi qualcosa.`,

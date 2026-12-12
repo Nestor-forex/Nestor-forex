@@ -1034,7 +1034,7 @@ export default {
     push: "实验 · 不是信号",
     op: {
       caida: "逢低买入",
-      app: "应用信号（买入）",
+      app: "应用测量（买入）",
       pausadas: "暂停中的应用卖出",
       reversion: "反转（逆向规则）",
       bollinger: "触及布林带",
@@ -1236,7 +1236,7 @@ export default {
     comparaTitulo: "与其他规则的对比（实盘记录）",
     regla: {
       caida: "逢低买入",
-      app: "应用的信号",
+      app: "应用的测量",
       reversion: "反向规则（回归）",
       bollinger: "触及布林带（Bollinger）",
       ruptura: "结构突破",
@@ -1276,9 +1276,9 @@ export default {
     reversionTitulo: '相反规则的历史记录',
     reversionIntro:
       '同样的统计，但针对买入下跌品种的规则。特意分开：这是不同的实验，合在一起哪个问题都回答不了。',
-    titulo: '信号历史',
+    titulo: "测量历史",
     intro: "这个应用提出了什么，以及之后发生了什么。测试中的内容单独放在“实验”里。",
-    appTitulo: '应用的信号',
+    appTitulo: "应用的测量",
     pie: '这些点数来自应用设定的目标价和止损价：不包含点差和隔夜利息，所以在真实账户中结果会略差一些。如果同一天同时触及止损和目标，则计为亏损，因为日线蜡烛不会显示哪个先发生。信号出现当天不计入：入场价是当天的收盘价。',
     cargando: '正在加载历史…',
     error: '无法加载历史记录，请检查网络连接。',
@@ -1775,7 +1775,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "实验",
-    selApp: "应用的信号",
+    selApp: "应用的测量",
     selExperimentos: "实验",
     intro: "所有正在测试的内容都在这里：应用记录但不提出的规则、它们今天的信号、AI 的观点，以及你会收到哪些提醒。",
     aviso: ({ liston }) => `这里的任何内容都不是可以照抄的信号。它们是实验：应用每天记录它们，并用真实价格来判断它们是否有效。每个实验需要达到 ${liston} 笔真实交易，它的数字才有意义。`,

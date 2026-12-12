@@ -1043,7 +1043,7 @@ export default {
     push: "Expérience · ce n'est pas un signal",
     op: {
       caida: "Acheter la chute",
-      app: "Signaux de l'application (achats)",
+      app: "Mesure de l'app (achats)",
       pausadas: "Ventes de l'application en pause",
       reversion: "Retournement (règle contraire)",
       bollinger: "Toucher de bande de Bollinger",
@@ -1245,7 +1245,7 @@ export default {
     comparaTitulo: "Comment elle se situe face aux autres règles (registre réel)",
     regla: {
       caida: "Acheter la chute",
-      app: "Les signaux de l'application",
+      app: "La mesure de l'app",
       reversion: "La règle contraire (retour)",
       bollinger: "Toucher de bande (Bollinger)",
       ruptura: "Cassure de structure",
@@ -1285,9 +1285,9 @@ export default {
     reversionTitulo: "Historique de la règle inverse",
     reversionIntro:
       "Les mêmes comptes, mais pour la règle qui achète ce qui a chuté. Séparés volontairement : ce sont des expériences différentes, et les mélanger ne répond à aucune des questions.",
-    titulo: 'Historique des signaux',
+    titulo: "Historique de la mesure",
     intro: "Ce que l'app a proposé et ce qui a suivi. Ce qui est en test est à part, dans « Expériences ».",
-    appTitulo: "Les signaux de l'app",
+    appTitulo: "La mesure de l'app",
     pie: 'Les pips viennent de l’objectif et du stop posés par l’app : ils n’incluent PAS le spread ni le swap, donc sur un compte réel le résultat est un peu moins bon. Si le stop et l’objectif sont touchés le même jour, cela compte comme une perte, car la bougie journalière ne dit pas lequel est arrivé en premier. Le jour où le signal apparaît ne compte pas : l’entrée se fait à sa clôture.',
     cargando: 'Chargement de l’historique…',
     error: 'Impossible de charger l’historique. Vérifie ta connexion.',
@@ -1784,7 +1784,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "Expériences",
-    selApp: "Signaux de l'app",
+    selApp: "Mesure de l'app",
     selExperimentos: "Expériences",
     intro: "Tout ce qui est en test, au même endroit : les règles que l'app note sans les proposer, ce qu'elles signalent aujourd'hui, les avis de l'IA et les alertes que tu reçois.",
     aviso: ({ liston }) => `Rien de ce que tu vois ici n'est un signal à copier. Ce sont des expériences : l'app les note chaque jour et les résout avec des prix réels pour savoir si elles marchent. Chacune doit atteindre ${liston} opérations réelles avant que son chiffre veuille dire quelque chose.`,

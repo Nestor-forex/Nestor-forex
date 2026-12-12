@@ -1039,7 +1039,7 @@ export default {
     push: "Deney · sinyal değil",
     op: {
       caida: "Düşüşü almak",
-      app: "Uygulama sinyalleri (alış)",
+      app: "Uygulama ölçümü (alış)",
       pausadas: "Duraklatılmış uygulama satışları",
       reversion: "Dönüş (karşıt kural)",
       bollinger: "Bollinger bandına dokunma",
@@ -1241,7 +1241,7 @@ export default {
     comparaTitulo: "Diğer kurallarla karşılaştırma (gerçek kayıt)",
     regla: {
       caida: "Düşüşü almak",
-      app: "Uygulamanın sinyalleri",
+      app: "Uygulamanın ölçümü",
       reversion: "Ters kural (dönüş)",
       bollinger: "Bant teması (Bollinger)",
       ruptura: "Yapı kırılımı",
@@ -1281,9 +1281,9 @@ export default {
     reversionTitulo: 'Ters kuralın geçmişi',
     reversionIntro:
       'Aynı hesap, ama düşeni alan kural için. Bilerek ayrı tutuluyor: bunlar farklı deneyler ve birleştirmek soruların hiçbirini yanıtlamaz.',
-    titulo: 'Sinyal geçmişi',
+    titulo: "Ölçüm geçmişi",
     intro: "Uygulamanın önerdiği ve sonrasında olanlar. Test edilenler ayrı, “Deneyler” bölümünde.",
-    appTitulo: 'Uygulamanın sinyalleri',
+    appTitulo: "Uygulamanın ölçümü",
     pie: 'Pip’ler uygulamanın koyduğu hedef ve stoptan çıkar: spread ve swap DAHİL DEĞİLDİR, dolayısıyla gerçek bir hesapta sonuç bir miktar daha kötüdür. Aynı gün hem stop hem hedef görülürse kayıp sayılır, çünkü günlük mum hangisinin önce olduğunu söylemez. Sinyalin çıktığı gün sayılmaz: giriş o günün kapanışındadır.',
     cargando: 'Geçmiş yükleniyor…',
     error: 'Geçmiş yüklenemedi. Bağlantını kontrol et.',
@@ -1780,7 +1780,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "Deneyler",
-    selApp: "Uygulamanın sinyalleri",
+    selApp: "Uygulamanın ölçümü",
     selExperimentos: "Deneyler",
     intro: "Test edilen her şey tek yerde: uygulamanın önermeden kaydettiği kurallar, bugünkü sinyalleri, yapay zekânın görüşleri ve hangi bildirimleri aldığın.",
     aviso: ({ liston }) => `Burada gördüğün hiçbir şey kopyalanacak bir sinyal değil. Bunlar deneyler: uygulama onları her gün kaydeder ve işe yarayıp yaramadığını anlamak için gerçek fiyatlarla sonuçlandırır. Her birinin sayısının bir anlam taşıması için ${liston} gerçek işleme ulaşması gerekir.`,

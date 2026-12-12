@@ -1043,7 +1043,7 @@ export default {
     push: "Experiment · not a signal",
     op: {
       caida: "Buy the drop",
-      app: "App signals (buys)",
+      app: "App measurement (buys)",
       pausadas: "Paused app sells",
       reversion: "Reversal (contrary rule)",
       bollinger: "Bollinger band touch",
@@ -1245,7 +1245,7 @@ export default {
     comparaTitulo: "How it compares with the other rules (real record)",
     regla: {
       caida: "Buy the drop",
-      app: "The app's signals",
+      app: "The app's measurement",
       reversion: "The opposite rule (reversion)",
       bollinger: "Band touch (Bollinger)",
       ruptura: "Structure break",
@@ -1285,9 +1285,9 @@ export default {
     reversionTitulo: 'Opposite-rule history',
     reversionIntro:
       'The same tally, but for the rule that buys what fell. Kept separate on purpose: these are different experiments, and merging them answers none of the questions.',
-    titulo: 'Signal history',
+    titulo: "Measurement history",
     intro: "What the app proposed and what happened next. What is under test is kept apart, in “Experiments”.",
-    appTitulo: "The app's signals",
+    appTitulo: "The app's measurement",
     pie: 'The pips come from the target and stop the app set: they do NOT include spread or swap, so in a real account the result is somewhat worse. If stop and target are both hit on the same day it counts as a loss, because the daily candle does not say which came first. The day the signal appears does not count: entry is at its close.',
     cargando: 'Loading history…',
     error: 'Could not load the history. Check your connection.',
@@ -1784,7 +1784,7 @@ export default {
   // «Experimentos»: todo lo que está en pruebas, junto (2026-12-07).
   experimentos: {
     titulo: "Experiments",
-    selApp: "App signals",
+    selApp: "App measurement",
     selExperimentos: "Experiments",
     intro: "Everything under test, in one place: the rules the app logs without proposing them, what they signal today, the AI opinions and which alerts you get.",
     aviso: ({ liston }) => `Nothing you see here is a signal to copy. These are experiments: the app logs them every day and resolves them with real prices to find out whether they work. Each one needs ${liston} real trades before its number means anything.`,
