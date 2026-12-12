@@ -2154,5 +2154,21 @@
  {
   "id": "9efd9544f5b8",
   "texto": "Hoy no hay ninguna señal que pase el umbral, así que esta sección no sale. Cuando las hay, aparece aquí, en Lo que señalan hoy."
+ },
+ {
+  "id": "e3734b3eddcc",
+  "texto": "Acierto: 47 por ciento. Pero mira lo que va pegado: más o menos 13."
+ },
+ {
+  "id": "5e0f0e320318",
+  "texto": "Son 58 operaciones. Con tan pocas, ese 47 por ciento puede moverse 13 puntos arriba o abajo solo por casualidad."
+ },
+ {
+  "id": "17725f2501b5",
+  "texto": "En Experimentos, con el registro real de ese día: este experimento lleva 58 de las 150 operaciones que hacen falta para creerle."
+ },
+ {
+  "id": "79edba6aa61f",
+  "texto": "La medición de la app: 41 por ciento de acierto sobre 323 operaciones. Con tantas, puede moverse unos más o menos 5 puntos por casualidad."
  }
 ]
