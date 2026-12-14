@@ -38,8 +38,21 @@
 - **La cuenta preferida de Néstor: ARQ.** Le da datos de una cuenta en
   EE. UU. (ACH) y de otra en euros (IBAN) a su nombre. ⚠️ ARQ guarda el saldo
   en dólares digitales (USDC), no en dólares de banco, sin seguro de depósito.
-  Néstor le pregunta a ARQ (2026-12-14) si sus datos sirven para recibir pagos
-  de una empresa como Paddle; la carta le pregunta lo mismo a Paddle.
+  **ARQ contestó el 2026-12-14** (su soporte en la app, firmado «Mia»; puede
+  ser un asistente automático):
+  - **Dólares:** sí sirve, **solo si Paddle paga por ACH o por transferencia
+    doméstica de EE. UU.** (los datos de «Recibir > Dólares», banco Lead
+    Bank, cuenta Checking). **No recibe SWIFT/transferencias internacionales
+    ni Zelle** en esa cuenta. Tarda hasta 3 días hábiles de EE. UU. y cobra
+    **3 USD por cada pago recibido**. Sin máximo, pero montos grandes o raros
+    pueden pedir revisión del origen del dinero. El saldo queda en dólares
+    digitales, no en una cuenta bancaria tradicional.
+  - **Euros:** sí sirve si Paddle paga por **SEPA** al IBAN de «Recibir >
+    Euros». El saldo queda en euros digitales. No le vieron costo publicado ni
+    límite.
+  - ⚠️ Por eso la carta le pregunta a Paddle si el pago en dólares a una
+    cuenta de EE. UU. va por ACH y no por SWIFT: si Paddle mandara SWIFT, ARQ
+    lo rechazaría.
   Respaldo: Payoneer. Los «dólares digitales» de Bancolombia (Cuenta Global
   de Wenia) no se confirmó que den datos de cuenta para recibir de Paddle.
 - **Nacionalidad:** Néstor aprobó el 2026-12-14 que la carta diga que es
@@ -209,7 +222,9 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 >   accept, all of them in my own name: (a) a US-dollar account with US bank
 >   details (ACH/wire) or a euro account with European bank details (IBAN),
 >   both provided by the fintech ARQ; (b) Payoneer; or (c) a Colombian bank
->   account?
+>   account? The ARQ US account only accepts domestic ACH or domestic wire
+>   transfers, not SWIFT: would a USD payout to it be sent by ACH? And would a
+>   EUR payout to the IBAN be sent by SEPA?
 >
 > I would appreciate a written answer. Thank you for your time.
 >
@@ -326,7 +341,9 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 >   aceptarían, todas a mi nombre: (a) una cuenta en dólares con datos de
 >   banco de EE. UU. (ACH o transferencia) o una cuenta en euros con datos de
 >   banco europeo (IBAN), las dos de la fintech ARQ; (b) Payoneer; o (c) una
->   cuenta de un banco colombiano?
+>   cuenta de un banco colombiano? La cuenta de EE. UU. de ARQ solo acepta
+>   ACH o transferencias domésticas, no SWIFT: ¿un pago en dólares a esa
+>   cuenta iría por ACH? ¿Y un pago en euros al IBAN iría por SEPA?
 >
 > Les agradecería la respuesta por escrito. Gracias por su tiempo.
 >
