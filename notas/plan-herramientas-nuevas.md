@@ -14,7 +14,7 @@ Estado: ⬜ por hacer · 🟨 en obra · ✅ hecho · ❓ falta una decisión de
 |---|---|---|---|---|
 | 1 | **Arranque guiado con «Mis pares»**: al entrar la primera vez, preguntar qué opera y proponer pares con un toque, sin pantalla vacía | las dos | ✅ (PR, 2026-11-16) | nada |
 | 2 | **Avisos inteligentes por contexto**: noticia de impacto alto para una divisa de tus pares en los próximos ~15-30 min; dos pares de tu lista muy correlacionados (Swing); spread de un par tuyo muy por encima de lo normal | las dos (la correlación solo Swing) | ✅ (PR, 2026-11-16) | nada |
-| 3 | **Planes por app** (Swing, Intradía, Combo) y **pago anticipado con 2 semanas de regalo** | las dos | ❓ | precios y decisión de Néstor; ver abajo |
+| 3 | **Planes por app** (Swing, Intradía, plataforma completa) y **14 días gratis** | las dos | ⬜ precios DECIDIDOS el 2026-12-14; falta construirlo | nada; ver «Precios DECIDIDOS» abajo |
 | 4 | **Insignias de disciplina y aprendizaje** (gamificación ética): premiar usar el stop, respetar el freno del día, completar lecciones; **nunca** premiar ganancias | las dos | ✅ (PR, 2026-11-16; las de lecciones y práctica, cuando existan) | nada (las de lecciones, del curso) |
 | 5 | **Modo práctica** (paper trading ligero): anotar operaciones de práctica que la app sigue con precios reales y resuelve sola, separadas del Diario real | las dos | ✅ (PR, 2026-11-16; hay que publicar las reglas de Firestore) | nada |
 | 6 | **«Qué es y qué no es» obligatorio antes del primer uso de la IA** | las dos | ⬜ | Qwen (fase 5) |
@@ -80,6 +80,36 @@ Barrido** (✅ 2026-11-17).
 7. **Avisos de spread**: el puente de MT5 publica cada 15 min y solo con el PC
    encendido, así que «subió un 50 % en 5 minutos» no se puede; sí «está muy por
    encima de lo normal en la última lectura».
+
+## ✅ Precios DECIDIDOS (Néstor, 2026-12-14)
+
+Eligió por `AskUserQuestion`, con los costos y la competencia delante:
+
+| plan | al mes | fundador (100 primeros, precio para siempre) |
+|---|---:|---:|
+| **Plataforma completa** (Swing + Intradía + curso + Asistente 8/día) | **24,99 USD** | **18,99 USD** |
+| **Una sola app** (Swing o Intradía, con curso y Asistente 5/día) | **16,99 USD** | **12,99 USD** |
+
+- **Prueba: 14 días gratis**, todo abierto; después paga o se cierra solo.
+- **No eligió** precio por país (Venezuela, Argentina…) ni pago anual con
+  descuento. No se construyen. Si cambia de idea, se añaden después.
+- Lo que queda por suscriptor (aprox., con Paddle 5 % + 0,50 y ~2,10 de costos):
+  ~21 USD la completa, ~13,50 una app; ~15,50 y ~10 a precio fundador.
+- Por qué la completa sale más barata que dos sueltas (33,98): es la que se
+  destaca.
+
+**Lo que hay que construir para esto** (punto 3 de la tabla):
+1. Marcar en la ficha de cada miembro **a qué app tiene acceso** (hoy un solo
+   `venceEl` y un solo `aprobado` abren las dos): reglas de Firestore, el
+   robot de vencimientos, la pestaña Miembros y la entrada de cada app.
+2. **8 consultas al Asistente** para la completa (hoy el puente tiene un solo
+   `LIMITE_DIARIO = 5`), y el puente tiene que saber el plan de cada uno.
+3. **Los 14 días** se pueden dar con el mismo `venceEl` (aprobar con
+   vencimiento a 14 días). ⚠️ Antes de prometerlos en la web: confirmar cómo
+   hace Paddle las pruebas gratis (si pide tarjeta) cuando conteste la carta.
+4. **El precio fundador** necesita contar quiénes son los 100 primeros y
+   cobrarles su precio cada mes (en Paddle, un precio aparte o un descuento
+   que no caduca). Se cierra a los 100.
 
 ## Precios: lo que propuso la otra conversación (SIN decidir)
 
