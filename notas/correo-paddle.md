@@ -123,9 +123,9 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 > **About me.** I am an individual (sole trader). I am a Venezuelan national
 > legally residing in Colombia with a PPT (Permiso por Protección Temporal),
 > the official residence and identity document that Colombia issues to
-> Venezuelan migrants. I live in Colombia, I operate the business only from
-> Colombia, and my bank account is Colombian. I understand that Paddle does
-> not serve buyers in Venezuela: I would not sell to Venezuela through Paddle.
+> Venezuelan migrants. I live in Colombia and I operate the business only
+> from Colombia. I understand that Paddle does not serve buyers in Venezuela:
+> I would not sell to Venezuela through Paddle.
 >
 > **What the product is.** Two web apps (installable PWAs), sold as a monthly
 > subscription: one for swing trading (daily candles) and one for intraday
@@ -244,9 +244,9 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 > **Sobre mí.** Soy persona natural. Soy venezolano y vivo legalmente en
 > Colombia con un PPT (Permiso por Protección Temporal), el documento oficial
 > de residencia e identidad que Colombia da a los migrantes venezolanos. Vivo
-> en Colombia, manejo el negocio solo desde Colombia y mi cuenta de banco es
-> colombiana. Entiendo que Paddle no atiende a compradores de Venezuela: no
-> vendería a Venezuela a través de Paddle.
+> en Colombia y manejo el negocio solo desde Colombia. Entiendo que Paddle no
+> atiende a compradores de Venezuela: no vendería a Venezuela a través de
+> Paddle.
 >
 > **Qué es el producto.** Dos apps web (instalables), por suscripción mensual:
 > una para operaciones de varios días (velas diarias) y otra para el mismo día
