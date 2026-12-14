@@ -30,6 +30,18 @@
   desde Colombia. **Venezuela SÍ está**: Paddle bloquea a los compradores de
   Venezuela, y esos suscriptores van por el cobro a mano (Binance o Pago Móvil).
   Paddle paga al vendedor en USD, EUR, GBP, AUD o CAD, nunca en pesos.
+- **Cómo paga Paddle** (su página de ayuda, 2026-12-14): transferencia
+  bancaria, Payoneer y, en algunas cuentas, PayPal, a una cuenta a nombre del
+  vendedor. Un pago en dólares a un banco de EE. UU. por ACH (o en euros a un
+  banco de la zona euro por SEPA) suele ser gratis; si la moneda no coincide
+  con el país del banco va por SWIFT y puede costar 15 dólares.
+- **La cuenta preferida de Néstor: ARQ.** Le da datos de una cuenta en
+  EE. UU. (ACH) y de otra en euros (IBAN) a su nombre. ⚠️ ARQ guarda el saldo
+  en dólares digitales (USDC), no en dólares de banco, sin seguro de depósito.
+  Néstor le pregunta a ARQ (2026-12-14) si sus datos sirven para recibir pagos
+  de una empresa como Paddle; la carta le pregunta lo mismo a Paddle.
+  Respaldo: Payoneer. Los «dólares digitales» de Bancolombia (Cuenta Global
+  de Wenia) no se confirmó que den datos de cuenta para recibir de Paddle.
 - **Nacionalidad:** Néstor aprobó el 2026-12-14 que la carta diga que es
   venezolano con residencia legal en Colombia (PPT) y que opera solo desde
   Colombia. Se dice desde el principio para que no frenen la cuenta después.
@@ -193,7 +205,10 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 >   product be accepted without them (information, course, practice mode,
 >   journal and tools only)?
 > - Can an individual based in Colombia, with a Colombian PPT residence
->   permit, sell through Paddle and receive payouts in USD to a Colombian bank
+>   permit, sell through Paddle? For payouts, which of these would you
+>   accept, all of them in my own name: (a) a US-dollar account with US bank
+>   details (ACH/wire) or a euro account with European bank details (IBAN),
+>   both provided by the fintech ARQ; (b) Payoneer; or (c) a Colombian bank
 >   account?
 >
 > I would appreciate a written answer. Thank you for your time.
@@ -307,8 +322,11 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 >   de «señales y estrategias de trading», ¿aceptarían el producto sin ellos
 >   (solo información, curso, modo práctica, diario y herramientas)?
 > - ¿Puede una persona natural que vive en Colombia, con permiso de residencia
->   PPT, vender con Paddle y recibir los pagos en dólares en una cuenta de un
->   banco colombiano?
+>   PPT, vender con Paddle? Para recibir los pagos, ¿cuál de estas opciones
+>   aceptarían, todas a mi nombre: (a) una cuenta en dólares con datos de
+>   banco de EE. UU. (ACH o transferencia) o una cuenta en euros con datos de
+>   banco europeo (IBAN), las dos de la fintech ARQ; (b) Payoneer; o (c) una
+>   cuenta de un banco colombiano?
 >
 > Les agradecería la respuesta por escrito. Gracias por su tiempo.
 >
