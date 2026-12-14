@@ -110,6 +110,28 @@ de texto grande. Si el formulario no tiene cuadro de texto, se manda igual y se
 responde con la carta al correo que mande ventas. No hay un correo de ventas
 público; `sellers@paddle.com` es para quien ya tiene cuenta.
 
+### ✅ ENVIADA el 2026-12-14
+
+El formulario de paddle.com/demo **no acepta correos de Gmail** («Please enter
+a business email address»), así que se hizo de otra forma:
+
+1. Néstor creó una **cuenta gratis de Paddle** con el botón «Empezar» (ese sí
+   acepta Gmail). Datos que puso: categoría «Productos digitales o SaaS» (NO
+   «Servicios financieros»); sede Colombia; tipo **Autónomo** (vende con su
+   nombre, el del PPT); ingresos «Not yet live»; web
+   `nestor-forex.github.io/Nestor-forex/`; su dirección de casa (no se escribe
+   aquí). La cuenta queda en directo pero **sin integrar nada**: catálogo,
+   checkout y pagos se tocan solo si Paddle acepta el producto.
+2. Mandó la carta en inglés de abajo, desde su Gmail (el mismo de la cuenta),
+   a `sellers@paddle.com`, con el asunto de abajo.
+
+**Pendiente:** la respuesta de Paddle. Cuando llegue, se copia aquí y se lee
+con Néstor antes de construir nada. Si piden verificar identidad o datos del
+banco, se revisa antes de llenarlos.
+
+📌 Antes de cobrar, Paddle revisa la web: pide precios, términos de uso y
+política de privacidad publicados. Eso es parte de la página de venta pendiente.
+
 ## El correo (en inglés, porque Paddle trabaja en inglés)
 
 **Asunto:** Pre-application question: a structured information and education platform for currency traders
@@ -123,9 +145,9 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 > **About me.** I am an individual (sole trader). I am a Venezuelan national
 > legally residing in Colombia with a PPT (Permiso por Protección Temporal),
 > the official residence and identity document that Colombia issues to
-> Venezuelan migrants. I live in Colombia, I operate the business only from
-> Colombia, and my bank account is Colombian. I understand that Paddle does
-> not serve buyers in Venezuela: I would not sell to Venezuela through Paddle.
+> Venezuelan migrants. I live in Colombia and I operate the business only
+> from Colombia. I understand that Paddle does not serve buyers in Venezuela:
+> I would not sell to Venezuela through Paddle.
 >
 > **What the product is.** Two web apps (installable PWAs), sold as a monthly
 > subscription: one for swing trading (daily candles) and one for intraday
@@ -244,9 +266,9 @@ público; `sellers@paddle.com` es para quien ya tiene cuenta.
 > **Sobre mí.** Soy persona natural. Soy venezolano y vivo legalmente en
 > Colombia con un PPT (Permiso por Protección Temporal), el documento oficial
 > de residencia e identidad que Colombia da a los migrantes venezolanos. Vivo
-> en Colombia, manejo el negocio solo desde Colombia y mi cuenta de banco es
-> colombiana. Entiendo que Paddle no atiende a compradores de Venezuela: no
-> vendería a Venezuela a través de Paddle.
+> en Colombia y manejo el negocio solo desde Colombia. Entiendo que Paddle no
+> atiende a compradores de Venezuela: no vendería a Venezuela a través de
+> Paddle.
 >
 > **Qué es el producto.** Dos apps web (instalables), por suscripción mensual:
 > una para operaciones de varios días (velas diarias) y otra para el mismo día
