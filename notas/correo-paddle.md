@@ -110,6 +110,28 @@ de texto grande. Si el formulario no tiene cuadro de texto, se manda igual y se
 responde con la carta al correo que mande ventas. No hay un correo de ventas
 público; `sellers@paddle.com` es para quien ya tiene cuenta.
 
+### ✅ ENVIADA el 2026-12-14
+
+El formulario de paddle.com/demo **no acepta correos de Gmail** («Please enter
+a business email address»), así que se hizo de otra forma:
+
+1. Néstor creó una **cuenta gratis de Paddle** con el botón «Empezar» (ese sí
+   acepta Gmail). Datos que puso: categoría «Productos digitales o SaaS» (NO
+   «Servicios financieros»); sede Colombia; tipo **Autónomo** (vende con su
+   nombre, el del PPT); ingresos «Not yet live»; web
+   `nestor-forex.github.io/Nestor-forex/`; su dirección de casa (no se escribe
+   aquí). La cuenta queda en directo pero **sin integrar nada**: catálogo,
+   checkout y pagos se tocan solo si Paddle acepta el producto.
+2. Mandó la carta en inglés de abajo, desde su Gmail (el mismo de la cuenta),
+   a `sellers@paddle.com`, con el asunto de abajo.
+
+**Pendiente:** la respuesta de Paddle. Cuando llegue, se copia aquí y se lee
+con Néstor antes de construir nada. Si piden verificar identidad o datos del
+banco, se revisa antes de llenarlos.
+
+📌 Antes de cobrar, Paddle revisa la web: pide precios, términos de uso y
+política de privacidad publicados. Eso es parte de la página de venta pendiente.
+
 ## El correo (en inglés, porque Paddle trabaja en inglés)
 
 **Asunto:** Pre-application question: a structured information and education platform for currency traders
