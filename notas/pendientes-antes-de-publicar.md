@@ -210,3 +210,88 @@ para antes de publicar, junto con la caja fuerte:
   («Lo que dicen los suscriptores»). Cuando exista la página de venta, van ahí.
 - Solo pueden escribir los miembros aprobados. Si algún día se quieren
   opiniones de visitantes de la web sin cuenta, hace falta un antispam.
+
+## 13. El nombre, la marca y la parte legal (revisado el 2026-12-14)
+
+⚠️ **Néstor pidió que se lo recuerde cuando las apps estén listas para
+publicarse:** antes de salir hay que registrar todo esto. Nada está comprado
+ni radicado todavía.
+
+### El nombre propuesto: «Nestor Forex Desk»
+
+Revisado por él mismo con capturas, el 2026-12-14:
+
+| dónde | resultado |
+|---|---|
+| dominio `nestorforexdesk` | ✅ libre en .com y en todas las terminaciones (Namecheap y GoDaddy) |
+| marcas de Colombia (SIC, SIPI) | ✅ 0 «Nestor Forex». Con «NESTOR» salen 5: dos caducadas (clases 35 y 36), una negada (34), y dos vigentes que no tocan el negocio (hamburguesas, clase 43; ropa, clase 25) |
+| marcas de Estados Unidos (USPTO) | ✅ 0 «nestor forex» |
+| marcas del mundo (OMPI) | ⚠️ 788 marcas «NESTOR» vigentes, algunas en clases que sí tocan el negocio: Canadá (EspaceProprio, 9 y 36), Francia (NILE, 9-38-42; otras en 42), Indonesia (42), Reino Unido y UE (41), España (RACC, 9). La búsqueda exacta «NESTOR FOREX» se quedó cargando y no terminó |
+
+Lectura (no es consejo legal): «Nestor» solo está muy usado, así que la marca
+tiene que ser el nombre completo. En Colombia no choca nada. Si algún día se
+vende en Canadá o en Europa, que lo mire un abogado de marcas allí.
+
+**Su cuenta de la SIC (SIPI) ya existe**, usuario NestorMM, persona natural
+con su PPT (en la lista sale como «Documento Temporal»). La vinculación de la
+persona quedó pendiente de revisión por la SIC desde el 2026-12-14. El
+buscador gratis está en Signos Distintivos → Buscar Signos Distintivos →
+Búsqueda Avanzada → casilla «Denominación».
+
+### El dominio
+
+**Namecheap**, `nestorforexdesk.com`: unos 12 USD el primer año y unos 16 USD
+cada año después. GoDaddy obliga a pagar 3 años de una vez (~170.000 COP) y
+después cobra ~85.000 COP al año: a la larga Namecheap sale más barato.
+
+### Registrar la marca en la SIC (tarifas 2026, Resolución 6167)
+
+- Lo hace una **persona natural sin empresa**; no exige abogado.
+- **Primera clase: 1.347.500 COP en línea**; cada clase adicional, 673.500.
+  Para 2027 suben un 6,96 %.
+- **Descuento del 25 %** si antes se recibe orientación de un **CATI** (centros
+  gratuitos de la SIC, casi siempre en universidades) o del CIGEPI. Confirmar
+  si aplica a persona natural sin matrícula.
+- El descuento de microempresa exige estar inscrito en el registro mercantil.
+- Clases que le tocan: **9** (apps), **41** (el curso), **42** (software en
+  línea). La **36** (servicios financieros) se decide con el abogado. Se puede
+  empezar con una sola clase para gastar menos.
+- Tarda 6-8 meses si nadie se opone y protege 10 años. Una vez radicada, la
+  solicitud y sus datos son públicos.
+
+### Impuestos y registro: el camino más barato y legal (investigado el 2026-12-14)
+
+Néstor teme pagar impuestos por algo que quizá no le dé dinero. Lo que se
+averiguó (fuentes de prensa y firmas contables, **no consejo legal**: un
+contador tiene que confirmarlo antes de cobrar):
+
+- **El impuesto es sobre lo que se gana, no sobre estar registrado.** Tener
+  RUT no cuesta nada.
+- **RUT** como persona natural, gratis en la DIAN. Con PPT se puede sacar.
+- **No responsable de IVA** mientras los ingresos del año estén por debajo de
+  **3.500 UVT** (unos 183 millones de pesos en 2026, con la UVT de $52.374).
+- **Renta:** se **declara** solo si los ingresos brutos del año pasan de
+  **1.400 UVT** (unos 73 millones en 2026). Y se **paga** solo por la renta
+  líquida por encima de **1.090 UVT** (unos 57 millones): por debajo, la tabla
+  es 0 %.
+- **Cámara de Comercio:** el Código de Comercio obliga a matricularse a quien
+  ejerce el comercio de forma profesional (art. 10, 19 y 20). Las profesiones
+  liberales no lo son (art. 23, num. 5), pero una plataforma de suscripciones
+  probablemente sí cuenta como «empresa de servicios» (art. 20, num. 14). **Lo
+  confirma la Cámara de Comercio de su ciudad o un contador.** Si hace falta,
+  la matrícula de persona natural se paga según los activos y se renueva cada
+  año antes del 31 de marzo; con ella podrían venir el impuesto municipal ICA
+  y la contabilidad.
+- **No hace falta una S.A.S. para empezar**: sale más cara (contabilidad,
+  contador, declaraciones) aunque no se venda nada.
+- **Paddle como «Merchant of Record»** cobra al cliente y le factura él, y
+  después le paga a Néstor. Qué cuenta como «exportación de servicios» y cómo
+  se prueba ante la DIAN lo confirma el contador.
+- **Factura electrónica:** las fuentes no coinciden sobre si un no
+  responsable de IVA por debajo de 3.500 UVT tiene que facturar. Lo confirma
+  el contador.
+
+Recomendación que se le dio: arrancar como **persona natural con RUT**,
+preguntar a la Cámara de Comercio si hace falta la matrícula, cobrar por
+Paddle, registrar la marca en **una clase** con el descuento CATI, y pagar
+**una sola consulta a un contador** antes de cobrar la primera suscripción.

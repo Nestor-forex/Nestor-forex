@@ -18706,3 +18706,23 @@ publicar las reglas de Firestore** o enviar dice «falta activar el permiso».
 El nombre del Historial pasó a **«Medición de la app»** (botón, título,
 comparación de reglas e interruptores de avisos, 13 idiomas). Los videos que
 enseñan el botón viejo no se regrabaron.
+
+---
+
+# Argumento para la presentación: «No gano nada porque operes más» (2026-12-12)
+
+Néstor pidió guardarlo para la presentación a los suscriptores:
+
+> **No gano nada porque operes más: ningún bróker me paga por eso.**
+
+Va al lado de lo que hacen muchas academias en español: son «gratis» si se
+deposita en el bróker que recomiendan, porque cobran comisión por cada operación
+del cliente. Aquí no hay ningún acuerdo con brókers, así que la plataforma no
+tiene ningún interés en que el suscriptor opere de más. ⚠️ Solo se puede decir
+mientras sea verdad: si algún día hay un acuerdo de afiliado con un bróker, esta
+frase se quita.
+
+Y queda decidido que la **plataforma completa (Swing + Intradía) trae 8
+consultas diarias al Asistente** en vez de 5. Precios y nombre siguen sin
+decidir: ver `notas/plan-herramientas-nuevas.md`, sección de precios del
+2026-12-12.
