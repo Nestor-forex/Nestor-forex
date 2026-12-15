@@ -70,3 +70,24 @@ detrás.
 - Wompi: https://wompi.co/assets/downloadble/reglamento-Comercios-Colombia.pdf
 - Dodo: https://docs.dodopayments.com/miscellaneous/merchant-acceptance
 - Comparativa: https://paymentpick.com/accepts/trading-education/
+
+## Otras que se propusieron después, y por qué no (2026-12-15)
+
+Néstor trajo una lista hecha por otra IA. Comprobadas en sus propias páginas:
+
+| propuesta | qué es de verdad | por qué no sirve hoy |
+|---|---|---|
+| **Soar Payments** | cuenta mercantil de alto riesgo (EE. UU.) | **prohíbe «Forex and unregulated financial products»** y **solo acepta empresas de EE. UU. con dueño con número de seguro social** (soarpay.com/faq) |
+| **PaymentCloud** | cuenta mercantil de alto riesgo (EE. UU.) | trabaja **solo con bancos de EE. UU.** y pide licencia de negocio, EIN o SSN y cuenta bancaria de allá; las señales y la educación de forex no las nombra |
+| **Sellix** | tienda que se conecta a TU Stripe/PayPal/cripto; **no es Merchant of Record** | los impuestos y los contracargos son tuyos; Stripe no está en Colombia; y **su web principal fue incautada en agosto de 2025** («Operation Talent»). Hoy sellix.gg es solo cripto |
+| FinBridge / EMS (cuentas «offshore») | procesadores fuera de tu país | según PaymentCloud, una cuenta offshore cuesta **4,5-12 % por cobro y retiene 10-20 %** de lo vendido durante 90-180 días, y muchas piden una empresa local. No se leyeron sus páginas |
+| NowPayments / cripto | pasarela cripto | sirve como **segunda vía**, no como la principal: deja fuera a quien no usa cripto, y los impuestos son tuyos |
+
+⚠️ **Lo que NO se hace de esa lista:** «cambiar la semántica» para que el
+revisor no vea lo que la app enseña. La pantalla de Experimentos tiene
+dirección, Stop-loss y Take-profit; si el procesador lo descubre después, cierra
+la cuenta y retiene el dinero. Se describe la app tal como es (información y
+formación, experimentos medidos a la vista), que además es lo que Creem pide.
+
+✅ **Lo que SÍ vale de esa lista:** aceptar el aviso con una casilla al entrar
+por primera vez (hoy la bienvenida lo dice, pero no se acepta).
