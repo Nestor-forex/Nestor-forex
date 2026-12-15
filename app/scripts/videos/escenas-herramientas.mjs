@@ -1101,7 +1101,7 @@ export const ESCENAS_HERRAMIENTAS = {
       await desmarcar(p)
       const hoy = p.getByText(es.experimentos.hoyTitulo, { exact: true }).first()
       if (await hoy.count()) {
-        await llevar(p, hoy, 60)
+        await llevar(p, hoy, 160)
         await marcar(p, hoy)
         await r('Más abajo, «Lo que señalan hoy»: las señales del día de cada regla en pruebas, con sus niveles. Pueden repetir un par de la app con la dirección contraria.')
         await espera(p, 6.2)

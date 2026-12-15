@@ -18874,3 +18874,41 @@ Lemon Squeezy cierra (31-03-2027) y la sustituye Stripe Managed Payments, que
 Kong, Japón y Singapur**. Stripe ni siquiera está disponible para negocios de
 Colombia. Solo con una empresa en EE. UU. (Stripe Atlas), con su coste y sus
 impuestos. No se les escribió.
+
+---
+
+# Videos de Experimentos, Comunidad y Soporte, y plataformas de pago (2026-12-15). En las dos apps
+
+Néstor: «debes hacer los videos de lo último que hemos hecho» y «busca e
+investiga plataformas como las de Paddle que nos permitan ofrecer nuestras apps
+sin esas restricciones».
+
+## Los tres videos
+
+`h-experimentos`, `h-comunidad` y `h-soporte` en `herramientas.js` (gemelo) y
+`escenas-herramientas.mjs` (gemelo), con voz Studio-B en las dos apps.
+
+- **El banco de grabación dobla ahora `useComunidad` y `useSoporte`**
+  (`dobles.js`, `vite.config.js`). En memoria, y **sin publicaciones ni
+  opiniones de otros miembros**: inventarlas sería fabricar testimonios. Lo que
+  escribe el usuario de ejemplo pasa por las mismas revisiones de la app
+  (`revisarPublicacion`, `revisarOpinion`, `revisarMensaje`), así que el video
+  enseña el freno de verdad a «Compro EUR/USD en 1.1650 con stop…».
+- **La respuesta del soporte es de EJEMPLO** (`window.__respuestaDeEjemplo`) y
+  el rótulo lo dice.
+- El texto de la ficha del soporte lee `HORAS_RESPUESTA`.
+- ⚠️ **Dos grabaciones a la vez con la MISMA carpeta de datos chocan**:
+  `grabar.mjs` usa `<datos>/../grabando-<id>` y la segunda borra la de la
+  primera (pasó; se regrabó). Grabar una app detrás de la otra, o con carpetas
+  de datos distintas.
+- 21 frases nuevas de voz, ~2.200 caracteres de Google.
+
+## Plataformas de pago
+
+Todo en `notas/plataformas-de-pago.md`. Resumen: **FastSpring** (no nombra el
+trading; acepta Colombia), **Creem** (lo restringe, no lo prohíbe: pide método
+publicado y registro con fecha que no se pueda editar, que estas apps ya
+tienen) y **Whop** (no lo prohíbe; paga a Colombia; los impuestos son del
+vendedor). Prohíben las señales: Paddle, Dodo, Polar, Kelviq, Onflay, Waffo,
+Ruba, Fungies. ⚠️ Antes de escribirles hace falta un **dominio propio** (Creem
+no acepta `github.io`).
