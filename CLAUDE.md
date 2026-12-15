@@ -18726,3 +18726,72 @@ Y queda decidido que la **plataforma completa (Swing + Intradía) trae 8
 consultas diarias al Asistente** en vez de 5. Precios y nombre siguen sin
 decidir: ver `notas/plan-herramientas-nuevas.md`, sección de precios del
 2026-12-12.
+
+---
+
+# Los planes de suscripción, construidos (2026-12-15). En las dos apps
+
+Precios decididos el 2026-12-14 (completa 24,99, una app 16,99, fundador
+18,99 / 12,99, 14 días gratis) y, el 2026-12-15, que la prueba tenga **2
+preguntas al día al Asistente y sin internet**. Lo que falta es el cobro: la
+pasarela (Paddle contestó con una preocupación seria, ver
+`notas/correo-paddle.md`).
+
+```
+src/lib/planes.js             qué abre cada plan y cuántas preguntas da   GEMELO
+src/components/SinPlan.jsx    «tu plan no incluye esta app»               GEMELO
+scripts/prueba-planes.mjs                                                 GEMELO
+src/lib/useAuthUser.js        perfilEstado 'sinPlan'                       GEMELO
+src/lib/useMembers.js         fijarPlan · darPrueba · fijarFundador        GEMELO
+src/components/MiembrosTab.jsx   plan, «Prueba de 14 días», Fundador       GEMELO
+src/components/QwenAnalizador.jsx  preguntas e internet según el plan     GEMELO
+puente-qwen/worker.js         límites por plan y techo de pruebas         solo Swing
+firestore.rules               `plan` y `fundador`, solo el administrador  GEMELO
+scripts/lib/push-envio.mjs    avisos de experimentos solo con esa app     PRIMO
+```
+
+| plan (`users/{uid}.plan`) | abre | preguntas al día | internet |
+|---|---|---:|---|
+| `completa` (o SIN plan) | las dos | 8 | sí |
+| `swing` / `intradia` | una | 5 | sí |
+| `prueba` | las dos | 2 | **no** |
+
+## Las decisiones que no hay que ablandar
+
+⚠️ **UNA FICHA SIN `plan` ES LA COMPLETA.** Son los miembros de antes de los
+planes: no se les quita nada. **PERO UN PLAN QUE NO SE RECONOCE NO ABRE NADA**
+(`planDe` devuelve `null`): solo lo escribe el administrador, así que es un
+error, y abrir de más regala el producto en silencio. Las reglas de Firestore
+solo le dejan al administrador escribir uno de los cuatro.
+
+⚠️ **LA PRUEBA SE DA CON SU BOTÓN, NUNCA CON LA LISTA**: «Prueba de 14 días»
+aprueba, pone `plan: 'prueba'` y `venceEl` a 14 días desde hoy. Una prueba sin
+fecha no se acabaría nunca. La cierra el mismo robot de vencimientos.
+
+⚠️ **LAS PREGUNTAS DE PRUEBA GASTAN DE SU PROPIO TECHO** (`p:` en el KV, 100
+al día, unos 35 centavos), nunca del de la cuenta (`t:`, 400): 500 personas
+probando no pueden dejar sin Asistente a quien paga. Con internet marcado, el
+puente contesta `sinInternetPrueba` en vez de responder sin internet a
+escondidas.
+
+⚠️ **LAS CIFRAS DE PREGUNTAS ESTÁN DOS VECES** (`PLANES` de `planes.js` y
+`PLANES_PUENTE` del puente, que no puede importar nada). `prueba-qwen.mjs`
+falla si se separan.
+
+⚠️ **El fundador es solo una marca** (`fundador: true`, tope 100 en la
+pantalla). Cobrarle su precio lo hará la pasarela.
+
+## ⚠️ Lo que tiene que hacer Néstor para que funcione
+
+1. **Pegar otra vez `puente-qwen/worker.js` en Cloudflare.** Sin eso, el puente
+   sigue dando 5 preguntas a todos y no conoce la prueba.
+2. **Publicar las reglas de Firestore** (Actions → «Publicar las reglas de
+   Firestore», casilla «aplicar»). Sin eso, elegir un plan o marcar fundador
+   dice «no hay permiso».
+3. Antes de abrir las pruebas al público: **subir el tope de la llave
+   `puente-cloudflare` en OpenRouter** (hoy 3 USD/mes).
+
+📌 Cuánto cuestan 500 personas en 14 días de prueba (calculado el 2026-12-15):
+~12 USD de uso normal y ~50 USD como mucho con los techos de antes; con 2
+preguntas, sin internet y techo propio, el peor caso de la prueba baja a ~15.
+Los precios de Twelve Data no suben con más gente: el programa los baja una vez.

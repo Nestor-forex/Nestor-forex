@@ -15,6 +15,7 @@ import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSenti
 import { PRECIOS, juzgar, precioDeLista, cruzarConLista, filtroDe } from './sonda-qwen.mjs'
 import es from '../src/lib/i18n/textos/es.js'
 import * as app from '../src/lib/qwen.js'
+import { PLANES } from '../src/lib/planes.js'
 
 let fallos = 0
 const ok = (cond, msg) => {
@@ -37,12 +38,14 @@ function sse(contenido, uso = { prompt_tokens: 100, completion_tokens: 20 }) {
   return trozos.map((t) => `data: ${JSON.stringify({ model: 'qwen3.7-plus', choices: [{ delta: { content: t } }] })}`).join('\n\n') + `\n\ndata: ${JSON.stringify({ choices: [], usage: uso })}\n\ndata: [DONE]\n`
 }
 /** Un fetch de mentira: Firestore contesta la ficha, Qwen contesta `respuesta`. */
-function falsoFetch({ estado = 'aprobado', firestoreStatus = 200, qwenStatus = 200, respuesta = 'hola' } = {}) {
+function falsoFetch({ estado = 'aprobado', plan, firestoreStatus = 200, qwenStatus = 200, respuesta = 'hola' } = {}) {
   const llamadas = []
   const f = async (url, init) => {
     llamadas.push({ url, init })
     if (url.includes('firestore.googleapis.com')) {
-      return new Response(JSON.stringify({ fields: { estado: { stringValue: estado } } }), { status: firestoreStatus })
+      const fields = { estado: { stringValue: estado } }
+      if (plan !== undefined) fields.plan = { stringValue: plan }
+      return new Response(JSON.stringify({ fields }), { status: firestoreStatus })
     }
     if (url.includes('/chat/completions')) return new Response(qwenStatus === 200 ? sse(respuesta) : 'error de Qwen', { status: qwenStatus })
     return new Response('?', { status: 404 })
@@ -133,7 +136,7 @@ ok(puente.diaLocal(Date.parse('2026-11-15T03:00:00Z')) === '2026-11-14', 'el dí
 // ── 5 · La puerta ─────────────────────────────────────────────────────────
 console.log('\n5 · La puerta')
 const env = () => ({ OPENROUTER_KEY: 'llave-de-prueba', CUENTAS: kv() })
-const at = (req, e, f) => puente.atender(req, e, { fetchFn: f ?? falsoFetch(), ahoraMs: AHORA })
+const at = (req, e, f) => puente.atender(req, e, { fetchFn: f ?? falsoFetch({ plan: 'swing' }), ahoraMs: AHORA })
 ok((await at(pedido(), { CUENTAS: kv() })).status === 503, 'sin llave no atiende a nadie, y lo dice (503)')
 ok((await at(pedido(), { OPENROUTER_KEY: 'x' })).status === 503, 'sin contador tampoco (503)')
 ok((await at(pedido(), { QWEN_KEY: 'llave-vieja', CUENTAS: kv() })).status === 200, 'con la llave vieja de Alibaba (`QWEN_KEY`) también atiende, por si vuelve')
@@ -145,11 +148,11 @@ ok((await at(pedido({ tarea: 'borrarTodo' }), env())).status === 400, 'una tarea
 ok((await at(pedido({ tarea: 'explica', datos: { x: 'a'.repeat(30000) } }), env())).status === 413, 'datos enormes: 413')
 
 const e1 = env()
-const fq = falsoFetch({ respuesta: 'texto de Qwen' })
+const fq = falsoFetch({ respuesta: 'texto de Qwen', plan: 'swing' })
 const resp = await at(pedido(), e1, fq)
 const cuerpo = await resp.json()
 ok(resp.status === 200 && cuerpo.texto === 'texto de Qwen', 'una persona aprobada recibe la respuesta')
-ok(cuerpo.usadas === 1 && cuerpo.limite === 5, 'y sabe cuántas lleva de cuántas (1 de 5)')
+ok(cuerpo.usadas === 1 && cuerpo.limite === 5, 'y sabe cuántas lleva de cuántas (1 de 5, plan de una app)')
 const llamadaQwen = fq.llamadas.find((l) => l.url.includes('chat/completions'))
 ok(llamadaQwen?.init.headers.authorization === 'Bearer llave-de-prueba', 'la llave va solo en la llamada a Qwen')
 const fsLlamada = fq.llamadas.find((l) => l.url.includes('firestore'))
@@ -163,7 +166,7 @@ const e2 = env()
 for (let i = 0; i < 5; i++) await at(pedido(), e2)
 const sexta = await at(pedido(), e2)
 ok(sexta.status === 429 && (await sexta.json()).codigo === 'limiteDiario', 'la sexta del día: 429 «límite diario»')
-const otroDia = await puente.atender(pedido(undefined, { tok: token({ exp: AHORA / 1000 + 3 * 86400 }) }), e2, { fetchFn: falsoFetch(), ahoraMs: AHORA + 24 * 3600 * 1000 })
+const otroDia = await puente.atender(pedido(undefined, { tok: token({ exp: AHORA / 1000 + 3 * 86400 }) }), e2, { fetchFn: falsoFetch({ plan: 'swing' }), ahoraMs: AHORA + 24 * 3600 * 1000 })
 ok(otroDia.status === 200, 'al día siguiente vuelve a tener 5')
 
 const e3 = env()
@@ -177,7 +180,43 @@ let ultimaAdmin
 for (let i = 0; i < 60; i++) ultimaAdmin = await at(pAdmin(i), eAdmin)
 ok(ultimaAdmin.status === 200 && eAdmin.CUENTAS.m.get(`u:abcdefghij12345:2026-11-14`) === '60', 'el administrador NO tiene límite (60 consultas en un día, y sigue)')
 ok((await ultimaAdmin.json()).limite === null, 'y al teléfono le llega `limite: null` (Infinity no existe en JSON)')
-ok(puente.limiteDe(puente.CORREO_ADMIN) === Infinity && puente.limiteDe('socio@example.com') === 5, 'el límite de 5 es solo para los suscriptores')
+ok(puente.limiteDe(puente.CORREO_ADMIN) === Infinity && puente.limiteDe('socio@example.com', 'swing') === 5, 'el límite es solo para los suscriptores')
+
+// ── 5a · Los planes (2026-12-15) ─────────────────────────────────────────
+console.log('\n5a · Los planes')
+ok(puente.limiteDe('socio@example.com', 'completa') === 8 && puente.limiteDe('socio@example.com', undefined) === 8, 'la completa (y una ficha SIN plan, los de antes) da 8')
+ok(puente.limiteDe('socio@example.com', 'swing') === 5 && puente.limiteDe('socio@example.com', 'intradia') === 5, 'una sola app da 5')
+ok(puente.limiteDe('socio@example.com', 'prueba') === 2, 'la prueba gratis da 2')
+ok(puente.limiteDe('socio@example.com', 'premium') === 0 && puente.planDeFicha('toString') === null, 'un plan que no se reconoce no da ninguna')
+ok(puente.limiteDe(puente.CORREO_ADMIN, 'prueba') === Infinity, 'el administrador sigue sin límite, tenga el plan que tenga')
+for (const [p, def] of Object.entries(PLANES)) ok(puente.limiteDe('x@y.z', p) === def.consultas, `el puente y la app dicen lo mismo del plan «${p}» (${def.consultas})`)
+ok(Object.keys(puente.PLANES_PUENTE).sort().join() === Object.keys(PLANES).sort().join(), 'los dos conocen los mismos planes')
+const ePlan = env()
+const fPlan = falsoFetch({ plan: 'completa' })
+for (let i = 0; i < 8; i++) await at(pedido({ tarea: 'libre', datos: { pregunta: `p${i}` } }), ePlan, fPlan)
+const novena = await at(pedido({ tarea: 'libre', datos: { pregunta: 'p9' } }), ePlan, fPlan)
+ok(novena.status === 429, 'la completa: la novena del día ya no (429)')
+ok((await at(pedido(), env(), falsoFetch({ plan: 'premium' }))).status === 403, 'un plan que no se reconoce: 403 «sinPlan»')
+// La prueba gratis: sin internet, y en su propio techo.
+const fPr = falsoFetch({ plan: 'prueba', respuesta: `hola ${puente.AVISO_CORTO}` })
+const ePr = env()
+const rPrWeb = await at(pedido({ tarea: 'libre', internet: true, datos: { pregunta: 'x' } }), ePr, fPr)
+ok(rPrWeb.status === 403 && (await rPrWeb.json()).codigo === 'sinInternetPrueba', 'la prueba gratis NO busca en internet: 403 «sinInternetPrueba» y lo dice')
+ok(!ePr.CUENTAS.m.has('u:abcdefghij12345:2026-11-14'), 'y no gasta la consulta')
+await at(pedido({ tarea: 'libre', datos: { pregunta: 'a' } }), ePr, fPr)
+ok(ePr.CUENTAS.m.get('p:2026-11-14') === '1' && !ePr.CUENTAS.m.has('t:2026-11-14'), 'una pregunta de prueba cuenta en el techo de PRUEBAS, no en el de toda la cuenta')
+await at(pedido({ tarea: 'libre', datos: { pregunta: 'b' } }), ePr, fPr)
+const rPr3 = await at(pedido({ tarea: 'libre', datos: { pregunta: 'c' } }), ePr, fPr)
+ok(rPr3.status === 429 && (await rPr3.json()).limite === 2, 'la tercera del día de una prueba: 429 (tiene 2)')
+const ePrT = env()
+ePrT.CUENTAS.m.set('p:2026-11-14', String(puente.TECHO_PRUEBA_DIARIO))
+const rPrT = await at(pedido({ tarea: 'libre', datos: { pregunta: 'x' } }), ePrT, fPr)
+ok(rPrT.status === 429 && (await rPrT.json()).codigo === 'techoPrueba', 'con el techo de pruebas lleno: 429 «techoPrueba»')
+const rPaga = await at(pedido({ tarea: 'libre', datos: { pregunta: 'x' } }), ePrT, falsoFetch({ plan: 'completa', respuesta: `hola ${puente.AVISO_CORTO}` }))
+ok(rPaga.status === 200, 'y quien PAGA sigue preguntando aunque las pruebas hayan llenado el suyo')
+const ePrTotal = env()
+ePrTotal.CUENTAS.m.set('t:2026-11-14', String(puente.TECHO_DIARIO_TOTAL))
+ok((await at(pedido({ tarea: 'libre', datos: { pregunta: 'x' } }), ePrTotal, fPr)).status === 200, 'el techo de la cuenta lleno no frena a las pruebas (van en el suyo)')
 
 const eTecho = env()
 eTecho.CUENTAS.m.set('t:2026-11-14', String(puente.TECHO_DIARIO_TOTAL))
@@ -368,6 +407,7 @@ console.log('\nLa app y el puente dicen lo mismo (2026-12-06)')
   ok(app.ROTULO_OPINION === puente.ROTULO_OPINION, 'el rótulo de la opinión es el mismo')
   ok(app.MAX_PREGUNTA === puente.MAX_PREGUNTA, 'el tope de letras de la pregunta es el mismo')
   ok(app.LIMITE_DIARIO === puente.LIMITE_DIARIO, 'las consultas al día que dice la pantalla son las del puente')
+  for (const c of ['sinPlan', 'sinInternetPrueba', 'techoPrueba']) ok(app.CODIGOS.includes(c), `la pantalla sabe decir «${c}», que ahora contesta el puente`)
   ok(app.TAREAS_APP.every((x) => x in puente.TAREAS), 'cada tarea que pide la app existe en el puente')
   ok(JSON.stringify(app.TAREAS_CON_INTERNET) === JSON.stringify(puente.TAREAS_CON_INTERNET), 'las tareas que pueden buscar en internet son las mismas en la app y en el puente')
   ok(puente.ORIGENES.includes(new URL(app.URL_PUENTE).protocol === 'https:' ? 'https://nestor-forex.github.io' : ''), 'el puente deja llamar desde la página de las apps')
