@@ -62,7 +62,21 @@ export const CORREO_ADMIN = 'nesdian2204@gmail.com'
 // del mundo recibe la respuesta sin el permiso de CORS y el navegador la tira.
 export const ORIGENES = ['https://nestor-forex.github.io', 'http://localhost:5173', 'http://localhost:4173']
 
+// LOS PLANES (2026-12-15): las preguntas al día dependen del plan de la ficha.
+// ⚠️ Son los mismos números de `PLANES` en `app/src/lib/planes.js`; este
+// archivo vive pegado en Cloudflare y no puede importarlo, así que
+// `prueba-qwen.mjs` falla si las dos copias se separan.
+//   una sola app (Swing o Intradía)  5
+//   plataforma completa              8 (una ficha SIN plan también: son los de antes)
+//   prueba gratis                    2, y sin internet
 export const LIMITE_DIARIO = 5
+export const LIMITE_COMPLETA = 8
+export const LIMITE_PRUEBA = 2
+export const PLANES_PUENTE = Object.freeze({ completa: LIMITE_COMPLETA, swing: LIMITE_DIARIO, intradia: LIMITE_DIARIO, prueba: LIMITE_PRUEBA })
+// ⚠️ Las preguntas de las PRUEBAS GRATIS gastan de su propio techo y NUNCA del
+// de toda la cuenta (Néstor, 2026-12-15): 500 personas probando no pueden
+// dejar sin Asistente a quien paga. 100 al día son unos 35 centavos de dólar.
+export const TECHO_PRUEBA_DIARIO = 100
 // ⚠️ El administrador NO tiene límite propio (Néstor, 2026-12-06: «ese límite
 // es solamente para los suscriptores, no para mí»). Lo único que le frena es el
 // techo de toda la cuenta de abajo y los topes de gasto de OpenRouter, que
@@ -502,6 +516,8 @@ export async function fichaDe(uid, token, fetchFn = fetch) {
   return {
     estado: f.estado?.stringValue ?? null,
     email: f.email?.stringValue?.toLowerCase() ?? null,
+    // `undefined` si la ficha no tiene plan: es la plataforma completa.
+    plan: f.plan?.stringValue,
   }
 }
 
@@ -510,8 +526,20 @@ export function diaLocal(ahoraMs = Date.now()) {
   return new Date(ahoraMs + DESFASE_HORAS * 3600 * 1000).toISOString().slice(0, 10)
 }
 
-export function limiteDe(email) {
-  return email && email === CORREO_ADMIN ? LIMITE_ADMIN : LIMITE_DIARIO
+/**
+ * El plan de una ficha. La misma regla que `planDe` de la app: SIN plan es la
+ * completa (los miembros de antes); un plan que no se reconoce es `null`.
+ */
+export function planDeFicha(plan) {
+  if (plan === undefined || plan === null || plan === '') return 'completa'
+  return Object.hasOwn(PLANES_PUENTE, plan) ? plan : null
+}
+
+/** Las preguntas al día. El administrador, sin límite; un plan raro, 0. */
+export function limiteDe(email, plan) {
+  if (email && email === CORREO_ADMIN) return LIMITE_ADMIN
+  const p = planDeFicha(plan)
+  return p === null ? 0 : PLANES_PUENTE[p]
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -593,6 +621,11 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   if (!ficha) return responder({ ok: false, codigo: 'sinSesion' }, 401, origen)
   const esAdmin = quien.email === CORREO_ADMIN
   if (ficha.estado !== 'aprobado' && !esAdmin) return responder({ ok: false, codigo: 'noAprobado' }, 403, origen)
+  // El plan (2026-12-15). Un plan que no se reconoce no da preguntas: solo lo
+  // escribe el administrador, así que es un error de escritura.
+  const plan = planDeFicha(ficha.plan)
+  if (plan === null && !esAdmin) return responder({ ok: false, codigo: 'sinPlan' }, 403, origen)
+  const esPrueba = !esAdmin && plan === 'prueba'
 
   let pedido
   try {
@@ -612,6 +645,9 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   }
   // Internet solo si la persona lo pidió y la tarea lo admite.
   const internet = pedido.internet === true && TAREAS_CON_INTERNET.includes(tarea)
+  // ⚠️ La prueba gratis no busca en internet (Néstor, 2026-12-15). Se dice en
+  // vez de contestar sin internet a escondidas: la persona marcó la casilla.
+  if (internet && esPrueba) return responder({ ok: false, codigo: 'sinInternetPrueba' }, 403, origen)
   // ⚠️ El modelo lo decide el PUENTE, nunca el teléfono: si la app pudiera
   // pedir otro, alguien podría elegir el más caro. `QWEN_MODELO` en Cloudflare
   // sirve para cambiarlo sin volver a pegar el archivo.
@@ -625,12 +661,15 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   // es aceptable, y lo que no lo sería es que le faltara una que pagó.
   const dia = diaLocal(ahoraMs)
   const claveUsuario = `u:${quien.uid}:${dia}`
-  const claveTotal = `t:${dia}`
+  // Las pruebas gratis cuentan en su propio techo (`p:`), nunca en el de
+  // toda la cuenta (`t:`): así no le quitan preguntas a quien paga.
+  const claveTotal = esPrueba ? `p:${dia}` : `t:${dia}`
+  const techo = esPrueba ? TECHO_PRUEBA_DIARIO : TECHO_DIARIO_TOTAL
   const claveInternet = `i:${dia}`
   const usadas = Number(await env.CUENTAS.get(claveUsuario)) || 0
   const total = Number(await env.CUENTAS.get(claveTotal)) || 0
   const conInternet = internet ? Number(await env.CUENTAS.get(claveInternet)) || 0 : 0
-  const limite = limiteDe(quien.email)
+  const limite = limiteDe(quien.email, ficha.plan)
   // ⚠️ Infinity no existe en JSON: al teléfono le llega `null`, que la app lee
   // como «sin límite».
   const limiteJson = Number.isFinite(limite) ? limite : null
@@ -647,7 +686,7 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   }
 
   if (usadas >= limite) return responder({ ok: false, codigo: 'limiteDiario', usadas, limite: limiteJson }, 429, origen)
-  if (total >= TECHO_DIARIO_TOTAL) return responder({ ok: false, codigo: 'techoTotal' }, 429, origen)
+  if (total >= techo) return responder({ ok: false, codigo: esPrueba ? 'techoPrueba' : 'techoTotal' }, 429, origen)
   if (internet && conInternet >= TECHO_INTERNET_DIARIO) return responder({ ok: false, codigo: 'techoInternet' }, 429, origen)
   const dosDias = 2 * 24 * 3600
   await env.CUENTAS.put(claveUsuario, String(usadas + 1), { expirationTtl: dosDias })
