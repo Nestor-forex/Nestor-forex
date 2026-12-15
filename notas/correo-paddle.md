@@ -125,9 +125,45 @@ a business email address»), así que se hizo de otra forma:
 2. Mandó la carta en inglés de abajo, desde su Gmail (el mismo de la cuenta),
    a `sellers@paddle.com`, con el asunto de abajo.
 
-**Pendiente:** la respuesta de Paddle. Cuando llegue, se copia aquí y se lee
-con Néstor antes de construir nada. Si piden verificar identidad o datos del
-banco, se revisa antes de llenarlos.
+### ❌ LA RESPUESTA DE PADDLE (2026-12-14, 21:25 hora de Colombia)
+
+Contestó «Alex», de Paddle Customer Support, 5 horas después. Néstor la vio
+en Gmail traducida al español. Lo que dice, punto por punto:
+
+1. **No dan aprobaciones previas por correo**, pero avisan de una
+   «preocupación importante» con el producto tal como se describe.
+2. **Su política prohíbe** el asesoramiento financiero o de inversión,
+   incluidas las señales y estrategias de trading. **Las reglas experimentales
+   que eligen pares y enseñan dirección, Stop-loss y Take-profit, y las
+   opiniones de dirección del Asistente, podrían considerarse señales o
+   estrategias de trading.** Llamarlas «experimentos» o rotularlas «no es una
+   señal para copiar» **no cambia necesariamente cómo las evalúan**.
+3. **Quitar esas funciones** y ofrecer solo información que maneja el usuario,
+   educación, herramientas de práctica y registro de operaciones **podría
+   resolver la preocupación, pero no garantiza la aprobación.** La web y la
+   app de verdad se revisarían igual.
+4. **Sobre los pagos no contestan:** si el vendedor es elegible y qué opciones
+   de cobro tiene se ve al configurar la cuenta, según el país, los documentos
+   y los métodos disponibles. No confirman por correo ARQ, Payoneer, un banco
+   concreto, ni si sería ACH o SEPA.
+
+**Qué significa:** con las funciones de hoy, Paddle muy probablemente diría
+que no. Las funciones que le preocupan son exactamente:
+- los experimentos en la sombra que enseñan par, dirección, SL y TP
+  (reversión, comprar la caída, Bollinger, ruptura, niveles razonables, las
+  ventas en pausa enseñadas, y las señales de la propia app);
+- la opinión de dirección del Asistente y el agente de IA que elige pares.
+
+Lo que sí ven compatible: información que maneja el usuario, curso,
+práctica, Diario. **Nada se ha cambiado todavía: lo decide Néstor.** Opciones
+que quedan sobre la mesa (sin decidir):
+- quitar o esconder esas funciones en la versión que se cobra por Paddle;
+- cobrar con otra pasarela que no tenga esa prohibición (hay que mirar la
+  política de cada una antes);
+- dejar las mediciones solo para el desarrollador y publicar solo resultados
+  agregados, sin dirección ni niveles (habría que preguntar si eso pasa).
+
+Si piden verificar identidad o datos del banco, se revisa antes de llenarlos.
 
 📌 Antes de cobrar, Paddle revisa la web: pide precios, términos de uso y
 política de privacidad publicados. Eso es parte de la página de venta pendiente.
