@@ -19,6 +19,9 @@ import { VAPID_PUBLICA } from '../src/lib/push/vapid.js'
 import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
 import { armarNotificacion, datosPorPar, mandarATodos } from './lib/avisos-usuario.mjs'
 import { mandarInteligentes } from './lib/avisos-inteligentes.mjs'
+import { avisosDeSoporte, mandarSoporte } from './lib/soporte-avisos.mjs'
+import { adminDeEnv } from './lib/vencimientos.mjs'
+import { readFileSync } from 'node:fs'
 import { EDAD_MAXIMA_PRECIO_MIN } from '../src/lib/alertas.js'
 
 const APLICAR = process.argv.includes('--aplicar')
@@ -227,8 +230,50 @@ const intel = await mandarInteligentes({
 })
 console.log(`\n  Avisos inteligentes: ${intel.candidatos} para ${intel.personas} persona(s) · enviados ${intel.enviados}${intel.noSeMarco ? ` · sin marcar ${intel.noSeMarco}` : ''}${intel.sinAparato ? ` · sin aparato ${intel.sinAparato}` : ''}`)
 
+// ─────────────────────────────────────────────────────────────────────────
+// SOPORTE (2026-12-15) — alguien escribió, o el administrador contestó
+// ─────────────────────────────────────────────────────────────────────────
+// ⚠️ Un fallo aquí NO puede tumbar los avisos de arriba, que ya salieron: se
+// dice en el registro y se sigue.
+let soporte = { candidatos: 0, enviados: 0, sinAparato: 0, noSeMarco: 0, sinTiempo: 0, muertas: [] }
+try {
+  let adminEmail = ''
+  try {
+    adminEmail = adminDeEnv(readFileSync(new URL('../.env.production', import.meta.url), 'utf8'))
+  } catch {
+    adminEmail = ''
+  }
+  const { avisos: avisosSoporte, sinAdmin } = avisosDeSoporte({ conversaciones: await bd.listar('soporte'), fichas, adminEmail })
+  if (sinAdmin) console.log('  ⚠️ soporte: no se encontró la ficha del administrador; sus avisos no salen.')
+  soporte = await mandarSoporte({
+    avisos: avisosSoporte,
+    subsPorUid,
+    aplicar: APLICAR,
+    seAcabaEn: Date.now() + MS_PRESUPUESTO,
+    marcar: (ruta, campos) => bd.actualizar(ruta, campos),
+    t: (idioma) => crearT(idioma),
+    async enviar(sub, mensaje) {
+      try {
+        await webpush.sendNotification(
+          { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+          JSON.stringify(mensaje),
+          { timeout: MS_POR_AVISO }
+        )
+        return 'ok'
+      } catch (e) {
+        if (MUERTA.has(e?.statusCode)) return 'muerta'
+        console.log(`  aviso de soporte no entregado (código ${e?.statusCode ?? '?'})`)
+        return 'fallo'
+      }
+    },
+  })
+} catch (e) {
+  console.log(`  ⚠️ soporte: ${e?.message || e}`)
+}
+console.log(`  Soporte: ${soporte.candidatos} aviso(s) · enviados ${soporte.enviados}${soporte.sinAparato ? ` · sin aparato ${soporte.sinAparato}` : ''}${soporte.noSeMarco ? ` · sin marcar ${soporte.noSeMarco}` : ''}`)
+
 let limpiadas = 0
-const todasMuertas = [...new Set([...resumen.muertas, ...intel.muertas])]
+const todasMuertas = [...new Set([...resumen.muertas, ...intel.muertas, ...soporte.muertas])]
 if (APLICAR) for (const ruta of todasMuertas) if (await bd.borrar(ruta)) limpiadas++
 
 console.log('')

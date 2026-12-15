@@ -14,7 +14,7 @@ Estado: ⬜ por hacer · 🟨 en obra · ✅ hecho · ❓ falta una decisión de
 |---|---|---|---|---|
 | 1 | **Arranque guiado con «Mis pares»**: al entrar la primera vez, preguntar qué opera y proponer pares con un toque, sin pantalla vacía | las dos | ✅ (PR, 2026-11-16) | nada |
 | 2 | **Avisos inteligentes por contexto**: noticia de impacto alto para una divisa de tus pares en los próximos ~15-30 min; dos pares de tu lista muy correlacionados (Swing); spread de un par tuyo muy por encima de lo normal | las dos (la correlación solo Swing) | ✅ (PR, 2026-11-16) | nada |
-| 3 | **Planes por app** (Swing, Intradía, plataforma completa) y **14 días gratis** | las dos | ✅ construido el 2026-12-15 (falta el cobro: la pasarela) | ver «Precios DECIDIDOS» abajo |
+| 3 | **Planes por app** (Swing, Intradía, plataforma completa) y **7 días gratis** (eran 14) | las dos | ✅ construido el 2026-12-15 (falta el cobro: la pasarela) | ver «Precios DECIDIDOS» abajo |
 | 4 | **Insignias de disciplina y aprendizaje** (gamificación ética): premiar usar el stop, respetar el freno del día, completar lecciones; **nunca** premiar ganancias | las dos | ✅ (PR, 2026-11-16; las de lecciones y práctica, cuando existan) | nada (las de lecciones, del curso) |
 | 5 | **Modo práctica** (paper trading ligero): anotar operaciones de práctica que la app sigue con precios reales y resuelve sola, separadas del Diario real | las dos | ✅ (PR, 2026-11-16; hay que publicar las reglas de Firestore) | nada |
 | 6 | **«Qué es y qué no es» obligatorio antes del primer uso de la IA** | las dos | ⬜ | Qwen (fase 5) |
@@ -90,7 +90,8 @@ Eligió por `AskUserQuestion`, con los costos y la competencia delante:
 | **Plataforma completa** (Swing + Intradía + curso + Asistente 8/día) | **24,99 USD** | **18,99 USD** |
 | **Una sola app** (Swing o Intradía, con curso y Asistente 5/día) | **16,99 USD** | **12,99 USD** |
 
-- **Prueba: 14 días gratis**, todo abierto; después paga o se cierra solo.
+- **Prueba: ~~14~~ 7 días gratis** (Néstor, 2026-12-15), 2 preguntas al Asistente y sin internet; después paga o se cierra solo.
+- **Fundadores:** precio promocional para siempre **y una semana más de uso**, una sola vez.
 - **No eligió** precio por país (Venezuela, Argentina…) ni pago anual con
   descuento. No se construyen. Si cambia de idea, se añaden después.
 - Lo que queda por suscriptor (aprox., con Paddle 5 % + 0,50 y ~2,10 de costos):

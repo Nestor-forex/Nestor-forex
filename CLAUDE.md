@@ -18795,3 +18795,82 @@ pantalla). Cobrarle su precio lo hará la pasarela.
 ~12 USD de uso normal y ~50 USD como mucho con los techos de antes; con 2
 preguntas, sin internet y techo propio, el peor caso de la prueba baja a ~15.
 Los precios de Twelve Data no suben con más gente: el programa los baja una vez.
+
+---
+
+# Número de suscriptor, cuántos hay, soporte y prueba de 7 días (2026-12-15). En las dos apps
+
+Néstor pidió las cuatro el mismo día y eligió por `AskUserQuestion`.
+
+## La prueba baja a 7 días; los fundadores, una semana más
+
+`DIAS_PRUEBA = 7` (eran 14): la mitad de gasto si entran muchos a probar, y
+cinco días de mercado bastan para ver si la app sirve en la rutina. Los
+fundadores reciben `DIAS_EXTRA_FUNDADOR = 7` días al marcarlos, **una sola
+vez** (`semanaExtra: true`; quitar y poner la marca no da otra). Se suma desde
+la fecha que ya tenía si no venció, así que da igual marcarlo antes o después
+del primer pago.
+
+## El número de suscriptor (NF0001, NS0001, NI0001)
+
+- **NF** plataforma completa, **NS** Swing, **NI** Intradía, cada serie con su
+  contador por orden de llegada (`contadores/suscriptores`).
+- **Se da al pagar**: la primera vez que el administrador elige un plan de pago
+  en Miembros (`fijarPlan`, dentro de una transacción con el contador: dos
+  clics no pueden dar el mismo número). La prueba gratis no da número y el
+  administrador tampoco recibe.
+- **Es suyo para siempre**: si cambia de plan o se le vence y vuelve, lo
+  conserva. Las reglas de Firestore impiden cambiarlo una vez puesto, y exigen
+  la forma `^N[FSI][0-9]{4,}$`.
+- ⚠️ La lista de planes mira `u.plan` y no `planDe(u)`: una ficha sin plan
+  cuenta como la completa, pero si la lista ya la enseñara elegida, volver a
+  elegirla no haría nada y esa persona no recibiría nunca su número. Lo vio la
+  captura del navegador.
+
+## Cuántos hay (arriba de Miembros)
+
+`contarMiembros` (planes.js): **activos** = aprobados, con plan de pago (o sin
+plan, que es la completa) y con la fecha sin pasar más allá del día de gracia;
+**prueba**, **pendientes** e **inactivos** (vencidos o retirados) aparte; un
+plan que no se reconoce, aparte; el administrador no cuenta.
+
+## El soporte, las dos cosas
+
+**Dentro de la app** (`soporte.js`, `useSoporte.js`, `Soporte.jsx`,
+`EnlaceSoporte.jsx`, `AyudaSoporte.jsx`, todos GEMELOS):
+- `soporte/{uid}` (la ficha de la conversación) y `soporte/{uid}/mensajes`.
+  Una sola bandeja para las dos apps.
+- Camino desde el Barrido (tarjeta) y desde las pantallas de **pendiente** y
+  **sin plan**: quien está ahí es quien más necesita escribir. Lo puede usar
+  cualquiera con sesión; a los retirados la app les cierra la sesión, y para
+  ellos está el correo.
+- El administrador ve la bandeja (las que esperan arriba, con el número de
+  suscriptor y el correo), contesta o marca «atendida». Miembros avisa arriba
+  de cuántas esperan.
+- **Avisos al celular** en `mandar-avisos.mjs` (cada 15 min,
+  `lib/soporte-avisos.mjs`): al administrador cuando alguien escribe, a la
+  persona cuando contesta. **Se marca antes de mandar** y sin aparato no se
+  marca. Si la persona ya leyó la respuesta en la app, la propia app apaga el
+  aviso. ⚠️ Un pendiente no puede activar avisos (`pushSubs` pide estar
+  aprobado): ve la respuesta al volver a abrir.
+- El mensaje y la ficha se escriben juntos (`writeBatch`). Un mensaje no se
+  cambia nunca. Nadie escribe haciéndose pasar por el otro.
+- `HORAS_RESPUESTA = 24` es la promesa que lee la pantalla.
+
+**El correo** lo crea Néstor (Gmail nuevo solo para soporte). ⚠️
+`CORREO_SOPORTE` está VACÍO hasta que lo diga: mientras esté vacío la pantalla
+no lo nombra.
+
+De paso: el `?tab=` de los avisos al celular no lo leía nadie (abrían siempre
+el Barrido). Ahora `tabInicial()` lo lee para `avisos`, `soporte` y `admin`.
+
+⚠️ **Hay que publicar las reglas de Firestore** después de fusionar, o el
+soporte y el número dicen «falta activar el permiso».
+
+## Stripe y Lemon Squeezy: no sirven (2026-12-15)
+
+Lemon Squeezy cierra (31-03-2027) y la sustituye Stripe Managed Payments, que
+**solo acepta negocios con sede en EE. UU., Canadá, Europa, Australia, Hong
+Kong, Japón y Singapur**. Stripe ni siquiera está disponible para negocios de
+Colombia. Solo con una empresa en EE. UU. (Stripe Atlas), con su coste y sus
+impuestos. No se les escribió.

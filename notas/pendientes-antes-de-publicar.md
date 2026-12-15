@@ -121,7 +121,9 @@ curso.
   nunca el nombre del bróker, cada número con su fecha.
 - Precios **decididos el 2026-12-14** (ver `notas/plan-herramientas-nuevas.md`,
   «Precios DECIDIDOS»): completa 24,99, una app 16,99, fundador 18,99 / 12,99,
-  14 días gratis. Falta la forma de pago (Paddle).
+  ~~14~~ **7 días gratis** (cambiado el 2026-12-15) y los fundadores con una
+  semana más de uso. Falta la forma de pago (Paddle dijo que no a las señales;
+  Stripe y Lemon Squeezy no aceptan negocios de Colombia).
 
 ## 7. Cobros y suscripciones
 
