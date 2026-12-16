@@ -100,3 +100,30 @@ a otro sitio. Es un trabajo de varios pasos, con decisión de Néstor y su propi
    estables.
 3. **Decidir si se privatizan los repositorios**, sabiendo lo que hay que mover.
 4. **Registrar la marca en la SIC** (con costo) antes de empezar a promocionar.
+
+## Revisión de seguridad del 2026-12-16 (contra hackeos y sabotaje)
+
+Néstor: «lo único que quiero es proteger mis apps para que no sean hackeadas o
+saboteadas y me perjudiquen con los suscriptores». Se decidió **no hacer la
+caja fuerte B** (no protege más contra el sabotaje y esconde el registro
+público que pide Creem) y hacer: esta revisión → «Entrar con Google» con
+correo confirmado → caja fuerte A → el código del celular en sus cuentas.
+
+### Lo encontrado
+
+| | qué | estado |
+|---|---|---|
+| ⚠️ **hueco real** | Al crear su solicitud, cualquiera podía meter en su ficha `plan`, `venceEl` (año 2099), `seguimientoActivo`, `fundador` o un `numero` inventado, hablando con Firestore directamente. «Aprobar» solo cambia `estado`, así que todo eso se quedaba, y el número ni el administrador lo podía corregir | ✅ **arreglado**: la regla de crear solo deja `nombre`, `email`, `estado` y `creado` (`prueba-reglas.mjs` bloque 6) |
+| ⚠️ correos sin confirmar | Cualquiera puede registrarse con el correo de otra persona (el registro con contraseña no lo confirma) y aparecer así en Miembros | se cierra con «Entrar con Google» y la confirmación del correo |
+| ⚠️ la cuenta de administrador | Se reconoce solo por el correo. Quien tenga su contraseña aprueba, retira y borra miembros | se cierra con «Entrar con Google» + código del celular, y después exigiendo en las reglas que el administrador entre con Google |
+| ✅ el puente del Asistente | Comprueba el token leyendo la ficha en Firestore con ese token (uno falso no pasa), CORS solo para la app, topes por persona, por día y por cuenta | bien |
+| ✅ el reloj de fuera | Su página no dispara nada; solo pulsa a su hora | bien |
+| ✅ los workflows | Ninguno usa `pull_request_target`. El de HeyGen corre en PR, pero GitHub no pasa secretos a PR de otros repositorios | bien |
+| ✅ el resto de las reglas | Listas de lo permitido, horas del servidor, resultados que solo escribe la cuenta de servicio | bien |
+
+### Lo que depende de Néstor (lo más importante contra el sabotaje)
+
+**El código del celular (segundo factor) en GitHub, Google/Firebase,
+Cloudflare, OpenRouter y HeyGen.** Quien entre a GitHub puede cambiar el
+código de las apps; quien entre a Firebase puede borrar las fichas y los
+diarios. Ninguna regla protege contra eso.
