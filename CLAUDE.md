@@ -18968,7 +18968,7 @@ src/components/EjercicioCurso.jsx la tarjeta, dentro de la lección      GEMELO
 scripts/prueba-ejercicios.mjs                                           GEMELO
 ```
 
-Son **201 gemelos**. Cuatro lecciones llevan un ejercicio, después de «Hazlo
+Son **198 gemelos**. Cuatro lecciones llevan un ejercicio, después de «Hazlo
 tú»: la persona elige un par, ve sus números de hoy, escribe la cuenta y la app
 le dice si le salió y cómo se hace.
 
