@@ -91,3 +91,89 @@ formación, experimentos medidos a la vista), que además es lo que Creem pide.
 
 ✅ **Lo que SÍ vale de esa lista:** aceptar el aviso con una casilla al entrar
 por primera vez (hoy la bienvenida lo dice, pero no se acepta).
+
+## Whop, Creem y FastSpring de cerca (2026-12-16)
+
+Néstor trajo un texto de Qwen que vendía Whop como «un Paddle con tienda y
+afiliados que además paga los impuestos en todo el mundo». Se comprobó contra
+las páginas oficiales. Y como no tiene experiencia con impuestos, se
+compararon las tres por lo que más le importa: **quién paga el IVA de cada
+venta**.
+
+### Lo de Qwen sobre Whop, comprobado
+
+| lo que dijo | es | fuente |
+|---|---|---|
+| tiene una tienda propia (Whop Discover) y una categoría de trading grande | ✅ cierto. Aparecer es gratis, y desde mayo de 2025 ya no cobran el 30 % por venta de la tienda. Whop dice «más de 300 millones de USD en comunidades de trading el año pasado» (cifra suya) | whop.com/blog/whop-changelog, whop.com/blog/start-a-trading-community |
+| afiliados incluidos, que Whop paga solos | ✅ cierto. Comisión por defecto 30 %, se cambia. Con un afiliado concreto se elige «cada mes» o «solo el primer pago». Se paga 14-30 días después | docs.whop.com/manage-your-business/growth-marketing/affiliate-program |
+| **paga el IVA en EE. UU., UE, Reino Unido «y otras regiones»** | ❌ **falso.** En sus condiciones (§1 y §6) el vendedor es el responsable del IVA. Por 2 % extra Whop lo cobra y lo paga solo en **18 estados de EE. UU., Reino Unido y la UE**. En Latinoamérica es tuyo | whop.com/seller-terms, docs.whop.com/payments-and-billing/fees/taxes |
+| «tus posibilidades de venta son altas» | ❌ sin base. Una guía independiente: la mayoría vende con sus propios enlaces, no por la tienda | digitalsellerguide.com/guides/whop-discover-marketplace |
+
+⚠️ **Lo que no dijo:** al aparecer en la tienda, **cualquier afiliado de Whop
+puede promocionar el producto por el 30 %** («global affiliates») si no se
+cambia. La página no dice si esa comisión es mensual o única.
+
+⚠️ **La «excepción» de los impuestos:** lo que se vende DENTRO de la tienda de
+Whop sí lo maneja Whop, pero solo donde Whop está registrado (EE. UU., Reino
+Unido, UE), y solo desde el 2026-03-01. Lo que entra por el enlace propio
+(web, redes) va por las tres opciones de arriba.
+
+⚠️ **El público de la tienda:** la guía de Whop les aconseja a los vendedores
+de trading abrir un foro de «señales» con entrada y Stop-loss y enseñar
+capturas de operaciones ganadoras. Las apps hacen lo contrario. Y Whop vigila
+las promesas de ganancias: si las ve, puede cerrar la cuenta y retener el
+dinero.
+
+### Las tres, lado a lado
+
+| | **Whop** | **Creem** | **FastSpring** |
+|---|---|---|---|
+| ¿quién es el vendedor ante el IVA? | **tú** (salvo EE. UU./UE/Reino Unido pagando 2 %) | **Creem** (revendedor legal, cláusula 3.2 y 9 de sus condiciones) | **FastSpring** (revendedor legal) |
+| IVA en Latinoamérica | **tuyo** | dice que lo paga en «190+ países»; no publica la lista país por país | **registrado en Colombia (19 %), Chile, México y Perú**, con sus números. En Brasil no cobra IVA |
+| impuesto sobre la renta en Colombia | tuyo | tuyo (cláusula 9.5) | tuyo |
+| comisión | 2,9 % + 0,30 USD (Colombia); 2,7 % + 0,30 con tarjetas de EE. UU./UE (+1,5 % si son de fuera de EE. UU.) | **3,9 % + 0,40 USD**, con el IVA incluido | **no publicada**: se negocia con ventas |
+| pagos de la gente | tarjetas, **PSE, Nequi, Bancolombia, Efecty** | tarjetas (cobra en USD o EUR) | tarjetas, PayPal y métodos locales |
+| cómo te pagan | según país | transferencia (Wise) el 1 y el 15, comisión 1 % (mín. 7 USD), mínimo 50 USD. **En Colombia puede tener que ser cuenta personal** | Payoneer **no**; Hyperwallet (PayPal, transferencia SWIFT); mínimo 100 USD; cuenta de persona natural con cédula |
+| trading | no lo prohíbe | **restringido**: método publicado + registro con fecha que no se pueda editar + historial de cobros | no lo nombra; prohíbe instrumentos (CFD, opciones de forex) y «hazte rico rápido» |
+| afiliados | incluidos (30 % por defecto) | +2 % por venta | incluidos |
+| tienda propia | ✅ Whop Discover | no | no |
+
+Cuentas sobre una suscripción de **24,99 USD**:
+- Paddle (5 % + 0,50 USD): te quedan **~23,24**. Paga los impuestos.
+- Creem (3,9 % + 0,40 USD): te quedan **~23,62**, menos el 1 % al retirar. Paga los impuestos.
+- Whop con tarjeta colombiana (2,9 % + 0,30 USD): te quedan **~23,97**. **Los impuestos de Latinoamérica son tuyos.** El 2 % extra no los cubre allí.
+
+### Qué significa «vender servicios financieros sin licencia» (lo prohíbe Whop)
+
+Manejar el dinero de otros (gestión de cuentas o carteras), vender productos
+de inversión, operar por cuenta del cliente, custodiar fondos, prestar dinero.
+**Las apps no hacen nada de eso**: dan información y formación, y no tocan el
+dinero de nadie. El riesgo sería presentarlas como «asesoría de inversión
+personalizada», y por eso la página de venta nunca lo puede decir.
+
+### La recomendación, para alguien sin experiencia en impuestos
+
+**Creem o FastSpring antes que Whop.** Las dos son el vendedor legal: cobran y
+pagan el IVA de cada país, y a Néstor le pagan a él como a un proveedor. Lo
+único que le queda es declarar en Colombia lo que recibe, con su RUT y un
+contador, y eso es igual con cualquier plataforma, también con Paddle.
+
+Con Whop tendría que averiguar, país por país, si debe registrarse para cobrar
+el IVA de los servicios digitales (México, Chile, Colombia, Perú tienen esas
+reglas). Justo lo que no sabe hacer.
+
+Whop queda como **segunda opción** si Creem y FastSpring dicen que no, o
+**como tienda extra** más adelante, sabiendo lo de los impuestos.
+
+⚠️ Antes de nada: **preguntarles por escrito** (ver arriba) y **hablar con un
+contador** del RUT y de cómo declarar los pagos del exterior.
+
+Fuentes (2026-12-16): whop.com/seller-terms ·
+docs.whop.com/payments-and-billing/fees/taxes · docs.whop.com/fees ·
+docs.whop.com/affiliates/setup-global ·
+docs.whop.com/manage-your-business/growth-marketing/affiliate-program ·
+whop.com/blog/whop-changelog · whop.com/blog/whop-store-page ·
+creem.io/terms · creem.io/pricing · docs.creem.io/merchant-of-record/finance/payouts ·
+docs.creem.io/merchant-of-record/supported-countries ·
+developer.fastspring.com/docs/about-vat-and-sales-tax · fastspring.com/pricing ·
+theinternets.money/providers/fastspring
