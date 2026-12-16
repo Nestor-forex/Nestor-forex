@@ -18912,3 +18912,44 @@ tienen) y **Whop** (no lo prohíbe; paga a Colombia; los impuestos son del
 vendedor). Prohíben las señales: Paddle, Dodo, Polar, Kelviq, Onflay, Waffo,
 Ruba, Fungies. ⚠️ Antes de escribirles hace falta un **dominio propio** (Creem
 no acepta `github.io`).
+
+---
+
+# El aviso que se acepta al entrar (2026-12-16). En las dos apps
+
+Lo único que valía de la lista de pagos que trajo Néstor (ver
+`notas/plataformas-de-pago.md`, la sección del 2026-12-15): que el aviso de que
+esto no es asesoría financiera ni una señal para copiar se ACEPTE con una
+casilla, y no solo se lea.
+
+```
+src/lib/aceptacion.js         VERSION_AVISO, PUNTOS_AVISO, avisoAceptado     GEMELO
+src/lib/useAceptarAviso.js    guarda users/{uid}.aviso                         GEMELO
+src/components/AceptarAviso.jsx  la pantalla                                   GEMELO
+scripts/prueba-aceptacion.mjs                                                  GEMELO
+```
+
+- Sale a todo miembro **aprobado** que no lo haya aceptado, ANTES que el
+  recorrido de bienvenida. **No se puede saltar**: ni «Saltar», ni Escape. Las
+  dos salidas son aceptar o cerrar sesión. El botón está apagado hasta marcar la
+  casilla.
+- **Se guarda en la ficha, no en el teléfono** (`aviso: { version, el }`), con
+  la hora del SERVIDOR: las reglas solo aceptan `aviso.el == request.time`. Vale
+  en cualquier aparato y es un registro que se puede enseñar. La pestaña
+  Miembros dice la fecha en que cada uno lo aceptó (o «No ha aceptado»).
+- **Lleva versión.** Si el texto cambia en algo que importa, se sube
+  `VERSION_AVISO` y se vuelve a pedir a todos. Cambiar el texto sin subirla
+  dejaría a la gente «aceptando» algo que no leyó.
+- Seis puntos: información y no asesoría · los experimentos no son señales
+  «mientras» no pasen su listón (el 150 se lee de `sombra.js`; nunca «cuando») ·
+  no está conectada a ningún bróker ni maneja dinero · riesgo alto · el
+  Asistente es una IA y puede equivocarse · las decisiones son tuyas.
+- ⚠️ **Si guardar falla por falta de permiso** (reglas sin publicar), deja
+  entrar SOLO esa vez y lo vuelve a pedir: dejar fuera a todos por una regla sin
+  publicar sería peor.
+- Los videos lo dan por aceptado (`dobles.js`); si no, taparía la pantalla.
+- ⚠️ **Hay que publicar las reglas de Firestore** después de fusionar.
+
+📌 Lo que NO se hizo de esa lista, y por qué: «cambiar las palabras» para que el
+revisor de pagos no vea lo que enseña la app (si lo descubre, cierra la cuenta y
+retiene el dinero), y lo de las tiendas de Apple y Google (las apps no están ahí).
