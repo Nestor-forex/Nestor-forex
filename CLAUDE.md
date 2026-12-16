@@ -18953,3 +18953,44 @@ scripts/prueba-aceptacion.mjs                                                  G
 📌 Lo que NO se hizo de esa lista, y por qué: «cambiar las palabras» para que el
 revisor de pagos no vea lo que enseña la app (si lo descubre, cierra la cuenta y
 retiene el dinero), y lo de las tiendas de Apple y Google (las apps no están ahí).
+
+---
+
+# Ejercicios del curso con los datos de hoy (2026-12-16). En las dos apps
+
+Lo eligió Néstor de la lista de pendientes. Era la recomendación de la otra IA
+que faltaba: «con los datos actuales del par X, ¿dónde colocarías tu stop
+basado en el ATR? Ingrésalo aquí».
+
+```
+src/lib/ejercicios.js             las cuentas y los cuatro ejercicios   GEMELO
+src/components/EjercicioCurso.jsx la tarjeta, dentro de la lección      GEMELO
+scripts/prueba-ejercicios.mjs                                           GEMELO
+```
+
+Son **201 gemelos**. Cuatro lecciones llevan un ejercicio, después de «Hazlo
+tú»: la persona elige un par, ve sus números de hoy, escribe la cuenta y la app
+le dice si le salió y cómo se hace.
+
+| lección | pregunta |
+|---|---|
+| m5-2 (RSI y ATR) | a cuántos pips queda un Stop-loss de 1,5 ATR |
+| m2-3 (el lote) | qué lote arriesga su % con ese Stop-loss |
+| m6-3 (el coste) | qué % del Stop-loss se lleva el spread |
+| m11-1 (acertar ≠ ganar) | qué acierto hace falta para no perder |
+
+- **Las cuentas son las de la app**: el método «a cada lado» del Analizador
+  (`ATR_REVERSION`/`ATR_STOP`), `calcularLote`, la foto del puente (si tiene
+  ≤ `EDAD_MAX_MT5_MIN`) o la tabla del banco de pruebas, y
+  `aciertoDeEquilibrio` del laboratorio.
+- **Sin dirección, sin nota y sin guardar nada.** El botón «Llevar EUR/USD al
+  Analizador» lleva el par con `lado: null`; allí se elige la dirección y se
+  puede practicar sin dinero.
+- **El lote usa el perfil de la persona**, en su moneda; sin perfil, uno de
+  ejemplo de **5.000 USD al 1 %**. ⚠️ No el de la lección (1.000): con 1.000 y
+  un Stop-loss normal de swing (~100 pips) el lote sale por debajo de 0,01 y
+  el ejercicio arrancaba siempre en el caso raro. Lo vio el navegador.
+- Sin datos (la página web del curso, o mientras cargan) no se inventa nada:
+  dice que el ejercicio se hace dentro de la app.
+- 📌 En árabe los rótulos traducidos van con `dir="auto"`: la lección va entera
+  de izquierda a derecha (su contenido es español) y la puntuación saltaba.
