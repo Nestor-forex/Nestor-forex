@@ -177,3 +177,63 @@ creem.io/terms · creem.io/pricing · docs.creem.io/merchant-of-record/finance/p
 docs.creem.io/merchant-of-record/supported-countries ·
 developer.fastspring.com/docs/about-vat-and-sales-tax · fastspring.com/pricing ·
 theinternets.money/providers/fastspring
+
+## Creem y FastSpring: lo que piden de verdad (2026-12-16, tarde)
+
+Néstor preguntó si Creem y FastSpring son como Whop, si se pueden usar las
+dos a la vez y cuál conviene. Leídas sus reglas y condiciones completas.
+
+### No son como Whop: no venden por ti
+
+Whop es una plataforma de cobro **con tienda** llena de comunidades de
+trading. **Creem y FastSpring son solo cajas registradoras**: no tienen
+tienda ni público de traders, y no le muestran las apps a nadie. El cliente
+llega por la página web propia. Tener las dos no da «dos vendedores», da dos
+cajas.
+
+### Lo que piden para algo de trading
+
+**Creem** (docs.creem.io/merchant-of-record/account-reviews/account-reviews):
+- Prohíbe lo que EJECUTA operaciones (bots, EAs, copy trading).
+- Pone como **restringidas** las comunidades, grupos de señales, cursos y
+  educación que no ejecutan: deben publicar el método y un registro de
+  señales con fecha que no se pueda editar. Las apps lo cumplen.
+- ⚠️ **Toda categoría restringida pide además el procesador de pago
+  anterior, la tasa de reembolsos y contracargos, y el motivo del cambio:
+  «se requiere un historial establecido y comprobado».** Aquí no hay
+  historial de cobros, así que **lo más probable hoy es un rechazo**, y un
+  rechazo de Creem es definitivo para esa tienda.
+- Pide **dominio propio** (no acepta `github.io` ni páginas de Whop),
+  términos y privacidad en la web, precios visibles y **un correo de soporte
+  con la marca del producto** (soporte@marca.com, no un Gmail), que coincida
+  con el de la web y los recibos. Responder a los clientes en 3 días hábiles
+  o Creem puede reembolsar por su cuenta.
+- Hace una compra de prueba durante la revisión.
+
+**FastSpring** (fastspring.com/terms-use, «Restricted Business Types»):
+- No nombra la educación ni las señales.
+- Restringe «inversiones de alto riesgo»: CFD, apuestas por diferencial,
+  ICO, opciones de Forex, opciones de criptomonedas y una línea ambigua,
+  **«Trading and purchases»**, que solo ellos pueden aclarar.
+- Prohíbe «hazte rico rápido».
+- Está pensada para empresas de software (y estas apps lo son).
+
+### ¿Las dos a la vez?
+
+- **Creem no pide exclusividad**: en sus condiciones no hay cláusula de
+  exclusividad; solo pide declarar todas las páginas donde se usa (6.4.3) y
+  una sola cuenta por vendedor (5.2).
+- **FastSpring no publica su contrato** de vendedor: hay que preguntarlo.
+- Recomendación: **una sola para empezar**. Dos son dos conexiones con las
+  apps, dos sitios donde se cancelan suscripciones y dos informes para el
+  contador.
+
+### Si es una, cuál
+
+**FastSpring, hoy**: Creem pide un historial de cobros que no hay, y
+FastSpring publica sus registros de IVA en Colombia, México, Chile y Perú.
+Contras: precio no publicado (hay que pedirlo) y pago desde 100 USD
+acumulados. **Creem queda de segunda**, con precio claro (3,9 % + 0,40 USD).
+
+⚠️ **Lo que cambia por esto:** el correo de soporte conviene crearlo **con el
+dominio propio**, no en Gmail. Primero el dominio, después el correo.
