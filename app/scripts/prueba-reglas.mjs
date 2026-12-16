@@ -83,6 +83,30 @@ console.log('\n5. El resumen sirve para comparar dos versiones de un vistazo')
   comprobar(resumir('sin version').version === null, 'si no hay rules_version lo dice con null, no inventa una')
 }
 
+console.log('\n6. ⚠️ Al crear su ficha, nadie puede traer campos de más')
+{
+  // El hueco que encontró la revisión de seguridad del 2026-12-16: la regla de
+  // crear `users/{uid}` solo miraba `estado` y `email`, así que alguien podía
+  // crear su solicitud con `plan`, `venceEl`, `seguimientoActivo` o un
+  // `numero` inventado, y al aprobarla todo eso se quedaba.
+  const bloque = REALES.match(/match \/users\/\{uid\} \{[\s\S]*?allow update:/)?.[0] || ''
+  const crear = bloque.match(/allow create:[\s\S]*?;/)?.[0] || ''
+  comprobar(crear.length > 0, 'se encuentra la regla de crear la ficha de `users`')
+  const lista = crear.match(/keys\(\)\.hasOnly\(\[([^\]]*)\]\)/)?.[1] || ''
+  const claves = lista.split(',').map((s) => s.trim().replace(/'/g, '')).filter(Boolean).sort()
+  comprobar(claves.join(',') === 'creado,email,estado,nombre',
+    `solo deja crear con nombre, email, estado y creado (sale «${claves.join(', ') || 'ninguna lista'}»)`)
+  comprobar(/estado == 'pendiente'/.test(crear), 'y el estado nace siempre «pendiente»')
+
+  // Y lo que la app escribe al registrarse tiene que caber en esa lista: si la
+  // app añadiera un campo y la regla no, nadie podría registrarse.
+  const auth = readFileSync(new URL('../src/lib/useAuthUser.js', import.meta.url), 'utf8')
+  const escrito = auth.match(/setDoc\(doc\(db, 'users', cred\.user\.uid\), \{([\s\S]*?)\}\)/)?.[1] || ''
+  const campos = [...escrito.matchAll(/^\s*(\w+):/gm)].map((m) => m[1]).sort()
+  comprobar(campos.length > 0 && campos.every((c) => claves.includes(c)),
+    `lo que escribe la app al registrarse cabe en la regla (${campos.join(', ') || 'no se encontró'})`)
+}
+
 console.log('')
 console.log(fallos ? `${fallos} comprobación(es) FALLARON` : 'El publicador no sube archivos rotos.')
 process.exit(fallos ? 1 : 0)
