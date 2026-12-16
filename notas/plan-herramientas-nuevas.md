@@ -34,7 +34,7 @@ entraron en la tabla:
 |---|---|---|
 | **Riesgo en dólares en el modo práctica** («la app le muestra el riesgo en dólares, usando su calculadora») | rec. 3 | ✅ 2026-11-17 |
 | **Gráfica de cada operación de práctica** (lo pidió Néstor con una foto; la otra IA dice «hacer un seguimiento de cómo habría evolucionado») | rec. 3 | ✅ 2026-11-17 |
-| **Ejercicios del curso conectados con la práctica** («con los datos actuales del par X, ¿dónde colocarías tu stop basado en el ATR? Ingrésalo aquí») | rec. 3 | ⬜ va con el curso (8) |
+| **Ejercicios del curso conectados con la práctica** («con los datos actuales del par X, ¿dónde colocarías tu stop basado en el ATR? Ingrésalo aquí») | rec. 3 | ✅ 2026-12-16 (cuatro lecciones; ver CLAUDE.md) |
 | **Insignia «Analista constante»** (revisar el tablero 5 días seguidos) | rec. 5 | ✅ 2026-11-17 |
 | **Insignias ligadas a módulos del curso** («Maestro de la correlación») | rec. 5 | ⬜ va con el curso (8) |
 | **Exportar los análisis y los resultados de la práctica** | razonamiento de la otra IA | ✅ 2026-11-17 |
