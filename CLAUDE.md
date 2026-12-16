@@ -18994,3 +18994,40 @@ le dice si le salió y cómo se hace.
   dice que el ejercicio se hace dentro de la app.
 - 📌 En árabe los rótulos traducidos van con `dir="auto"`: la lección va entera
   de izquierda a derecha (su contenido es español) y la puntuación saltaba.
+
+---
+
+# Entrar con Google y el correo confirmado (2026-12-16). En las dos apps
+
+Paso 2 del plan de seguridad que eligió Néstor («opción A y lo de Google»).
+Correo y clave se quedan; Google va arriba porque trae el correo CONFIRMADO.
+
+```
+src/lib/useAuthUser.js        ingresarConGoogle · reenviarConfirmacion · comprobarConfirmacion   GEMELO
+src/lib/cuentaGoogle.js       el nombre de la ficha (nunca vacío, ≤ 80)                         GEMELO (nuevo)
+src/components/Auth.jsx       botón «Entrar con Google», antes de correo y clave                GEMELO
+src/components/Pendiente.jsx  «Confirma tu correo»: ya lo confirmé · volver a mandar            GEMELO
+src/components/MiembrosTab.jsx «Correo confirmado / sin confirmar» en cada miembro              GEMELO
+scripts/prueba-google.mjs                                                                         GEMELO (nuevo)
+firestore.rules               + `correoConfirmado`                                               GEMELO
+```
+
+- **Ventana emergente, no redirección**: la app vive en github.io y el inicio
+  de sesión en firebaseapp.com; la redirección entre dominios la bloquean los
+  navegadores de hoy.
+- **`preparando`**: Firebase avisa de la sesión ANTES de que exista la ficha,
+  y sin ficha la persona salía «retirada» y App.jsx le cerraba la sesión. Con
+  Google pasaba siempre la primera vez (y podía pasar al inscribirse).
+- **Si la ficha ya existe no se toca** (tampoco una retirada).
+- **`correoConfirmado` solo vale `true` y solo si el token lo dice**
+  (`request.auth.token.email_verified`), al crear y al cambiar. No es una
+  puerta: Miembros lo enseña y el administrador decide al aprobar.
+- Con correo y clave se manda el enlace al inscribirse; la pantalla de espera
+  deja reenviarlo y comprobarlo (pide un token nuevo: el viejo no lo dice).
+- ⚠️ **Lo tiene que hacer Néstor en Firebase**: activar el proveedor Google y
+  comprobar que `nestor-forex.github.io` está en los dominios autorizados. Sin
+  eso el botón dice «Entrar con Google todavía no está activado».
+- ⚠️ **Pendiente, a propósito:** `esAdmin()` de las reglas sigue mirando solo
+  el correo. Cuando Néstor entre una vez con Google, su correo quedará
+  confirmado y se le puede añadir `email_verified == true`. Antes no: si su
+  cuenta de clave no está confirmada, se quedaría fuera de su propia app.

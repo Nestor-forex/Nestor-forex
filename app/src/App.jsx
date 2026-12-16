@@ -99,7 +99,10 @@ export default function App() {
   // `perfil` es la ficha de Firestore en vivo, y de ahí salen los avisos y la
   // lista de pares de cada persona: `useAvisos` la lee de aquí en vez de abrir
   // una segunda escucha del MISMO documento.
-  const { authUser, cargandoAuth, perfil, perfilEstado, esAdmin, registrar, ingresar, salir } = useAuthUser()
+  const {
+    authUser, cargandoAuth, perfil, perfilEstado, esAdmin,
+    registrar, ingresar, ingresarConGoogle, reenviarConfirmacion, comprobarConfirmacion, salir,
+  } = useAuthUser()
   const mercado = useMarketData()
   // De dónde sale el precio que se ve: MT5 si el puente está encendido y su
   // foto es reciente, Twelve Data si no. Ver `lib/precioVivo.js`.
@@ -266,6 +269,12 @@ export default function App() {
     return r
   }
 
+  const googleYSeguir = async () => {
+    const r = await ingresarConGoogle()
+    if (r.ok) setMsgAuth('')
+    return r
+  }
+
   const salirYVolver = () => {
     salir()
     setScreen('splash')
@@ -286,13 +295,21 @@ export default function App() {
         )}
 
         {screen === 'auth' && !authUser && (
-          <Auth nombreApp={NOMBRE_APP} msg={msgAuth} onRegistrar={registrarYSeguir} onIngresar={ingresarYSeguir} />
+          <Auth nombreApp={NOMBRE_APP} msg={msgAuth} onRegistrar={registrarYSeguir} onIngresar={ingresarYSeguir} onGoogle={googleYSeguir} />
         )}
 
         {authUser && perfilEstado === 'cargando' && <CargandoApp nombreApp={NOMBRE_APP} />}
 
         {authUser && perfilEstado === 'pendiente' && (
-          <Pendiente nombreApp={NOMBRE_APP} onSalir={salirYVolver} uid={authUser.uid} email={authUser.email} />
+          <Pendiente
+            nombreApp={NOMBRE_APP}
+            onSalir={salirYVolver}
+            uid={authUser.uid}
+            email={authUser.email}
+            correoConfirmado={authUser.emailVerified || perfil?.correoConfirmado === true}
+            onReenviar={reenviarConfirmacion}
+            onComprobar={comprobarConfirmacion}
+          />
         )}
 
         {/* Aprobado, pero su plan es de la OTRA app (2026-12-15). */}

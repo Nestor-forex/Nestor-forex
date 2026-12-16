@@ -94,15 +94,26 @@ console.log('\n6. ⚠️ Al crear su ficha, nadie puede traer campos de más')
   comprobar(crear.length > 0, 'se encuentra la regla de crear la ficha de `users`')
   const lista = crear.match(/keys\(\)\.hasOnly\(\[([^\]]*)\]\)/)?.[1] || ''
   const claves = lista.split(',').map((s) => s.trim().replace(/'/g, '')).filter(Boolean).sort()
-  comprobar(claves.join(',') === 'creado,email,estado,nombre',
-    `solo deja crear con nombre, email, estado y creado (sale «${claves.join(', ') || 'ninguna lista'}»)`)
+  comprobar(claves.join(',') === 'correoConfirmado,creado,email,estado,nombre',
+    `solo deja crear con nombre, email, estado, creado y correoConfirmado (sale «${claves.join(', ') || 'ninguna lista'}»)`)
   comprobar(/estado == 'pendiente'/.test(crear), 'y el estado nace siempre «pendiente»')
+  // `correoConfirmado` (2026-12-16): solo `true` y solo si el token lo dice.
+  // Sin esto, cualquiera se marcaría «correo confirmado» a mano.
+  comprobar(/correoConfirmado == true\s*&& request\.auth\.token\.email_verified == true/.test(crear),
+    'al crear, «correoConfirmado» solo vale si el token dice que el correo está confirmado')
+  const actualizar = (REALES.match(/match \/users\/\{uid\} \{[\s\S]*?allow delete:/)?.[0] || '').split('allow update:')[1] || ''
+  comprobar(/hasAny\(\['correoConfirmado'\]\)\s*\|\| \(request\.resource\.data\.correoConfirmado == true\s*&& request\.auth\.token\.email_verified == true\)/.test(actualizar),
+    'al cambiar su ficha, tampoco se lo puede poner a mano')
 
   // Y lo que la app escribe al registrarse tiene que caber en esa lista: si la
   // app añadiera un campo y la regla no, nadie podría registrarse.
   const auth = readFileSync(new URL('../src/lib/useAuthUser.js', import.meta.url), 'utf8')
-  const escrito = auth.match(/setDoc\(doc\(db, 'users', cred\.user\.uid\), \{([\s\S]*?)\}\)/)?.[1] || ''
-  const campos = [...escrito.matchAll(/^\s*(\w+):/gm)].map((m) => m[1]).sort()
+  // La ficha se arma en `crearFicha` (la usan el registro y Google).
+  const escrito = auth.match(/const ficha = \{([^}]*)\}/)?.[1] || ''
+  const campos = [
+    ...[...escrito.matchAll(/(\w+)(?=:|,|\s*$)/g)].map((m) => m[1]).filter((c) => !['user', 'serverTimestamp'].includes(c)),
+    ...[...auth.matchAll(/ficha\.(\w+) =/g)].map((m) => m[1]),
+  ].filter((c, i, a) => a.indexOf(c) === i).sort()
   comprobar(campos.length > 0 && campos.every((c) => claves.includes(c)),
     `lo que escribe la app al registrarse cabe en la regla (${campos.join(', ') || 'no se encontró'})`)
 }
