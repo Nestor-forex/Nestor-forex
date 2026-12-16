@@ -1,6 +1,6 @@
 {
-  "actualizadoEl": "2026-12-15T15:21:20.391Z",
-  "cierre": "2026-12-15",
+  "actualizadoEl": "2026-12-16T15:21:22.798Z",
+  "cierre": "2026-12-16",
   "senales": [
     "USD/CHF|COMPRA|tendencia",
     "USD/JPY|COMPRA|tendencia",
@@ -16,11 +16,13 @@
     "GBP/USD|COMPRA|caida",
     "AUD/USD|COMPRA|bollinger",
     "GBP/USD|COMPRA|bollinger",
+    "GBP/JPY|COMPRA|bollinger",
     "USD/CHF|COMPRA|razonable",
     "USD/JPY|COMPRA|razonable",
     "USD/CAD|COMPRA|razonable",
     "AUD/USD|VENTA|razonable",
     "GBP/USD|VENTA|razonable",
-    "NZD/USD|VENTA|razonable"
+    "NZD/USD|VENTA|razonable",
+    "GBP/JPY|VENTA|lss"
   ]
 }
