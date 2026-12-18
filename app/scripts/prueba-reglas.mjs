@@ -9,7 +9,7 @@
 // sí puede cometer y un humano no notaría.
 
 import { readFileSync } from 'node:fs'
-import { AMBITO_REGLAS, RELEASE, resumir, revisar, rutaRelease, rutaRulesets, sobreRelease, sobreRuleset } from './lib/reglas.mjs'
+import { AMBITO_REGLAS, RELEASE, releaseStorage, revisarStorage, resumir, revisar, rutaRelease, rutaRulesets, sobreRelease, sobreRuleset } from './lib/reglas.mjs'
 
 let fallos = 0
 const comprobar = (bien, que) => {
@@ -119,5 +119,16 @@ console.log('\n6. ⚠️ Al crear su ficha, nadie puede traer campos de más')
 }
 
 console.log('')
+console.log('\n7. Las reglas de Storage (la caja fuerte A, 2026-12-18)')
+{
+  const st = readFileSync(new URL('../../storage.rules', import.meta.url), 'utf8')
+  comprobar(revisarStorage(st).length === 0, '`storage.rules` pasa la revisión')
+  comprobar(revisarStorage('').length > 0 && revisarStorage(st.replace(/allow get/g, 'xx')).length > 0, 'y un archivo vacío o sin reglas no la pasa')
+  comprobar(releaseStorage('nestor-forex.firebasestorage.app') === 'firebase.storage/nestor-forex.firebasestorage.app', 'el release de Storage lleva el almacén')
+  comprobar(!/allow (write|create|update|delete)/.test(st), 'desde un teléfono nadie escribe en Storage')
+  const yml = readFileSync(new URL('../scripts/publicar-reglas.mjs', import.meta.url), 'utf8')
+  comprobar(/await publicarStorage\(proyecto, cabeceras\)/.test(yml), 'el mismo botón publica las dos')
+}
+
 console.log(fallos ? `${fallos} comprobación(es) FALLARON` : 'El publicador no sube archivos rotos.')
 process.exit(fallos ? 1 : 0)

@@ -19031,3 +19031,60 @@ firestore.rules               + `correoConfirmado`                              
   el correo. Cuando Néstor entre una vez con Google, su correo quedará
   confirmado y se le puede añadir `email_verified == true`. Antes no: si su
   cuenta de clave no está confirmada, se quedaría fuera de su propia app.
+
+---
+
+# La caja fuerte A: el curso de pago, cerrado (2026-12-18). En las dos apps
+
+Néstor eligió la opción A («proteger el curso»). Ya no hay opción C.
+
+```
+nestor-forex-curso (PRIVADO)   curso/pago.js · videos/swing/ · videos/intradia/
+src/lib/curso/base.js          lo que comparten las lecciones (números, cuentas)   GEMELO
+src/lib/curso/es.js            índice + las 16 gratis enteras + las 22 de pago SOLO con título   GEMELO
+src/lib/useLeccionesPago.js    lee Firestore curso/{app}                            GEMELO
+src/lib/videoCerrado.js        getDownloadURL de Storage curso/{app}/videos/        GEMELO
+scripts/evaluar-curso.mjs      evalúa pago.js con el código de CADA app             GEMELO
+scripts/publicar-curso.mjs     sube a Firestore y Storage                           solo Swing
+.github/workflows/curso-cerrado.yml   «Publicar el curso cerrado», a mano            solo Swing
+storage.rules                  los videos: solo aprobados o el administrador         solo Swing
+```
+
+- **Gratis** = los módulos 0 y 2 enteros y la primera lección de cada uno de los
+  demás (`GRATIS`, 16). Su texto y sus videos siguen públicos.
+- **De pago** = las otras 22 lecciones y TODOS los videos de herramientas. En la
+  app solo queda el título; el cuerpo lo lee un miembro aprobado de Firestore y
+  los videos de Storage (`getDownloadURL`, sin CORS).
+- **El publicador** copia `pago.js` a `app/src/lib/curso/pago.js` de cada app
+  (bloqueado en `.gitignore`), corre `prueba-curso.mjs` con él y sube.
+  ⚠️ Los registros de un repositorio público los ve cualquiera: ningún paso
+  imprime texto de una lección.
+- Se comprobó que las 16 gratis + las 22 de pago dan **exactamente** las 38
+  lecciones de antes, en las dos apps.
+- `prueba-curso.mjs` sin `pago.js` comprueba solo las gratis y lo dice; con él,
+  todo. Falla si una de pago vuelve a traer cuerpo, si una gratis lo pierde, o
+  si un video cerrado vuelve a `public/curso/videos/`.
+
+⚠️ **AL REGRABAR UN VIDEO CERRADO** (`grabar.mjs` lo deja en
+`public/curso/videos/`): moverlo a `nestor-forex-curso/videos/<app>/` y volver a
+publicar. La prueba falla mientras esté en la carpeta pública.
+
+⚠️ **NO SE REESCRIBIÓ EL HISTORIAL.** Las 253 solicitudes de Swing y las 177 de
+Intradía guardan su propia copia de los archivos viejos, y esas no se borran
+desde la cuenta. Así que lo publicado hasta el 2026-12-18 sigue ahí; la caja
+protege lo que venga desde ahora (lecciones nuevas o corregidas, videos
+regrabados).
+
+⚠️ **Pendiente, a propósito:** los rótulos de los videos (`scripts/videos/`,
+`voz/textos.json`) siguen en los repositorios públicos.
+
+## Lo que tiene que hacer Néstor (una vez)
+
+1. Activar **Storage** en la consola de Firebase si no está.
+2. Crear la llave de GitHub **`CURSO_TOKEN`** (solo lectura del repositorio
+   privado) y guardarla como secreto en el repositorio de Swing.
+3. Publicar las reglas (Actions → «Publicar las reglas de Firestore», con
+   «aplicar»): ahora publica también las de Storage.
+4. Lanzar «Publicar el curso cerrado» con «aplicar».
+
+Hasta el paso 4, las lecciones de pago dicen «todavía no está publicada».

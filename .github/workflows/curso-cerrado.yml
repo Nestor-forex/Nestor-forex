@@ -1,0 +1,84 @@
+name: Publicar el curso cerrado
+
+# La caja fuerte A (2026-12-18). Toma las lecciones y los videos de PAGO del
+# repositorio PRIVADO `nestor-forex-curso`, los comprueba con el código de cada
+# app y los sube a Firebase, donde solo los abre un miembro aprobado:
+#   · Firestore `curso/swing` y `curso/intradia` (el texto)
+#   · Storage `curso/{app}/videos/` (los videos)
+#
+# ⚠️ ESTE REPOSITORIO ES PÚBLICO Y SU REGISTRO TAMBIÉN. Ningún paso imprime el
+# texto de una lección: solo ids, nombres de archivo y cuentas.
+#
+# SOLO A MANO. Sin marcar «aplicar» solo comprueba y dice lo que haría.
+#
+# Secretos: `FIREBASE_SERVICE_ACCOUNT` (el de siempre) y `CURSO_TOKEN`, una
+# llave de GitHub que SOLO lee el repositorio privado.
+
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: '¿Publicar de verdad? Sin marcar, solo comprueba.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curso-cerrado
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Traer Swing
+        uses: actions/checkout@v4
+        with:
+          path: swing
+
+      - name: Traer Intradía
+        uses: actions/checkout@v4
+        with:
+          repository: Nestor-forex/Nestor-forex-intradia
+          path: intradia
+
+      - name: Traer el curso privado
+        uses: actions/checkout@v4
+        with:
+          repository: Nestor-forex/nestor-forex-curso
+          token: ${{ secrets.CURSO_TOKEN }}
+          path: privado
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Cada app evalúa las lecciones de pago con SU código y las comprueba con
+      # SU `prueba-curso.mjs`, igual que las gratis. Si una no pasa, no se
+      # publica nada.
+      - name: Comprobar y preparar las lecciones de cada app
+        run: |
+          set -e
+          for app in swing intradia; do
+            echo "── $app"
+            cp privado/curso/pago.js "$app/app/src/lib/curso/pago.js"
+            (cd "$app/app" && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error)
+            (cd "$app/app" && node scripts/prueba-curso.mjs > "$RUNNER_TEMP/prueba-$app.txt" 2>&1) || { grep -E "MAL|✗" "$RUNNER_TEMP/prueba-$app.txt" | head -20; exit 1; }
+            tail -1 "$RUNNER_TEMP/prueba-$app.txt"
+            (cd "$app/app" && node scripts/evaluar-curso.mjs "$RUNNER_TEMP/curso-$app.json")
+          done
+
+      - name: Subir a Firebase
+        working-directory: swing/app
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          ARGS="swing=$RUNNER_TEMP/curso-swing.json,$GITHUB_WORKSPACE/privado/videos/swing intradia=$RUNNER_TEMP/curso-intradia.json,$GITHUB_WORKSPACE/privado/videos/intradia"
+          if [ "${{ inputs.aplicar }}" = "true" ]; then
+            node scripts/publicar-curso.mjs $ARGS --aplicar
+          else
+            node scripts/publicar-curso.mjs $ARGS
+          fi

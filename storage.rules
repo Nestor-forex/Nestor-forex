@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Reglas de Firebase Storage (2026-12-18, la caja fuerte A).
+//
+// Storage guarda SOLO los videos de PAGO del curso: los de las lecciones de
+// pago y los de las herramientas, en `curso/{app}/videos/`. Los de las
+// lecciones gratis siguen en la página pública de cada app.
+//
+// Los lee un miembro APROBADO o el administrador. Para saber si alguien está
+// aprobado, estas reglas miran su ficha en Firestore (`users/{uid}`): es la
+// misma puerta que deja entrar a la app.
+//
+// Nadie escribe desde un teléfono: los videos los sube el workflow «Publicar el
+// curso cerrado» con la cuenta de servicio, que no pasa por estas reglas.
+// Todo lo que no esté aquí queda cerrado.
+//
+// Se publican con el mismo botón que las de Firestore (Actions → «Publicar las
+// reglas de Firestore», casilla «aplicar»).
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /curso/{app}/videos/{archivo} {
+      allow get: if request.auth != null
+        && (request.auth.token.email == 'nesdian2204@gmail.com'
+          || firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.estado == 'aprobado');
+    }
+  }
+}
