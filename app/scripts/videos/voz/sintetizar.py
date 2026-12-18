@@ -66,7 +66,7 @@ def main():
             ogg = os.path.join(carpeta, x['id'] + '.ogg')
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-c:a', 'libopus', '-b:a', '32k', ogg], check=True)
             hechos += 1
-            print(f'{voz}: {x["id"]}  {x["texto"]}')
+            print(f'{voz}: {x["id"]}  ({len(x["texto"])} letras)')
     print(f'Audios nuevos: {hechos}')
     if hechos == 0 and not any(os.path.isdir(os.path.join(AQUI, v)) for v in VOCES):
         sys.exit('No se generó ningún audio.')

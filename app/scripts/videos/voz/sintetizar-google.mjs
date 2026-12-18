@@ -90,7 +90,9 @@ async function main() {
       execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', mp3, '-ac', '1', '-c:a', 'libopus', '-b:a', '32k', ogg])
       gastados += x.texto.length
       hechos++
-      console.log(`${voz}: ${x.id}  ${x.texto}`)
+      // Solo el id y el largo: el registro de un workflow de un repositorio
+      // público lo ve cualquiera, y el texto es el contenido del curso.
+      console.log(`${voz}: ${x.id}  (${x.texto.length} letras)`)
     }
   }
   console.log(`Audios nuevos: ${hechos} · caracteres gastados: ${gastados}`)
