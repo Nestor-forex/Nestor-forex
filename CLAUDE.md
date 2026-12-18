@@ -19146,3 +19146,13 @@ estaba completa mientras siguiera en los repositorios públicos.
 
 ⚠️ **Igual que con las lecciones, no se reescribió el historial:** lo publicado
 antes del 2026-12-18 sigue en los commits viejos. Esto protege lo que venga.
+
+## `esAdmin()` exige el correo confirmado (2026-12-18)
+
+Néstor entró con «Entrar con Google» con el correo de administrador, así que su
+token trae `email_verified: true`. Desde ahora las reglas de Firestore
+(`esAdmin()`) y de Storage piden el correo **y** que esté confirmado:
+registrar ese correo con otra clave sin verificarlo ya no da nada.
+`prueba-reglas.mjs` (bloque 8) lo vigila. ⚠️ Si algún día el administrador
+cambia de correo, el nuevo tiene que estar confirmado antes de cambiar las
+reglas, o se queda fuera de su propia app.
