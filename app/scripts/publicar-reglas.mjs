@@ -13,10 +13,71 @@
 
 import { readFileSync } from 'node:fs'
 import { leerCuentaDeServicio, pedirToken } from './lib/firestore-rest.mjs'
-import { AMBITO_REGLAS, resumir, revisar, rutaRelease, rutaRulesets, sobreRelease, sobreRuleset } from './lib/reglas.mjs'
+import { AMBITO_REGLAS, releaseStorage, resumir, revisar, revisarStorage, rutaRelease, rutaReleaseDe, rutaRulesets, sobreRelease, sobreReleaseDe, sobreRuleset, sobreRulesetArchivo } from './lib/reglas.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
 const RUTA = new URL('../../firestore.rules', import.meta.url)
+const RUTA_STORAGE = new URL('../../storage.rules', import.meta.url)
+const RUTA_ENV = new URL('../.env.production', import.meta.url)
+
+// El almacén de Storage es el mismo que usa la app: se lee de su configuración
+// en vez de escribirlo dos veces.
+function almacenDeLaApp() {
+  const m = readFileSync(RUTA_ENV, 'utf8').match(/^VITE_FIREBASE_STORAGE_BUCKET=(.+)$/m)
+  return m ? m[1].trim() : null
+}
+
+// Las reglas de STORAGE (2026-12-18, la caja fuerte A): los videos de pago del
+// curso. Mismos dos pasos que las de Firestore.
+async function publicarStorage(proyecto, cabeceras) {
+  console.log(`\n📦 Reglas de Storage (los videos de pago del curso)`)
+  const contenido = readFileSync(RUTA_STORAGE, 'utf8')
+  const problemas = revisarStorage(contenido)
+  if (problemas.length) {
+    console.error('\n✗ `storage.rules` no tiene buena pinta y NO se sube:')
+    for (const p of problemas) console.error(`   · ${p}`)
+    process.exit(1)
+  }
+  const almacen = almacenDeLaApp()
+  if (!almacen) {
+    console.error('✗ No encuentro VITE_FIREBASE_STORAGE_BUCKET en app/.env.production.')
+    process.exit(1)
+  }
+  console.log(`   Almacén: ${almacen}`)
+  const release = releaseStorage(almacen)
+
+  const creado = await fetch(rutaRulesets(proyecto), {
+    method: 'POST',
+    headers: cabeceras,
+    body: JSON.stringify(sobreRulesetArchivo('storage.rules', contenido)),
+  })
+  if (!creado.ok) {
+    console.error(`\n✗ Google rechazó \`storage.rules\` (${creado.status}):`)
+    console.error(await creado.text())
+    process.exit(1)
+  }
+  const { name } = await creado.json()
+  console.log(`✓ El archivo es válido. Versión preparada: ${name.split('/').pop()}`)
+  if (!APLICAR) {
+    console.log('   (no se publicó: falta --aplicar.)')
+    return
+  }
+
+  // Si el release todavía no existe (Storage recién activado), se CREA; si
+  // existe, se cambia.
+  const ruta = rutaReleaseDe(proyecto, release)
+  const actual = await fetch(ruta, { headers: cabeceras })
+  const r = actual.ok
+    ? await fetch(ruta, { method: 'PATCH', headers: cabeceras, body: JSON.stringify({ release: sobreReleaseDe(proyecto, release, name) }) })
+    : await fetch(`https://firebaserules.googleapis.com/v1/projects/${proyecto}/releases`, { method: 'POST', headers: cabeceras, body: JSON.stringify(sobreReleaseDe(proyecto, release, name)) })
+  if (!r.ok) {
+    console.error(`\n✗ Se validó pero no se pudo publicar (${r.status}):`)
+    console.error(await r.text())
+    console.error('   Si dice que el almacén no existe: hay que activar Storage una vez en la consola de Firebase.')
+    process.exit(1)
+  }
+  console.log('✅ Reglas de Storage publicadas. Ya están en vigor.')
+}
 
 async function main() {
   console.log(`\n📜 Publicar las reglas de Firestore`)
@@ -80,6 +141,7 @@ async function main() {
     // guarda los rulesets y solo rige el que esté publicado. Un ensayo no
     // deja la base de datos a medias.
     console.log('\n   (no se publicó: falta --aplicar. Las reglas en vigor siguen siendo las de antes.)\n')
+    await publicarStorage(proyecto, cabeceras)
     return
   }
 
@@ -97,6 +159,8 @@ async function main() {
 
   console.log('\n✅ Reglas publicadas. Ya están en vigor.')
   console.log('   Para volver atrás: consola de Firebase → Firestore → Reglas → la lista de fechas.\n')
+
+  await publicarStorage(proyecto, cabeceras)
 }
 
 main().catch((e) => {

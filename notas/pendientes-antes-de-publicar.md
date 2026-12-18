@@ -13,6 +13,8 @@ entera, no solo la caja fuerte.
 
 ## 1. ⚠️⚠️ LA CAJA FUERTE — OBLIGATORIA ANTES DE PUBLICAR
 
+✅ **2026-12-18: eligió y se construyó la opción A** (el curso de pago cerrado; ver `CLAUDE.md`, «La caja fuerte A»). Falta que él cree `CURSO_TOKEN`, active Storage y se publique. Lo de abajo es la historia.
+
 Decidió **opción C por ahora** (dejarlo como está mientras se construye), y
 que **las apps NO salen al público sin la caja fuerte activada**. Cuando
 vayamos a activarla, **recordarle las opciones A y B**:

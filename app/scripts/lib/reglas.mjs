@@ -94,3 +94,31 @@ export function revisar(contenido) {
 
   return problemas
 }
+
+// ── Las reglas de STORAGE (2026-12-18, la caja fuerte A) ───────────────────
+//
+// Los videos de pago del curso viven en Firebase Storage, y Storage tiene sus
+// propias reglas (`storage.rules`, en la raíz del repositorio). Se publican con
+// la MISMA API y los mismos dos pasos; lo único que cambia es el nombre del
+// «release», que en Storage lleva el almacén (`firebase.storage/<almacén>`).
+
+export const releaseStorage = (almacen) => `firebase.storage/${almacen}`
+
+export const rutaReleaseDe = (proyecto, release) =>
+  `https://firebaserules.googleapis.com/v1/projects/${proyecto}/releases/${release}`
+
+export function sobreRulesetArchivo(nombre, contenido) {
+  return { source: { files: [{ name: nombre, content: contenido }] } }
+}
+
+export function sobreReleaseDe(proyecto, release, rulesetName) {
+  return { name: `projects/${proyecto}/releases/${release}`, rulesetName }
+}
+
+// Lo mismo que `revisar`, para un archivo de Storage.
+export function revisarStorage(contenido) {
+  const t = String(contenido ?? '')
+  const problemas = revisar(t.replace(/service\s+firebase\.storage/, 'service cloud.firestore')).filter((p) => !p.includes('cloud.firestore'))
+  if (!/service\s+firebase\.storage/.test(t)) problemas.push('no hay bloque `service firebase.storage`')
+  return problemas
+}
