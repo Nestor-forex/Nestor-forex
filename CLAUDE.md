@@ -19117,3 +19117,32 @@ con `orderBy('creado')`, y Firestore deja fuera los documentos sin ese campo.
 Una ficha de prueba hay que crearla con `creado` = hora del servidor
 (`documents:commit` con `setToServerValue: REQUEST_TIME`). Quedó una ficha
 huérfana así (pendiente, sin plan, sin cuenta), invisible e inofensiva.
+
+# Los rótulos de los videos de pago, también cerrados (2026-12-18). En las dos apps
+
+Lo que dice cada rótulo ES el contenido del video, así que la caja fuerte A no
+estaba completa mientras siguiera en los repositorios públicos.
+
+- **`grabar.mjs` (PRIMO) solo lleva las 16 escenas gratis.** Las 22 de pago
+  están en el privado (`videos-escenas/<app>/escenas-pago.mjs`) y las 30 de
+  herramientas en `videos-escenas/escenas-herramientas-pago.mjs`.
+  `grabar.mjs` las carga **solo si se copiaron** a `app/scripts/videos/` (en
+  `.gitignore`); sin ellas graba solo las gratis y lo avisa.
+- **`escenas-comun.mjs` (PRIMO, nuevo):** las funciones que leen la pantalla,
+  sacadas de `grabar.mjs`. **`escenas-herramientas.mjs` (GEMELO) se queda solo
+  con las funciones.** Las escenas de pago importan de esos dos; no hay ciclo de
+  módulos.
+- **`voz/textos.json` y los audios se fueron al privado** (`voz/`), uno solo
+  para las dos apps. El workflow «Generar la voz de los videos» ahora los trae
+  de ahí y los devuelve ahí con el secreto **`CURSO_VOZ_TOKEN`** (lectura y
+  escritura solo sobre `nestor-forex-curso`). Sin ese secreto falla diciéndolo.
+- ⚠️ **El registro de ese workflow imprimía el texto de cada rótulo** (y el
+  repositorio es público). Ahora imprime solo el id y el largo.
+- `prueba-curso.mjs` falla si una escena de pago vuelve a `grabar.mjs`, si
+  `escenas-herramientas.mjs` vuelve a llevar escenas, si falta una línea del
+  `.gitignore` o si un `sintetizar` vuelve a imprimir el texto.
+- Comprobado que el contenido se conservó línea por línea (lo de antes = gratis
+  + pago, en las dos apps).
+
+⚠️ **Igual que con las lecciones, no se reescribió el historial:** lo publicado
+antes del 2026-12-18 sigue en los commits viejos. Esto protege lo que venga.
