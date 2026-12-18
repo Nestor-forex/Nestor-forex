@@ -130,5 +130,14 @@ console.log('\n7. Las reglas de Storage (la caja fuerte A, 2026-12-18)')
   comprobar(/await publicarStorage\(proyecto, cabeceras\)/.test(yml), 'el mismo botón publica las dos')
 }
 
+console.log('\n8. El administrador, con el correo confirmado (2026-12-18)')
+{
+  const fr = REALES
+  const fn = fr.slice(fr.indexOf('function esAdmin()'), fr.indexOf('}', fr.indexOf('function esAdmin()')))
+  comprobar(/request\.auth\.token\.email == '/.test(fn) && /request\.auth\.token\.email_verified == true/.test(fn), 'Firestore: `esAdmin()` exige el correo del administrador Y confirmado')
+  const st = readFileSync(new URL('../../storage.rules', import.meta.url), 'utf8')
+  comprobar(/token\.email == '[^']+' && request\.auth\.token\.email_verified == true\)/.test(st), 'Storage: el administrador también tiene que tener el correo confirmado')
+}
+
 console.log(fallos ? `${fallos} comprobación(es) FALLARON` : 'El publicador no sube archivos rotos.')
 process.exit(fallos ? 1 : 0)
