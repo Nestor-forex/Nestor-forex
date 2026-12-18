@@ -19088,3 +19088,32 @@ regrabados).
 4. Lanzar «Publicar el curso cerrado» con «aplicar».
 
 Hasta el paso 4, las lecciones de pago dicen «todavía no está publicada».
+
+## ✅ Publicada y comprobada (2026-12-18)
+
+Fusionados #254 (Swing) y #178 (Intradía), reglas de Firestore y de Storage
+publicadas, y «Publicar el curso cerrado» corrido: 22 lecciones por app en
+Firestore, 104 videos de Swing y 98 de Intradía en Storage.
+
+Comprobado desde fuera, con cuentas de prueba creadas y borradas en el momento:
+una cuenta sin aprobar recibe 403 en las lecciones y en los videos (con sesión,
+sin sesión y entrando directo a `storage.googleapis.com`); una cuenta APROBADA
+lee las 22 lecciones y baja los videos de las dos apps.
+
+⚠️⚠️ **LA REGLA DE STORAGE NECESITA UN PERMISO DE GOOGLE QUE NO SE PONE SOLO.**
+Lee la ficha de Firestore (`firestore.get`), y para eso Google exige que el
+agente de Storage tenga el rol «Firebase Rules Firestore Service Agent».
+Publicándola por la API (como hace `publicar-reglas.mjs`) ese rol NO se da, y
+el fallo es silencioso: **el administrador sí ve los videos** (entra por la
+condición de su correo, que va antes y no llega a mirar Firestore) y **los
+suscriptores reciben «Permission denied»**. Se arregló con el botón «Corregir
+problema» de la franja roja en Firebase → Storage → Reglas. Tardó ~1 minuto en
+propagarse. En el buscador de roles de IAM ese rol NO aparece (Google esconde
+los de agente de servicio). **Probar SIEMPRE con una cuenta que no sea la del
+administrador.**
+
+📌 **Una cuenta de prueba sin `creado` no sale en Miembros.** La lista se pide
+con `orderBy('creado')`, y Firestore deja fuera los documentos sin ese campo.
+Una ficha de prueba hay que crearla con `creado` = hora del servidor
+(`documents:commit` con `setToServerValue: REQUEST_TIME`). Quedó una ficha
+huérfana así (pendiente, sin plan, sin cuenta), invisible e inofensiva.
