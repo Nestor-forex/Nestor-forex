@@ -13,6 +13,12 @@
 //   2. Storage `curso/{app}/videos/`: los videos cerrados de la carpeta. Solo
 //      se sube el que cambió (se compara su huella MD5 con la que ya está).
 //
+// ⚠️ DESDE EL 2026-12-19 LO QUE SE ABRE EN LA PRUEBA GRATIS VA APARTE
+// (`curso.js`, `PRUEBA_EXTRA` y `videoDePrueba`): sus lecciones a Firestore
+// `cursoPrueba/{app}` y sus videos (con los de las herramientas) a Storage
+// `cursoPrueba/{app}/videos/`. Las reglas dejan leer eso a cualquier aprobado y
+// lo de `curso/` solo a quien tiene un plan de pago.
+//
 // ⚠️ SIN `--aplicar` NO ESCRIBE NADA, igual que las reglas y el robot de
 // vencimientos: dice lo que haría.
 //
@@ -55,6 +61,9 @@ export function planVideos(archivos, cerrados, publicos) {
   const faltan = cerrados.filter((v) => !nombres.has(v))
   return { subir, publicosEnCarpeta, desconocidos, faltan }
 }
+
+/** `cursoPrueba` si el video se abre en la prueba gratis; si no, `curso`. */
+export const carpetaDeVideo = (archivo, deLaPrueba) => (deLaPrueba.includes(archivo.replace(/\.(webm|mp4)$/, '')) ? 'cursoPrueba' : 'curso')
 
 function almacen() {
   const m = readFileSync(RUTA_ENV, 'utf8').match(/^VITE_FIREBASE_STORAGE_BUCKET=(.+)$/m)
@@ -120,23 +129,33 @@ async function main() {
       console.error(`✗ ${o.json} es de «${datos.app}», no de «${o.app}».`)
       process.exit(1)
     }
-    const bytes = Buffer.byteLength(datos.json, 'utf8')
-    console.log(`\n── ${o.app}: ${datos.lecciones} lecciones de pago · ${Math.round(bytes / 1024)} KB`)
-    if (bytes > MAX_BYTES_DOC) {
-      console.error(`✗ Pasa de ${MAX_BYTES_DOC / 1024} KB: Firestore no lo guardaría. Hay que partirlo.`)
+    if (typeof datos.jsonPrueba !== 'string' || !Array.isArray(datos.videosPrueba)) {
+      console.error(`✗ ${o.json} no trae la parte de la prueba gratis: es de un evaluar-curso.mjs viejo.`)
       process.exit(1)
     }
-
-    if (APLICAR) {
-      const ruta = `projects/${cuenta.project_id}/databases/(default)/documents/curso/${o.app}`
-      const ok = await fs.actualizar(ruta, { json: datos.json, lecciones: datos.lecciones, publicadoEl: new Date() })
-      if (!ok) {
-        console.error(`✗ Firestore no confirmó la escritura de curso/${o.app}.`)
+    const documentos = [
+      { coleccion: 'curso', json: datos.json, lecciones: datos.lecciones, que: 'solo de pago' },
+      { coleccion: 'cursoPrueba', json: datos.jsonPrueba, lecciones: datos.leccionesPrueba, que: 'también en la prueba' },
+    ]
+    console.log(`\n── ${o.app}`)
+    for (const d of documentos) {
+      const bytes = Buffer.byteLength(d.json, 'utf8')
+      console.log(`   ${d.coleccion}/${o.app}: ${d.lecciones} lecciones ${d.que} · ${Math.round(bytes / 1024)} KB`)
+      if (bytes > MAX_BYTES_DOC) {
+        console.error(`✗ Pasa de ${MAX_BYTES_DOC / 1024} KB: Firestore no lo guardaría. Hay que partirlo.`)
         process.exit(1)
       }
-      console.log(`   ✓ Firestore curso/${o.app} escrito`)
-    } else {
-      console.log(`   (escribiría Firestore curso/${o.app})`)
+      if (APLICAR) {
+        const ruta = `projects/${cuenta.project_id}/databases/(default)/documents/${d.coleccion}/${o.app}`
+        const ok = await fs.actualizar(ruta, { json: d.json, lecciones: d.lecciones, publicadoEl: new Date() })
+        if (!ok) {
+          console.error(`✗ Firestore no confirmó la escritura de ${d.coleccion}/${o.app}.`)
+          process.exit(1)
+        }
+        console.log(`   ✓ Firestore ${d.coleccion}/${o.app} escrito`)
+      } else {
+        console.log(`   (escribiría Firestore ${d.coleccion}/${o.app})`)
+      }
     }
 
     if (!o.videos) {
@@ -149,7 +168,7 @@ async function main() {
       continue
     }
     const archivos = readdirSync(o.videos).filter((a) => !a.startsWith('.')).sort()
-    const plan = planVideos(archivos, datos.videosCerrados, datos.videosPublicos)
+    const plan = planVideos(archivos, [...datos.videosCerrados, ...datos.videosPrueba], datos.videosPublicos)
     if (plan.publicosEnCarpeta.length) console.log(`   ℹ️ ${plan.publicosEnCarpeta.length} archivos de lecciones GRATIS en la carpeta: no se suben (van en la página pública).`)
     if (plan.desconocidos.length) console.log(`   ⚠️ No sé de qué lección son, no se suben: ${plan.desconocidos.join(', ')}`)
     if (plan.faltan.length) {
@@ -160,7 +179,8 @@ async function main() {
     const cuenta2 = { igual: 0, subiría: 0, subido: 0 }
     for (const a of plan.subir) {
       const ext = a.split('.').pop()
-      const estado = await subirVideo(tokenStorage, bucket, `curso/${o.app}/videos/${a}`, readFileSync(join(o.videos, a)), TIPOS[ext])
+      const carpeta = carpetaDeVideo(a, datos.videosPrueba)
+      const estado = await subirVideo(tokenStorage, bucket, `${carpeta}/${o.app}/videos/${a}`, readFileSync(join(o.videos, a)), TIPOS[ext])
       cuenta2[estado]++
     }
     console.log(`   Videos: ${cuenta2.subido} subidos · ${cuenta2.subiría} se subirían · ${cuenta2.igual} ya estaban iguales`)

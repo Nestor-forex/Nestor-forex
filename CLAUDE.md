@@ -19211,3 +19211,30 @@ Néstor vio la primera «pobre, aburrida, con poco contenido». La segunda:
 - ⚠️ **Los números de Intradía de `web/src/datos.ts` van a mano** (otro
   repositorio); `revisar-textos.mjs` los compara con su `marketCalc.js` si el
   clon está al lado.
+
+---
+
+# La prueba gratis abre 22 lecciones, no las 38 (2026-12-19). En las dos apps
+
+Néstor: «deja el curso con las clases necesarias para que quien lo pruebe
+compruebe que de verdad ahorra mucho tiempo para operar, además que el
+principiante tiene la oportunidad de aprender y los medianos o expertos tengan
+una herramienta de calidad que ellos mismos pueden comprobar».
+
+- `curso.js` (GEMELO): `PRUEBA_EXTRA` = m1-2, m3-2 (principiante), m4-4, m9-2
+  (ahorro de tiempo), m11-2, m11-3 (que el experto lo compruebe). Con las 16
+  gratis, `EN_PRUEBA` = 22. **Todos los videos de herramientas** se abren en
+  la prueba (`videoDePrueba`: `h-*` o una de esas seis).
+- Firebase, en dos sitios: `cursoPrueba/{app}` (las 6) y
+  `cursoPrueba/{app}/videos/` (las 6 y las herramientas) los lee cualquier
+  aprobado; `curso/{app}` (las otras 16) y `curso/{app}/videos/` piden **un
+  plan de pago** (`tienePlanDePago` en las reglas; sin `plan` = completa; la
+  prueba y un plan desconocido, no).
+- La app no pide lo que no puede leer: en prueba, una lección cerrada dice
+  «se abre al suscribirte» y la lista la marca «Al suscribirte».
+- ⚠️ **Después de fusionar, en este orden:** «Publicar el curso cerrado» (con
+  «aplicar»: crea `cursoPrueba` y sube allí los videos) y enseguida «Publicar
+  las reglas de Firestore». Al revés, las seis lecciones dirían «no está
+  publicada» un rato. Las copias viejas de esos videos en `curso/` se quedan:
+  no estorban.
+- El banco de grabación acepta `?plan=prueba`.
