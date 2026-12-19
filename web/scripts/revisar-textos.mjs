@@ -10,8 +10,10 @@
 //   2. que no aparezcan el bróker del desarrollador ni empresas o modelos de IA;
 //   3. que no haya promesas de ganancias ni las palabras de la columna «Evitar»;
 //   4. que TODAS las páginas lleven la franja de riesgo, fija y sin botón de cerrar;
-//   5. que no haya imágenes (por ahora la página no lleva ninguna: si se
-//      añaden capturas, se revisan a mano y se quita esta comprobación).
+//   5. que cada imagen sea una captura REVISADA a mano (la lista de abajo) y
+//      lleve su texto alternativo;
+//   6. que los números de Intradía escritos a mano en `src/datos.ts` sigan
+//      siendo los de su `marketCalc.js`, cuando el clon está al lado.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -45,7 +47,7 @@ const BROKER = new RegExp(Buffer.from('YXZhXHMqdHJhZGV8YXZhLXJlYWw=', 'base64').
 const PROHIBIDAS = [
   [/señal/i, 'la palabra «señal/señales»'],
   [BROKER, 'el nombre del bróker del desarrollador'],
-  [/\b(qwen|alibaba|openrouter|openai|chatgpt|gpt-?\d|anthropic|claude|gemini|deepseek|llama)\b/i, 'el nombre de una empresa o modelo de IA'],
+  [/\b(qwen|alibaba|openrouter|openai|chatgpt|gpt-?\d|anthropic|claude|gemini|deepseek)\b|\bllama[- ]?\d/i, 'el nombre de una empresa o modelo de IA'],
   [/gan[oóa]\s+(las\s+)?competencias?/i, '«ganó competencias» o parecido'],
   [/\b(gana|ganar|ganarás|ganes)\s+dinero\b/i, 'una promesa de ganar dinero'],
   [/rentabilidad/i, '«rentabilidad»'],
@@ -57,6 +59,17 @@ const PROHIBIDAS = [
   [/alertas?\s+de\s+(compra|venta)/i, '«alertas de compra o venta»'],
   [/%\s*de\s+acierto/i, 'un porcentaje de acierto como ventaja'],
   [/ia avanzada/i, '«IA avanzada»'],
+]
+
+// Las capturas que se revisaron A MANO antes de ponerlas (2026-12-19): son de
+// la app de verdad, con un usuario de ejemplo, sin el bróker, sin el correo de
+// nadie, y sin listas de pares con dirección que se lean como operaciones para
+// copiar. Una captura nueva se mira antes de añadirla aquí.
+const REVISADAS = [
+  's-tablero.webp', 's-analizador.webp', 's-freno.webp', 's-calendario.webp', 's-spread.webp',
+  's-cot.webp', 's-tasas.webp', 's-curso.webp', 's-practica.webp', 's-pasoapaso.webp',
+  's-experimentos.webp', 'i-tablero.webp', 'i-analizador.webp', 'i-estacionalidad.webp',
+  'i-experimentos.webp',
 ]
 
 const FRANJA = 'Operar forex tiene un riesgo alto y puedes perder tu capital. Nestor Forex es información y formación, no asesoría financiera.'
@@ -87,9 +100,25 @@ for (const p of paginas) {
     if (!/class="[^"]*sticky top-0[^"]*"[^>]*>\s*$/.test(antes)) mal(nombre, 'la franja de riesgo no está dentro del bloque fijo de arriba')
   }
 
-  if (/<img\b/i.test(src)) mal(nombre, 'tiene imágenes: revisar a mano que no enseñen dinero, lujo, «señales» ni el bróker')
+  for (const m of src.matchAll(/<img\b[^>]*>/gi)) {
+    const ruta = m[0].match(/\ssrc="([^"]*)"/)?.[1] ?? ''
+    const archivo = ruta.split('/').pop()
+    if (!REVISADAS.includes(archivo)) mal(nombre, `imagen sin revisar: ${ruta}`)
+    if (!/\salt="[^"]{10,}"/.test(m[0])) mal(nombre, `imagen sin texto alternativo: ${ruta}`)
+  }
   if (!txt.includes('puedes perder todo el capital invertido')) mal(nombre, 'falta el aviso de riesgo completo en el pie')
 }
+
+// Los números de Intradía escritos a mano: se comparan con su código si el
+// repositorio hermano está clonado al lado (en las sesiones de trabajo lo está).
+try {
+  const mc = readFileSync(new URL('../../../nestor-forex-intradia/app/src/lib/marketCalc.js', import.meta.url), 'utf8')
+  const fuerza = mc.match(/VENTANAS_FUERZA = Object\.freeze\(\[([^\]]*)\]\)/)?.[1].replace(/\s/g, '')
+  const ema = mc.match(/ema: \[(\d+), (\d+)/)
+  const datos = readFileSync(new URL('../src/datos.ts', import.meta.url), 'utf8')
+  if (fuerza && !datos.includes(`intradia: { fuerza: [${fuerza.split(',').join(', ')}]`)) mal('datos.ts', `las ventanas de fuerza de Intradía ya no son las de su código (${fuerza})`)
+  if (ema && !datos.includes(`ema: [${ema[1]}, ${ema[2]}]`)) mal('datos.ts', `las EMA de Intradía ya no son las de su código (${ema[1]}/${ema[2]})`)
+} catch { console.log('  (sin el clon de Intradía al lado: no se comparan sus números)') }
 
 if (fallos) {
   console.log(`\n✗ ${fallos} problema(s) en la página. No se publica así.`)

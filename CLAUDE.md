@@ -19182,3 +19182,32 @@ no comparte build ni despliegue, y **no se publica** hasta tener dominio.
 - **Falta:** capturas reales (hoy son ilustraciones marcadas como tales), los
   datos del responsable (NIT, dirección) en Términos y Privacidad, revisión de
   un abogado, el correo de soporte y el dominio.
+
+## La página web, segunda versión (2026-12-19)
+
+Néstor vio la primera «pobre, aburrida, con poco contenido». La segunda:
+
+- **Capturas reales** de las dos apps (`web/public/capturas/*.webp`), sacadas
+  con el banco de grabación (datos del día, usuario de ejemplo). Solo entran
+  las de la lista `REVISADAS` de `revisar-textos.mjs`: sin el bróker, sin el
+  correo de nadie y **sin listas de pares con dirección** (el Barrido y las
+  operaciones abiertas de Experimentos se dejaron fuera a propósito).
+- Cada herramienta con **lo que NO te dice**, la tabla de lo que se revisa
+  cada día, la comparación (con la de TradingView fechada y enlazada, y las
+  filas donde ellos son mejores), cuatro cosas que se comprueban en un
+  minuto, dos errores contados con fecha y el curso módulo por módulo. Sale
+  del material «para suscriptores» de esta memoria.
+- **Contador de plazas de fundador**: `resolver-practica.mjs` escribe
+  `publico/fundadores` (`tomadas`, `max`, `el`) con `contarFundadores`, el
+  mismo de Miembros, cada 15 minutos. Lo lee cualquiera sin sesión (regla
+  nueva). La web lo pide por REST y, si no responde, no enseña ningún número.
+  ⚠️ Hay que **publicar las reglas** para que la web pueda leerlo.
+- Vista previa para Néstor como Artifact privado:
+  https://claude.ai/artifact/T24Ut8gvti4TPDPLinJLDM — se rehace con
+  `dist/` (CSS en línea, rutas relativas). En el Artifact el contador no
+  sale (no deja pedir a Firestore): es lo esperado.
+- De paso: «Son los de los de una cuenta…» en el texto del spread, repetido
+  en es, it, pt, de y ar de las dos apps. Corregido.
+- ⚠️ **Los números de Intradía de `web/src/datos.ts` van a mano** (otro
+  repositorio); `revisar-textos.mjs` los compara con su `marketCalc.js` si el
+  clon está al lado.

@@ -1,187 +1,321 @@
 ---
-// La página de venta (brief v4, 2026-12-18). Los bloques 1 (franja de riesgo),
-// 2 (cabecera) y 13 (pie) los pone el Layout; aquí van del 3 al 12.
+// La página de venta, segunda versión (2026-12-19). Los bloques de la franja
+// de riesgo, la cabecera y el pie los pone el Layout.
 //
-// ⚠️ El bloque de honestidad va ALTO, en el 4.º lugar: es el argumento que
-// distingue a Nestor Forex, y no se baja.
+// Lo que cambió desde la primera: capturas REALES de las apps (no
+// ilustraciones), cada herramienta explicada con lo que NO hace, la
+// comparación con otras opciones (con cómo comprobarla), cuatro cosas que se
+// pueden comprobar en un minuto, dos errores contados con fecha, el curso
+// módulo por módulo y el contador real de plazas de fundador.
+//
+// ⚠️ El bloque de honestidad sigue ALTO: es el argumento que distingue a
+// Nestor Forex, y no se baja.
 import Base from '../layouts/Base.astro'
-import Telefono from '../components/Telefono.astro'
-import IlusBarrido from '../components/IlusBarrido.astro'
-import IlusExperimentos from '../components/IlusExperimentos.astro'
-import Icono from '../components/Icono.astro'
+import Captura from '../components/Captura.astro'
 import { t } from '../i18n/es'
-import { URL_PRUEBA, URL_SWING, URL_INTRADIA } from '../datos'
+import { URL_PRUEBA, URL_SWING, URL_INTRADIA, MODULOS_LISTA, URL_FUNDADORES, FUNDADORES_MAX, TRADINGVIEW } from '../datos'
 
-const boton = 'inline-block rounded-xl bg-swing px-6 py-3 font-semibold text-marino shadow hover:brightness-110'
-const seccion = 'mx-auto max-w-6xl px-4 py-16 md:py-20'
-const h2 = 'text-2xl md:text-3xl font-bold text-marino'
+const boton = 'inline-block rounded-xl bg-swing px-6 py-3 font-semibold text-marino shadow-lg shadow-swing/20 hover:brightness-110'
+const botonClaro = 'inline-block rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10'
+const seccion = 'mx-auto max-w-6xl px-4 py-16 md:py-24'
+const h2 = 'font-titulo text-3xl md:text-4xl font-extrabold text-marino tracking-tight'
+const eyebrow = 'text-xs font-bold uppercase tracking-[0.18em]'
 const p = t.precios.planes
+const tl = t.precios.plazas
 ---
 <Base conPlanes>
-  <!-- 3. Portada -->
-  <section class="bg-marino text-white">
-    <div class={`${seccion} grid gap-10 md:grid-cols-2 md:items-center`}>
+  <!-- Portada -->
+  <section class="relative overflow-hidden bg-marino text-white">
+    <div class="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-swing/10 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-48 -left-24 h-[28rem] w-[28rem] rounded-full bg-intradia/10 blur-3xl" aria-hidden="true"></div>
+    <div class={`relative ${seccion} grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center`}>
       <div>
-        <p class="text-sm font-semibold text-swing">{t.portada.eyebrow}</p>
-        <h1 class="mt-3 text-3xl md:text-5xl font-extrabold leading-tight">{t.portada.titular}</h1>
-        <p class="mt-5 text-lg text-slate-200">{t.portada.subtitulo}</p>
-        <div class="mt-8 flex flex-col gap-2 items-start">
+        <p class={`${eyebrow} text-swing`}>{t.portada.eyebrow}</p>
+        <h1 class="mt-4 font-titulo text-4xl md:text-6xl font-extrabold leading-[1.05] tracking-tight">{t.portada.titular}</h1>
+        <p class="mt-6 text-lg md:text-xl leading-relaxed text-slate-200">{t.portada.subtitulo}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
           <a href={URL_PRUEBA} class={boton}>{t.cta.prueba}</a>
-          <p class="text-xs text-slate-300 max-w-md">{t.riesgo.linea}</p>
+          <a href="#herramientas" class={botonClaro}>{t.cta.herramientas}</a>
         </div>
-        <p class="mt-6 text-sm text-slate-300">{t.portada.nota}</p>
+        <p class="mt-3 text-xs text-slate-400 max-w-md">{t.riesgo.linea}</p>
+        <dl class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-white/10 pt-6">
+          {t.portada.datos.map(([n, txt]) => (
+            <div><dt class="sr-only">{txt}</dt><dd><span class="block font-titulo text-3xl font-extrabold text-white">{n}</span><span class="text-sm text-slate-300">{txt}</span></dd></div>
+          ))}
+        </dl>
+        <p class="mt-6 text-sm text-slate-400">{t.portada.nota}</p>
       </div>
-      <Telefono alt={t.portada.capturaAlt}><IlusBarrido /></Telefono>
+      <div class="relative mx-auto flex w-full max-w-[520px] justify-center">
+        <div class="w-[58%] -rotate-3 translate-y-6"><Captura img="i-analizador" app="Intradía" alt={t.portada.altIntra} ancho="max-w-none" pie={false} carga="eager" /></div>
+        <div class="-ml-[16%] w-[58%] rotate-2"><Captura img="s-tablero" app="Swing" alt={t.portada.altSwing} ancho="max-w-none" pie={false} carga="eager" /></div>
+      </div>
     </div>
   </section>
 
-  <!-- 4. Honestidad que puedes comprobar -->
+  <!-- Lo que revisas cada día -->
+  <section class="bg-white">
+    <div class={seccion}>
+      <h2 class={h2}>{t.ahorro.titulo}</h2>
+      <p class="mt-4 max-w-3xl text-lg text-slate-600">{t.ahorro.intro}</p>
+      <div class="mt-10 overflow-hidden rounded-2xl ring-1 ring-slate-200">
+        <div class="hidden md:grid grid-cols-[1.1fr_1fr_1.2fr] bg-marino text-sm font-semibold text-white">
+          {t.ahorro.columnas.map((c, i) => <div class={`px-5 py-3 ${i === 2 ? 'text-swing' : ''}`}>{c}</div>)}
+        </div>
+        {t.ahorro.filas.map(([q, sin, con], i) => (
+          <div class={`grid md:grid-cols-[1.1fr_1fr_1.2fr] gap-1 md:gap-0 px-5 py-4 md:p-0 text-sm ${i % 2 ? 'bg-claro' : 'bg-white'}`}>
+            <div class="md:px-5 md:py-4 font-semibold text-marino">{q}</div>
+            <div class="md:px-5 md:py-4 text-slate-500"><span class="md:hidden font-semibold">{t.ahorro.columnas[1]}: </span>{sin}</div>
+            <div class="md:px-5 md:py-4 text-texto"><span class="md:hidden font-semibold text-teal-700">{t.ahorro.columnas[2]}: </span>{con}</div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 font-semibold text-marino">{t.ahorro.cierre}</p>
+    </div>
+  </section>
+
+  <!-- Honestidad que puedes comprobar -->
   <section id="honestidad" class={seccion}>
     <h2 class={h2}>{t.honestidad.titulo}</h2>
-    <p class="mt-3 max-w-2xl text-slate-600">{t.honestidad.intro}</p>
-    <div class="mt-10 grid gap-10 md:grid-cols-[1fr_280px] md:items-start">
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">{t.honestidad.intro}</p>
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_300px] lg:items-start">
       <ol class="grid gap-5 sm:grid-cols-2">
         {t.honestidad.puntos.map((pt, i) => (
           <li class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <span class="font-titulo text-swing text-2xl font-bold">{i + 1}</span>
-            <h3 class="mt-2 font-semibold text-marino">{pt.titulo}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">{pt.texto}</p>
+            <span class="font-titulo text-swing text-3xl font-extrabold">{i + 1}</span>
+            <h3 class="mt-2 text-lg font-semibold text-marino">{pt.titulo}</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">{pt.texto}</p>
           </li>
         ))}
       </ol>
       <div>
-        <Telefono alt={t.honestidad.capturaAlt} acento="intradia"><IlusExperimentos /></Telefono>
-        <p class="mt-3 text-center text-sm text-slate-600">{t.honestidad.capturaPie}</p>
+        <Captura img="s-experimentos" app="Swing" alt={t.honestidad.capturaAlt} />
+        <p class="mt-4 text-sm leading-relaxed text-slate-600">{t.honestidad.capturaPie}</p>
       </div>
     </div>
   </section>
 
-  <!-- 5. El problema -->
-  <section class="bg-white">
-    <div class={`${seccion} max-w-3xl text-center`}>
-      <h2 class={h2}>{t.problema.titulo}</h2>
-      <p class="mt-5 text-lg text-slate-600">{t.problema.texto}</p>
-      <p class="mt-5 font-semibold text-marino">{t.problema.solucion}</p>
+  <!-- Un día, paso a paso -->
+  <section class="bg-marino text-white">
+    <div class={`${seccion} grid gap-12 lg:grid-cols-[300px_1fr] lg:items-center`}>
+      <Captura img="s-pasoapaso" app="Swing" alt={t.dia.alt} />
+      <div>
+        <h2 class="font-titulo text-3xl md:text-4xl font-extrabold tracking-tight">{t.dia.titulo}</h2>
+        <p class="mt-4 max-w-2xl text-lg text-slate-300">{t.dia.intro}</p>
+        <ol class="mt-8 grid gap-3 sm:grid-cols-2">
+          {t.dia.pasos.map(([titulo, txt], i) => (
+            <li class="flex gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-swing text-sm font-bold text-marino">{i}</span>
+              <div><p class="font-semibold">{titulo}</p><p class="mt-1 text-sm text-slate-300">{txt}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- 6. Qué incluye -->
-  <section id="incluye" class={seccion}>
-    <h2 class={h2}>{t.incluye.titulo}</h2>
-    <p class="mt-3 max-w-2xl text-slate-600">{t.incluye.intro}</p>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {t.incluye.bloques.map((b) => (
-        <article class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-          <div class="inline-flex rounded-xl bg-marino p-2.5 text-swing"><Icono nombre={b.id} /></div>
-          <h3 class="mt-4 text-lg font-semibold text-marino">{b.titulo}</h3>
-          <p class="mt-2 text-sm text-slate-600">{b.texto}</p>
-          <ul class="mt-4 space-y-1.5 text-sm text-texto">
-            {b.lista.map((l) => <li class="flex gap-2"><span class="text-swing" aria-hidden="true">•</span>{l}</li>)}
-          </ul>
+  <!-- Las herramientas, una por una -->
+  <section id="herramientas" class={seccion}>
+    <h2 class={h2}>{t.herramientas.titulo}</h2>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">{t.herramientas.intro}</p>
+    <div class="mt-14 space-y-20 md:space-y-28">
+      {t.herramientas.items.map((h, i) => (
+        <article class="grid gap-10 md:grid-cols-2 md:items-center">
+          <div class={i % 2 ? 'md:order-2' : ''}>
+            <Captura img={h.img} app={h.app as any} alt={t.herramientas.alt(h.titulo, h.app)} />
+          </div>
+          <div class={i % 2 ? 'md:order-1' : ''}>
+            <span class={`inline-block rounded-full px-3 py-0.5 text-xs font-bold text-marino ${h.app === 'Swing' ? 'bg-swing' : 'bg-intradia'}`}>{h.app === 'Swing' ? 'Captura de Swing' : 'Captura de Intradía'}</span>
+            <h3 class="mt-3 font-titulo text-2xl md:text-3xl font-bold text-marino">{h.titulo}</h3>
+            <p class="mt-4 text-lg leading-relaxed text-slate-700">{h.texto}</p>
+            <div class="mt-5 rounded-xl bg-riesgo-fondo p-4 text-riesgo-texto">
+              <p class="text-xs font-bold uppercase tracking-wide">{t.herramientas.noDice}</p>
+              <p class="mt-1">{h.no}</p>
+            </div>
+          </div>
         </article>
       ))}
-      <article class="rounded-2xl bg-marino p-6 text-slate-200 flex items-center">
-        <p>{t.incluye.ademas}</p>
-      </article>
+    </div>
+
+    <h3 class="mt-24 font-titulo text-2xl md:text-3xl font-bold text-marino">{t.ademas.titulo}</h3>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {t.ademas.items.map(([titulo, txt]) => (
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+          <p class="font-semibold text-marino">{titulo}</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{txt}</p>
+        </div>
+      ))}
     </div>
   </section>
 
-  <!-- 7. Swing o Intradía -->
-  <section class="bg-white">
+  <!-- Compáranos -->
+  <section id="comparar" class="bg-white">
     <div class={seccion}>
-      <h2 class={h2}>{t.apps.titulo}</h2>
-      <p class="mt-4 text-xl font-semibold text-marino">{t.apps.pregunta}</p>
-      <p class="mt-3 max-w-3xl text-slate-600">{t.apps.texto}</p>
+      <h2 class={h2}>{t.comparar.titulo}</h2>
+      <p class="mt-4 max-w-3xl text-lg text-slate-600">{t.comparar.intro}</p>
+      <div class="mt-10 overflow-x-auto rounded-2xl ring-1 ring-slate-200">
+        <table class="w-full min-w-[760px] text-left text-sm">
+          <thead class="bg-marino text-white">
+            <tr>{t.comparar.columnas.map((c, i) => <th scope="col" class={`px-4 py-3 font-semibold ${i === 1 ? 'bg-swing text-marino' : ''}`}>{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {t.comparar.filas.map((f, i) => (
+              <tr class={i % 2 ? 'bg-claro' : 'bg-white'}>
+                {f.map((c, j) => j === 0
+                  ? <th scope="row" class="px-4 py-3 font-semibold text-marino">{c}</th>
+                  : <td class={`px-4 py-3 ${j === 1 ? 'font-semibold text-texto bg-swing/5' : 'text-slate-600'}`}>{c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs leading-relaxed text-slate-500">{t.comparar.nota} <a href={TRADINGVIEW.url} class="underline" rel="nofollow noopener" target="_blank">{t.comparar.enlace}</a></p>
+      <p class="mt-6 max-w-3xl text-lg font-semibold text-marino">{t.comparar.cierre}</p>
+    </div>
+  </section>
+
+  <!-- Compruébalo tú -->
+  <section class={seccion}>
+    <h2 class={h2}>{t.compruebalo.titulo}</h2>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">{t.compruebalo.intro}</p>
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {t.compruebalo.items.map((c) => (
+        <article class="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+          <h3 class="text-lg font-semibold text-marino">{c.titulo}</h3>
+          <p class="mt-2 leading-relaxed text-slate-600">{c.texto}</p>
+          <p class="mt-auto pt-4 text-sm"><span class="font-semibold text-teal-700">{t.compruebalo.pruebaTitulo}: </span><span class="text-slate-700">{c.prueba}</span></p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Cuando nos equivocamos -->
+  <section class="bg-marino text-white">
+    <div class={seccion}>
+      <h2 class="font-titulo text-3xl md:text-4xl font-extrabold tracking-tight">{t.historias.titulo}</h2>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">{t.historias.intro}</p>
       <div class="mt-10 grid gap-5 md:grid-cols-2">
-        {[['swing', t.apps.swing, URL_SWING, 'border-swing', 'bg-swing'], ['intradia', t.apps.intradia, URL_INTRADIA, 'border-intradia', 'bg-intradia']].map(([, a, url, borde, fondo]: any) => (
-          <article class={`rounded-2xl border-t-8 ${borde} bg-claro p-6 ring-1 ring-slate-200`}>
-            <span class={`inline-block rounded-full ${fondo} px-3 py-0.5 text-xs font-bold text-marino`}>{a.etiqueta}</span>
-            <h3 class="mt-3 text-xl font-bold text-marino">{a.nombre}</h3>
-            <dl class="mt-4 space-y-3 text-sm">
-              <div><dt class="text-slate-500">{t.apps.filas.quien}</dt><dd class="font-medium">{a.quien}</dd></div>
-              <div><dt class="text-slate-500">{t.apps.filas.duracion}</dt><dd class="font-medium">{a.duracion}</dd></div>
-              <div><dt class="text-slate-500">{t.apps.filas.velas}</dt><dd class="font-medium">{a.velas}</dd></div>
-            </dl>
-            <a href={url} class="mt-6 inline-block font-semibold text-marino underline underline-offset-4">{a.abrir} →</a>
+        {t.historias.items.map((h) => (
+          <article class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+            <p class={`${eyebrow} text-intradia`}>{h.fecha}</p>
+            <h3 class="mt-2 text-xl font-semibold">{h.titulo}</h3>
+            <p class="mt-3 leading-relaxed text-slate-300">{h.texto}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 8. Para quien empieza -->
+  <!-- Swing o Intradía -->
   <section class={seccion}>
-    <div class="rounded-3xl bg-marino p-8 md:p-12 text-white grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-      <div>
-        <h2 class="text-2xl md:text-3xl font-bold">{t.empieza.titulo}</h2>
-        <p class="mt-4 text-slate-200 max-w-2xl">{t.empieza.texto}</p>
-        <p class="mt-3 font-semibold text-swing">{t.empieza.curso}</p>
-      </div>
-      <a href={URL_PRUEBA} class={boton}>{t.cta.prueba}</a>
+    <h2 class={h2}>{t.apps.titulo}</h2>
+    <p class="mt-4 text-xl font-semibold text-marino">{t.apps.pregunta}</p>
+    <p class="mt-3 max-w-3xl text-lg text-slate-600">{t.apps.texto}</p>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {[['Swing', t.apps.swing, URL_SWING, 'border-swing', 'bg-swing', 's-tablero'], ['Intradía', t.apps.intradia, URL_INTRADIA, 'border-intradia', 'bg-intradia', 'i-tablero']].map(([app, a, url, borde, fondo, img]: any) => (
+        <article class={`rounded-2xl border-t-8 ${borde} bg-white p-6 ring-1 ring-slate-200`}>
+          <span class={`inline-block rounded-full ${fondo} px-3 py-0.5 text-xs font-bold text-marino`}>{a.etiqueta}</span>
+          <h3 class="mt-3 font-titulo text-2xl font-bold text-marino">{a.nombre}</h3>
+          <div class="mt-6 grid gap-6 sm:grid-cols-[1fr_170px]">
+            <dl class="space-y-3 text-sm">
+              {['quien', 'duracion', 'velas', 'fuerza', 'medias', 'solo'].map((k) => (
+                <div><dt class="text-slate-500">{(t.apps.filas as any)[k]}</dt><dd class="font-medium text-texto">{a[k]}</dd></div>
+              ))}
+            </dl>
+            <Captura img={img} app={app} alt={a.alt} ancho="max-w-[170px]" pie={false} />
+          </div>
+          <a href={url} class="mt-6 inline-block font-semibold text-marino underline underline-offset-4">{a.abrir} →</a>
+        </article>
+      ))}
     </div>
+    <p class="mt-6 text-sm text-slate-600">{t.apps.nota}</p>
   </section>
 
-  <!-- 9. Asistente Nestor -->
+  <!-- El curso -->
   <section class="bg-white">
     <div class={seccion}>
-      <h2 class={h2}>{t.asistente.titulo}</h2>
-      <p class="mt-3 max-w-2xl text-slate-600">{t.asistente.texto}</p>
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
-        <div class="rounded-2xl bg-claro p-6 ring-1 ring-slate-200">
-          <h3 class="font-semibold text-marino">{t.asistente.haceTitulo}</h3>
-          <ul class="mt-3 space-y-2 text-sm">{t.asistente.hace.map((x) => <li class="flex gap-2"><span aria-hidden="true">✓</span>{x}</li>)}</ul>
-        </div>
-        <div class="rounded-2xl bg-riesgo-fondo p-6 text-riesgo-texto">
-          <h3 class="font-semibold">{t.asistente.noHaceTitulo}</h3>
-          <ul class="mt-3 space-y-2 text-sm">{t.asistente.noHace.map((x) => <li class="flex gap-2"><span aria-hidden="true">✕</span>{x}</li>)}</ul>
-        </div>
+      <h2 class={h2}>{t.curso.titulo}</h2>
+      <p class="mt-4 max-w-3xl text-lg text-slate-600">{t.curso.intro}</p>
+      <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {MODULOS_LISTA.map((m, i) => (
+          <li class="flex items-start gap-3 rounded-xl bg-claro p-4 ring-1 ring-slate-200">
+            <span class="font-titulo text-lg font-extrabold text-swing w-7 shrink-0">{i}</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-marino">{m.titulo}</p>
+              <p class="mt-0.5 text-xs text-slate-500">{t.curso.lecciones(m.lecciones)}{m.gratis > 0 && <span class="ml-2 rounded-full bg-swing/15 px-2 py-0.5 font-semibold text-teal-800">{t.curso.gratis(m.gratis, m.lecciones)}</span>}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Asistente Nestor -->
+  <section class={seccion}>
+    <h2 class={h2}>{t.asistente.titulo}</h2>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600">{t.asistente.texto}</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+        <h3 class="font-semibold text-marino">{t.asistente.haceTitulo}</h3>
+        <ul class="mt-3 space-y-2">{t.asistente.hace.map((x) => <li class="flex gap-2"><span class="text-teal-700" aria-hidden="true">✓</span>{x}</li>)}</ul>
+      </div>
+      <div class="rounded-2xl bg-riesgo-fondo p-6 text-riesgo-texto">
+        <h3 class="font-semibold">{t.asistente.noHaceTitulo}</h3>
+        <ul class="mt-3 space-y-2">{t.asistente.noHace.map((x) => <li class="flex gap-2"><span aria-hidden="true">✕</span>{x}</li>)}</ul>
       </div>
     </div>
   </section>
 
-  <!-- 10. Precios -->
-  <section id="precios" class={seccion}>
-    <h2 class={h2}>{t.precios.titulo}</h2>
-    <p class="mt-3 text-slate-600">{t.precios.intro}</p>
-    <div class="mt-10 grid gap-5 md:grid-cols-3 md:items-stretch">
-      {[['una', p.una, false], ['completa', p.completa, true]].map(([id, pl, rec]: any) => (
-        <article class={`relative rounded-2xl bg-white p-6 flex flex-col ${rec ? 'ring-4 ring-swing shadow-xl md:order-2' : 'ring-1 ring-slate-200 md:order-1'}`}>
-          {rec && <span class="absolute -top-3 left-6 rounded-full bg-swing px-3 py-0.5 text-xs font-bold text-marino">{t.precios.recomendado}</span>}
-          <h3 class="text-lg font-bold text-marino">{pl.nombre}</h3>
-          <p class="text-sm text-slate-500">{pl.detalle}</p>
-          <p class="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t.precios.fundador}</p>
-          <p class="text-4xl font-extrabold text-marino">{pl.precio.fundador} <span class="text-base font-medium text-slate-500">{t.precios.moneda}</span></p>
-          <p class="mt-1 text-sm text-slate-500">{t.precios.normal}: <s>{pl.precio.normal}</s> {t.precios.moneda}</p>
-          <p class="mt-4 text-sm">{pl.extra}</p>
-          <p class="mt-2 text-sm text-slate-600">{pl.preguntas}</p>
+  <!-- Precios -->
+  <section id="precios" class="bg-white">
+    <div class={seccion}>
+      <h2 class={h2}>{t.precios.titulo}</h2>
+      <p class="mt-4 text-lg text-slate-600">{t.precios.intro}</p>
+      <!-- El contador: el navegador lo lee del sistema. Si no responde, se queda oculto: nunca un número inventado. -->
+      <div data-plazas hidden class="mt-5 inline-flex flex-col gap-2 rounded-2xl bg-marino px-5 py-4 text-white">
+        <p data-plazas-texto class="font-semibold"></p>
+        <div class="h-2 w-64 max-w-full overflow-hidden rounded-full bg-white/15"><div data-plazas-barra class="h-full rounded-full bg-swing" style="width:0%"></div></div>
+        <p class="text-xs text-slate-300">{tl.nota}</p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3 md:items-stretch">
+        {[['una', p.una, false], ['completa', p.completa, true]].map(([, pl, rec]: any) => (
+          <article class={`relative rounded-2xl bg-white p-6 flex flex-col ${rec ? 'ring-4 ring-swing shadow-xl md:order-2' : 'ring-1 ring-slate-200 md:order-1'}`}>
+            {rec && <span class="absolute -top-3 left-6 rounded-full bg-swing px-3 py-0.5 text-xs font-bold text-marino">{t.precios.recomendado}</span>}
+            <h3 class="text-lg font-bold text-marino">{pl.nombre}</h3>
+            <p class="text-sm text-slate-500">{pl.detalle}</p>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t.precios.fundador}</p>
+            <p class="text-4xl font-extrabold text-marino">{pl.precio.fundador} <span class="text-base font-medium text-slate-500">{t.precios.moneda}</span></p>
+            <p class="mt-1 text-sm text-slate-500">{t.precios.normal}: <s>{pl.precio.normal}</s> {t.precios.moneda}</p>
+            <p class="mt-4 text-sm">{pl.extra}</p>
+            <p class="mt-2 text-sm text-slate-600">{pl.preguntas}</p>
+            <div class="mt-auto pt-6">
+              <a href={URL_PRUEBA} class={`${boton} w-full text-center`}>{t.cta.prueba}</a>
+              <p class="mt-2 text-xs text-slate-500">{t.riesgo.linea}</p>
+            </div>
+          </article>
+        ))}
+        <article class="rounded-2xl bg-white p-6 ring-1 ring-slate-200 flex flex-col md:order-3">
+          <h3 class="text-lg font-bold text-marino">{p.prueba.nombre}</h3>
+          <p class="text-sm text-slate-500">{p.prueba.detalle}</p>
+          <p class="mt-5 text-4xl font-extrabold text-marino">{p.prueba.gratis} <span class="text-base font-medium text-slate-500">USD</span></p>
+          <p class="mt-4 text-sm">{p.prueba.extra}</p>
+          <p class="mt-2 text-sm text-slate-600">{p.prueba.preguntas}</p>
           <div class="mt-auto pt-6">
             <a href={URL_PRUEBA} class={`${boton} w-full text-center`}>{t.cta.prueba}</a>
             <p class="mt-2 text-xs text-slate-500">{t.riesgo.linea}</p>
           </div>
         </article>
-      ))}
-      <article class="rounded-2xl bg-white p-6 ring-1 ring-slate-200 flex flex-col md:order-3">
-        <h3 class="text-lg font-bold text-marino">{p.prueba.nombre}</h3>
-        <p class="text-sm text-slate-500">{p.prueba.detalle}</p>
-        <p class="mt-5 text-4xl font-extrabold text-marino">{p.prueba.gratis} <span class="text-base font-medium text-slate-500">USD</span></p>
-        <p class="mt-4 text-sm">{p.prueba.extra}</p>
-        <p class="mt-2 text-sm text-slate-600">{p.prueba.preguntas}</p>
-        <div class="mt-auto pt-6">
-          <a href={URL_PRUEBA} class={`${boton} w-full text-center`}>{t.cta.prueba}</a>
-          <p class="mt-2 text-xs text-slate-500">{t.riesgo.linea}</p>
-        </div>
-      </article>
-    </div>
-    <div class="mt-8 space-y-2 text-sm text-slate-600 max-w-3xl">
-      <p>{t.precios.garantiaFundador}</p>
-      <p>{t.precios.permanencia}</p>
-      <p>{t.precios.reembolso}</p>
-      <p class="text-riesgo-texto">{t.riesgo.linea}</p>
+      </div>
+      <div class="mt-8 space-y-2 text-sm text-slate-600 max-w-3xl">
+        <p>{t.precios.garantiaFundador}</p>
+        <p>{t.precios.permanencia}</p>
+        <p>{t.precios.reembolso}</p>
+        <p class="text-riesgo-texto">{t.riesgo.linea}</p>
+      </div>
     </div>
   </section>
 
-  <!-- 11. Preguntas frecuentes -->
-  <section id="preguntas" class="bg-white">
+  <!-- Preguntas frecuentes -->
+  <section id="preguntas">
     <div class={`${seccion} max-w-3xl`}>
       <h2 class={h2}>{t.faq.titulo}</h2>
       <div class="mt-8 divide-y divide-slate-200">
@@ -197,11 +331,32 @@ const p = t.precios.planes
     </div>
   </section>
 
-  <!-- 12. Llamada final -->
-  <section class={`${seccion} text-center`}>
-    <h2 class={h2}>{t.final.titulo}</h2>
-    <p class="mt-3 text-lg text-slate-600">{t.final.texto}</p>
-    <a href={URL_PRUEBA} class={`${boton} mt-8`}>{t.cta.prueba}</a>
-    <p class="mt-3 text-xs text-slate-500">{t.riesgo.linea}</p>
+  <!-- Llamada final -->
+  <section class="bg-marino text-white">
+    <div class={`${seccion} text-center`}>
+      <h2 class="font-titulo text-3xl md:text-5xl font-extrabold tracking-tight">{t.final.titulo}</h2>
+      <p class="mt-4 text-xl text-slate-300">{t.final.texto}</p>
+      <a href={URL_PRUEBA} class={`${boton} mt-8`}>{t.cta.prueba}</a>
+      <p class="mt-3 text-xs text-slate-400">{t.riesgo.linea}</p>
+    </div>
   </section>
 </Base>
+
+<script is:inline define:vars={{ url: URL_FUNDADORES, max: FUNDADORES_MAX, plantilla: tl.quedan(999999, 888888), agotadas: tl.agotadas }}>
+  // Las plazas de fundador, tal cual las cuenta el sistema. Ante cualquier
+  // duda (no responde, falta el número, un valor raro) NO se enseña nada.
+  fetch(url, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      const tomadas = Number(d?.fields?.tomadas?.integerValue)
+      if (!Number.isInteger(tomadas) || tomadas < 0 || tomadas > max) return
+      const quedan = max - tomadas
+      const caja = document.querySelector('[data-plazas]')
+      caja.querySelector('[data-plazas-texto]').textContent = quedan > 0
+        ? plantilla.replace('999999', String(quedan)).replace('888888', String(max))
+        : agotadas
+      caja.querySelector('[data-plazas-barra]').style.width = `${Math.round((tomadas / max) * 100)}%`
+      caja.hidden = false
+    })
+    .catch(() => {})
+</script>

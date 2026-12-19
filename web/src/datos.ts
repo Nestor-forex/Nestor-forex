@@ -51,3 +51,36 @@ export const URL_PRUEBA = URL_SWING
 // ⚠️ Vacío a propósito hasta que exista el correo de soporte del dominio
 // propio. Mientras esté vacío, la página NO enseña ningún correo.
 export const CORREO_SOPORTE = ''
+
+// ── Lo que cambia entre las dos apps (2026-12-19) ──────────────────────────
+// Swing se lee de su propio código. Intradía vive en OTRO repositorio y este
+// build no lo tiene, así que sus números van escritos a mano y los compara
+// `scripts/revisar-textos.mjs` contra su `marketCalc.js` cuando el clon está
+// al lado (como en las sesiones de trabajo).
+import { VENTANAS_FUERZA, PERIODOS_MEDIAS } from '../../app/src/lib/marketCalc.js'
+export const PARAMETROS = {
+  swing: { fuerza: VENTANAS_FUERZA, ema: PERIODOS_MEDIAS.ema.slice(0, 2), unidad: 'días' },
+  intradia: { fuerza: [1, 4, 24], ema: [9, 21], unidad: 'horas' },
+}
+
+// Los módulos del curso, con cuáles se pueden ver gratis.
+export const MODULOS_LISTA = MODULOS.map((m) => ({
+  titulo: m.titulo,
+  lecciones: m.lecciones.length,
+  gratis: m.lecciones.filter((id) => GRATIS.includes(id)).length,
+}))
+
+// Las capturas: TODAS son de la app de verdad, con los datos de mercado
+// publicados ese día y un usuario de EJEMPLO (nunca la cuenta de nadie). Se
+// sacan con el banco de grabación de los videos. Si se cambian, cambiar la
+// fecha: la página la dice al lado de cada una.
+export const FECHA_CAPTURAS = '19 de diciembre de 2026'
+
+// Lo que se compara con TradingView sale de su página de precios. La fecha va
+// en la página: si cambian sus planes, la comparación se tiene que revisar.
+export const TRADINGVIEW = { indicadoresBasic: 2, consultado: '19 de diciembre de 2026', url: 'https://www.tradingview.com/pricing/' }
+
+// El contador de plazas de fundador lo lee el navegador de aquí (lo escribe el
+// robot de la práctica cada 15 minutos). Si no responde, la página no enseña
+// ningún número: nunca uno inventado.
+export const URL_FUNDADORES = 'https://firestore.googleapis.com/v1/projects/nestor-forex/databases/(default)/documents/publico/fundadores'
