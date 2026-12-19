@@ -22,7 +22,7 @@
 
 import {
   DIAS_PRUEBA, FUNDADORES_MAX, OPS_PARA_CREER, MODULOS_CURSO, LECCIONES_CURSO,
-  LECCIONES_GRATIS, PREGUNTAS, PRECIOS, ANOS_FUNDADOR, EJEMPLO_OPS, EJEMPLO_PCT,
+  LECCIONES_GRATIS, LECCIONES_PRUEBA, PREGUNTAS, PRECIOS, ANOS_FUNDADOR, EJEMPLO_OPS, EJEMPLO_PCT,
   EJEMPLO_MARGEN, PARAMETROS, FECHA_CAPTURAS, TRADINGVIEW,
 } from '../datos'
 
@@ -377,7 +377,7 @@ export const t = {
         detalle: `${DIAS_PRUEBA} días`,
         gratis: '0',
         preguntas: `${PREGUNTAS.prueba} preguntas al día al Asistente, sin búsqueda en internet`,
-        extra: `${DIAS_PRUEBA} días gratis con las funciones básicas y las lecciones gratuitas del curso.`,
+        extra: `${DIAS_PRUEBA} días gratis con todas las herramientas diarias, ${LECCIONES_PRUEBA} de las ${LECCIONES_CURSO} lecciones del curso y todos los videos de las herramientas.`,
       },
     },
     garantiaFundador: `Precio de fundador garantizado ${ANOS_FUNDADOR} años. Después, siempre por debajo del precio normal.`,
@@ -396,7 +396,7 @@ export const t = {
       { p: '¿Funciona con mi bróker?', r: 'La información no depende del bróker. El diario importa informes de MetaTrader 4 y 5. El spread que ves es de una cuenta real del desarrollador: si tu bróker es otro, el tuyo será distinto, y la app lo dice.' },
       {
         p: '¿Qué incluye la prueba gratis?',
-        r: `${DIAS_PRUEBA} días con las funciones básicas, las lecciones gratuitas del curso y ${PREGUNTAS.prueba} preguntas al día al Asistente, sin búsqueda en internet.`,
+        r: `${DIAS_PRUEBA} días con todas las herramientas diarias, ${LECCIONES_PRUEBA} de las ${LECCIONES_CURSO} lecciones del curso (las demás se abren al suscribirte), todos los videos de las herramientas y ${PREGUNTAS.prueba} preguntas al día al Asistente, sin búsqueda en internet.`,
       },
       { p: '¿Hay que instalar algo?', r: 'No. Se abre en el navegador del celular o del computador y, si quieres, la instalas como app.' },
       { p: '¿En qué idiomas está?', r: 'En 13: español, inglés, portugués, francés, alemán, italiano, árabe, chino, japonés, coreano, ruso, turco e hindi.' },

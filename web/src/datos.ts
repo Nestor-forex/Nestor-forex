@@ -12,13 +12,15 @@
 import { DIAS_PRUEBA, FUNDADORES_MAX, PLANES } from '../../app/src/lib/planes.js'
 import { OPS_PARA_CREER } from '../../app/src/lib/sombra.js'
 import { margen } from '../../app/src/lib/diagnostico.js'
-import { MODULOS, GRATIS } from '../../app/src/lib/curso.js'
+import { MODULOS, GRATIS, EN_PRUEBA } from '../../app/src/lib/curso.js'
 
 export { DIAS_PRUEBA, FUNDADORES_MAX, OPS_PARA_CREER }
 
 export const MODULOS_CURSO = MODULOS.length
 export const LECCIONES_CURSO = MODULOS.reduce((s, m) => s + m.lecciones.length, 0)
 export const LECCIONES_GRATIS = GRATIS.length
+// Las que se abren en la prueba gratis (las gratis y seis más, 2026-12-19).
+export const LECCIONES_PRUEBA = EN_PRUEBA.length
 
 export const PREGUNTAS = {
   completa: PLANES.completa.consultas,
