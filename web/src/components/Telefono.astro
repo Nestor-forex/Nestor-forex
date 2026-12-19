@@ -1,0 +1,18 @@
+---
+// Un marco de celular para las ilustraciones.
+//
+// ⚠️ Por ahora lleva ILUSTRACIONES simples, no capturas: las capturas reales
+// de las apps se ponen cuando Néstor las revise (la regla del brief: que no
+// enseñen la palabra prohibida ni el nombre del bróker). El pie lo dice.
+interface Props { alt: string; acento?: 'swing' | 'intradia' }
+const { alt, acento = 'swing' } = Astro.props
+const borde = acento === 'swing' ? 'ring-swing/40' : 'ring-intradia/40'
+---
+<figure class="mx-auto w-full max-w-[260px]">
+  <div role="img" aria-label={alt} class={`rounded-[2rem] bg-marino p-2.5 shadow-2xl ring-4 ${borde}`}>
+    <div class="rounded-[1.5rem] bg-white overflow-hidden aspect-[9/17] p-4 flex flex-col gap-3">
+      <slot />
+    </div>
+  </div>
+  <figcaption class="mt-2 text-center text-xs text-slate-500">Ilustración · la captura real va aquí</figcaption>
+</figure>

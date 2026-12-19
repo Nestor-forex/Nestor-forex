@@ -1,0 +1,60 @@
+---
+import Legal from '../layouts/Legal.astro'
+import { DIAS_PRUEBA, FUNDADORES_MAX, ANOS_FUNDADOR, PREGUNTAS, OPS_PARA_CREER } from '../datos'
+---
+<Legal titulo="Términos y condiciones" actualizado="19 de diciembre de 2026">
+  <p>Estos términos regulan el uso de Nestor Forex Swing y Nestor Forex Intradía (en adelante, «las apps»). Al crear tu cuenta y, en su caso, al pagar una suscripción, aceptas estos términos.</p>
+
+  <h2>1. Quién presta el servicio</h2>
+  <p>[Pendiente: nombre completo del responsable, NIT, dirección de notificaciones, teléfono y correo de contacto, como exige el artículo 50 de la Ley 1480 de 2011.]</p>
+
+  <h2>2. Qué es el servicio</h2>
+  <p>Las apps ofrecen información de mercado, herramientas de cálculo y formación sobre forex. No son asesoría financiera, de inversión ni recomendación personalizada. No están conectadas a ningún bróker, no manejan tu dinero y no abren ni cierran operaciones por ti.</p>
+  <p>Las reglas que se publican en «Experimentos a la vista» son reglas en prueba, con sus resultados reales. No son recomendaciones, y su resultado no es concluyente mientras no lleguen a {OPS_PARA_CREER} operaciones.</p>
+
+  <h2>3. Tu cuenta</h2>
+  <ul>
+    <li>Necesitas un correo válido. Tu cuenta es personal y no se puede compartir.</li>
+    <li>Al suscribirte recibes un número de suscriptor único, ligado a tu correo para siempre.</li>
+    <li>Antes de entrar por primera vez debes aceptar el aviso de que esto es información y formación y no asesoría financiera.</li>
+  </ul>
+
+  <h2>4. Prueba gratis</h2>
+  <p>La prueba dura {DIAS_PRUEBA} días, no pide forma de pago e incluye {PREGUNTAS.prueba} preguntas al día al Asistente, sin búsqueda en internet. Al terminar, el acceso se cierra solo si no te suscribes.</p>
+
+  <h2>5. Planes, precios y renovación</h2>
+  <ul>
+    <li>Los precios se publican en la página en dólares estadounidenses (USD) por mes, con todos los costes incluidos. [Pendiente: impuestos según la plataforma de cobro.]</li>
+    <li>El precio de fundador es para los primeros {FUNDADORES_MAX} suscriptores y se mantiene {ANOS_FUNDADOR} años seguidos. Después sube, pero siempre queda por debajo del precio normal.</li>
+    <li>No hay permanencia. Si no renuevas el pago, el servicio se suspende automáticamente al día siguiente del vencimiento. No tienes que cancelar nada.</li>
+    <li>Tu cuenta no se borra al suspenderse: si vuelves con el mismo correo, la encuentras como la dejaste. Puedes pedir que la borremos (ver la Política de privacidad).</li>
+  </ul>
+
+  <h2>6. Inicio del servicio y reembolso</h2>
+  <p>El acceso empieza en el momento en que se confirma el pago, y antes de pagar se te pide que lo aceptes expresamente. Por eso, de acuerdo con el numeral 1 del artículo 47 de la Ley 1480 de 2011 (servicios cuya prestación ha comenzado con el acuerdo del consumidor), no aplica el derecho de retracto de cinco días hábiles.</p>
+  <p>Aun así, puedes pedir el reembolso completo durante la primera hora después del pago, escribiendo a soporte. Pasada esa hora, se considera tiempo de uso y no se reembolsa.</p>
+  <p>Esto no afecta tus derechos legales: si el servicio no funciona o no corresponde a lo ofrecido, tienes derecho a la garantía, y en los casos del artículo 51 de la misma ley (fraude, operación no solicitada, servicio no recibido) puedes pedir la reversión del pago.</p>
+
+  <h2>7. El Asistente Nestor</h2>
+  <ul>
+    <li>Es una inteligencia artificial integrada en las apps. Explica las herramientas, responde dudas y, si lo pides, busca en internet.</li>
+    <li>No te dice qué comprar ni qué vender, no cambia los números de las apps y puede equivocarse.</li>
+    <li>Tiene un número de preguntas al día según tu plan ({PREGUNTAS.completa} en la plataforma completa, {PREGUNTAS.una} con una sola app).</li>
+    <li>No lo uses para pedir nada ilegal, ofensivo ni ajeno al propósito de las apps.</li>
+  </ul>
+
+  <h2>8. Comunidad y soporte</h2>
+  <p>Lo que publicas en la comunidad lo revisa el desarrollador antes de que se vea. No se permite publicar niveles de entrada o salida para que otros los copien, enlaces ni contenido ofensivo.</p>
+
+  <h2>9. Propiedad intelectual</h2>
+  <p>El curso, los videos, los textos y el diseño de las apps pertenecen a Nestor Forex. Son para tu uso personal; no los copies ni los redistribuyas.</p>
+
+  <h2>10. Responsabilidad</h2>
+  <p>Las decisiones de operar son tuyas, y también sus resultados. Nestor Forex no responde por las pérdidas que tengas al operar. Hacemos lo posible por que los datos sean correctos y estén a tiempo, pero pueden tener errores o retrasos, y la app te dice de cuándo es cada dato.</p>
+
+  <h2>11. Cambios en estos términos</h2>
+  <p>Si cambiamos estos términos en algo que te afecte, te lo diremos dentro de las apps antes de que entre en vigor.</p>
+
+  <h2>12. Ley aplicable</h2>
+  <p>Estos términos se rigen por las leyes de Colombia, incluida la Ley 1480 de 2011 (Estatuto del Consumidor). Puedes acudir a la Superintendencia de Industria y Comercio: <a class="underline" href="https://www.sic.gov.co">www.sic.gov.co</a>.</p>
+</Legal>

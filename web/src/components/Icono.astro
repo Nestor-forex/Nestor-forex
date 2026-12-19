@@ -1,0 +1,16 @@
+---
+// Iconos simples de línea para los 5 bloques. Sin billetes ni gráficos que
+// solo suben.
+interface Props { nombre: string }
+const { nombre } = Astro.props
+const trazos: Record<string, string> = {
+  mirar: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+  planifica: 'M4 20h16 M6 16V9 M11 16V5 M16 16v-4 M3 4h3',
+  protege: 'M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z M9 12l2 2 4-4',
+  practica: 'M4 7h16v10H4z M8 11h3 M13 11h3 M8 14h8',
+  aprende: 'M3 7l9-4 9 4-9 4-9-4Z M7 9v5c0 1.5 2.5 3 5 3s5-1.5 5-3V9',
+}
+---
+<svg aria-hidden="true" viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d={trazos[nombre]} />
+</svg>

@@ -1,0 +1,23 @@
+---
+import Legal from '../layouts/Legal.astro'
+import { t } from '../i18n/es'
+import { OPS_PARA_CREER } from '../datos'
+---
+<Legal titulo="Aviso de riesgo" actualizado="19 de diciembre de 2026">
+  <p class="font-semibold">{t.riesgo.completo}</p>
+  <h2>Qué es Nestor Forex</h2>
+  <p>Nestor Forex son dos aplicaciones de información y formación sobre el mercado de divisas (forex): Nestor Forex Swing y Nestor Forex Intradía. Reúnen datos de mercado, cálculos y lecciones para ayudarte a entender qué mirar. No son asesoría financiera, de inversión ni una recomendación personalizada, y no te dicen qué comprar ni qué vender.</p>
+  <h2>El riesgo de operar</h2>
+  <ul>
+    <li>Operar divisas y CFD con apalancamiento tiene un riesgo alto. Puedes perder todo el capital que inviertas, y en pocos minutos.</li>
+    <li>El apalancamiento multiplica tanto las ganancias como las pérdidas.</li>
+    <li>Cada operación tiene costes (spread, comisiones y swap por cada noche abierta) que reducen el resultado.</li>
+    <li>Opera solo con dinero que puedas permitirte perder.</li>
+  </ul>
+  <h2>Sobre los experimentos que ves en las apps</h2>
+  <p>Las apps publican reglas en prueba con todos sus resultados, buenos y malos. Esos resultados son pasados y no garantizan resultados futuros. Mientras una regla no llegue a {OPS_PARA_CREER} operaciones reales, su número todavía no es concluyente. Ninguna regla en prueba es una recomendación.</p>
+  <h2>Sobre el Asistente Nestor</h2>
+  <p>El Asistente Nestor es una inteligencia artificial integrada en las apps. Explica y responde preguntas, pero puede equivocarse. No sustituye tu propio criterio ni el de un profesional autorizado.</p>
+  <h2>Tu decisión</h2>
+  <p>Toda decisión de operar es tuya, y también sus resultados. Si no estás seguro de entender los riesgos, busca asesoría de un profesional independiente antes de operar.</p>
+</Legal>

@@ -19156,3 +19156,29 @@ registrar ese correo con otra clave sin verificarlo ya no da nada.
 `prueba-reglas.mjs` (bloque 8) lo vigila. ⚠️ Si algún día el administrador
 cambia de correo, el nuevo tiene que estar confirmado antes de cambiar las
 reglas, o se queda fuera de su propia app.
+
+---
+
+# La página web de venta, primera versión (2026-12-19). En `web/`
+
+Néstor trajo el brief v4 de Cowork (12 bloques, textos, precios, colores) y
+pidió la página con Astro y Tailwind. Vive en **`web/`, aparte de las apps**:
+no comparte build ni despliegue, y **no se publica** hasta tener dominio.
+
+- `src/i18n/es.ts` tiene los textos; `src/datos.ts` **importa** del código de
+  las apps los días de prueba, las preguntas al Asistente, las 38 lecciones y
+  13 módulos, las 16 gratis, el listón de 150 y el margen (`margen(15)` = ±25).
+  Precios y direcciones van escritos ahí, una sola vez.
+- `npm run build` corre `scripts/revisar-textos.mjs` sobre el HTML construido:
+  falla si aparece «señal», el bróker (en base64), una empresa de IA, una
+  promesa de ganancias, si una página pierde la franja de riesgo fija, si la
+  franja tiene un botón, o si aparece una `<img>` sin revisar.
+- **Correcciones al brief, a propósito:** el subtítulo decía «Sin señales para
+  copiar» (la palabra prohibida); «hoy no son rentables» pasó a «ninguna ha
+  demostrado ser rentable»; la privacidad dice que el desarrollador puede
+  acceder técnicamente (el brief decía «nadie más», y no es cierto); el
+  reembolso de 1 hora va con la aceptación expresa del inicio inmediato
+  (art. 47 num. 1, Ley 1480) y sin quitar la garantía ni la reversión del pago.
+- **Falta:** capturas reales (hoy son ilustraciones marcadas como tales), los
+  datos del responsable (NIT, dirección) en Términos y Privacidad, revisión de
+  un abogado, el correo de soporte y el dominio.
