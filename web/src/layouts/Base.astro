@@ -1,0 +1,41 @@
+---
+// La base de TODAS las páginas: la franja de riesgo y la cabecera fijas
+// arriba, y el pie con el aviso completo.
+//
+// ⚠️ La franja va DENTRO del bloque fijo, así que nunca se va de la pantalla
+// al bajar. El botón «Ver planes» del móvil va fijo ABAJO, para no taparla.
+import '../styles/global.css'
+import RiskBanner from '../components/RiskBanner.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { t } from '../i18n/es'
+interface Props { titulo?: string; descripcion?: string; conPlanes?: boolean }
+const { titulo = t.meta.titulo, descripcion = t.meta.descripcion, conPlanes = false } = Astro.props
+const base = import.meta.env.BASE_URL
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#0B1F3A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class={`font-sans antialiased ${conPlanes ? 'pb-20 md:pb-0' : ''}`}>
+    <div class="sticky top-0 z-50 shadow">
+      <RiskBanner />
+      <Header />
+    </div>
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    {conPlanes && (
+      <a href={`${base}#precios`} class="md:hidden fixed bottom-3 inset-x-4 z-40 rounded-xl bg-swing py-3 text-center font-semibold text-marino shadow-lg">{t.cta.planes}</a>
+    )}
+  </body>
+</html>

@@ -19,7 +19,18 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
+    // Los de pago: con un plan de pago (una ficha sin `plan` es la plataforma
+    // completa). La prueba gratis no (2026-12-19).
     match /curso/{app}/videos/{archivo} {
+      allow get: if request.auth != null
+        && ((request.auth.token.email == 'nesdian2204@gmail.com' && request.auth.token.email_verified == true)
+          || (firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.estado == 'aprobado'
+            && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.get('plan', 'completa') in ['completa', 'swing', 'intradia']));
+    }
+
+    // Los de las herramientas y los de las seis lecciones que se abren en la
+    // prueba gratis (`curso.js`, `videoDePrueba`): cualquier miembro aprobado.
+    match /cursoPrueba/{app}/videos/{archivo} {
       allow get: if request.auth != null
         && ((request.auth.token.email == 'nesdian2204@gmail.com' && request.auth.token.email_verified == true)
           || firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.estado == 'aprobado');

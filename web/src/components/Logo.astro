@@ -1,0 +1,17 @@
+---
+// El logo: «Nestor Forex» con la X hecha de dos flechas cruzadas. Una sube en
+// el color de Swing y la otra baja en el de Intradía: es el dibujo de las dos
+// apps, no un gráfico que solo sube.
+interface Props { claro?: boolean }
+const { claro = true } = Astro.props
+const color = claro ? 'text-white' : 'text-marino'
+---
+<span class={`inline-flex items-center font-titulo font-bold tracking-tight ${color}`} aria-label="Nestor Forex">
+  <span aria-hidden="true">Nestor Fore</span>
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="w-[0.8em] h-[0.8em] ml-[0.02em]" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 21 L21 3" stroke="#14B8A6" />
+    <path d="M13 3 H21 V11" stroke="#14B8A6" />
+    <path d="M3 3 L21 21" stroke="#F59E0B" />
+    <path d="M21 13 V21 H13" stroke="#F59E0B" />
+  </svg>
+</span>

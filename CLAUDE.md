@@ -19156,3 +19156,85 @@ registrar ese correo con otra clave sin verificarlo ya no da nada.
 `prueba-reglas.mjs` (bloque 8) lo vigila. ⚠️ Si algún día el administrador
 cambia de correo, el nuevo tiene que estar confirmado antes de cambiar las
 reglas, o se queda fuera de su propia app.
+
+---
+
+# La página web de venta, primera versión (2026-12-19). En `web/`
+
+Néstor trajo el brief v4 de Cowork (12 bloques, textos, precios, colores) y
+pidió la página con Astro y Tailwind. Vive en **`web/`, aparte de las apps**:
+no comparte build ni despliegue, y **no se publica** hasta tener dominio.
+
+- `src/i18n/es.ts` tiene los textos; `src/datos.ts` **importa** del código de
+  las apps los días de prueba, las preguntas al Asistente, las 38 lecciones y
+  13 módulos, las 16 gratis, el listón de 150 y el margen (`margen(15)` = ±25).
+  Precios y direcciones van escritos ahí, una sola vez.
+- `npm run build` corre `scripts/revisar-textos.mjs` sobre el HTML construido:
+  falla si aparece «señal», el bróker (en base64), una empresa de IA, una
+  promesa de ganancias, si una página pierde la franja de riesgo fija, si la
+  franja tiene un botón, o si aparece una `<img>` sin revisar.
+- **Correcciones al brief, a propósito:** el subtítulo decía «Sin señales para
+  copiar» (la palabra prohibida); «hoy no son rentables» pasó a «ninguna ha
+  demostrado ser rentable»; la privacidad dice que el desarrollador puede
+  acceder técnicamente (el brief decía «nadie más», y no es cierto); el
+  reembolso de 1 hora va con la aceptación expresa del inicio inmediato
+  (art. 47 num. 1, Ley 1480) y sin quitar la garantía ni la reversión del pago.
+- **Falta:** capturas reales (hoy son ilustraciones marcadas como tales), los
+  datos del responsable (NIT, dirección) en Términos y Privacidad, revisión de
+  un abogado, el correo de soporte y el dominio.
+
+## La página web, segunda versión (2026-12-19)
+
+Néstor vio la primera «pobre, aburrida, con poco contenido». La segunda:
+
+- **Capturas reales** de las dos apps (`web/public/capturas/*.webp`), sacadas
+  con el banco de grabación (datos del día, usuario de ejemplo). Solo entran
+  las de la lista `REVISADAS` de `revisar-textos.mjs`: sin el bróker, sin el
+  correo de nadie y **sin listas de pares con dirección** (el Barrido y las
+  operaciones abiertas de Experimentos se dejaron fuera a propósito).
+- Cada herramienta con **lo que NO te dice**, la tabla de lo que se revisa
+  cada día, la comparación (con la de TradingView fechada y enlazada, y las
+  filas donde ellos son mejores), cuatro cosas que se comprueban en un
+  minuto, dos errores contados con fecha y el curso módulo por módulo. Sale
+  del material «para suscriptores» de esta memoria.
+- **Contador de plazas de fundador**: `resolver-practica.mjs` escribe
+  `publico/fundadores` (`tomadas`, `max`, `el`) con `contarFundadores`, el
+  mismo de Miembros, cada 15 minutos. Lo lee cualquiera sin sesión (regla
+  nueva). La web lo pide por REST y, si no responde, no enseña ningún número.
+  ⚠️ Hay que **publicar las reglas** para que la web pueda leerlo.
+- Vista previa para Néstor como Artifact privado:
+  https://claude.ai/artifact/T24Ut8gvti4TPDPLinJLDM — se rehace con
+  `dist/` (CSS en línea, rutas relativas). En el Artifact el contador no
+  sale (no deja pedir a Firestore): es lo esperado.
+- De paso: «Son los de los de una cuenta…» en el texto del spread, repetido
+  en es, it, pt, de y ar de las dos apps. Corregido.
+- ⚠️ **Los números de Intradía de `web/src/datos.ts` van a mano** (otro
+  repositorio); `revisar-textos.mjs` los compara con su `marketCalc.js` si el
+  clon está al lado.
+
+---
+
+# La prueba gratis abre 22 lecciones, no las 38 (2026-12-19). En las dos apps
+
+Néstor: «deja el curso con las clases necesarias para que quien lo pruebe
+compruebe que de verdad ahorra mucho tiempo para operar, además que el
+principiante tiene la oportunidad de aprender y los medianos o expertos tengan
+una herramienta de calidad que ellos mismos pueden comprobar».
+
+- `curso.js` (GEMELO): `PRUEBA_EXTRA` = m1-2, m3-2 (principiante), m4-4, m9-2
+  (ahorro de tiempo), m11-2, m11-3 (que el experto lo compruebe). Con las 16
+  gratis, `EN_PRUEBA` = 22. **Todos los videos de herramientas** se abren en
+  la prueba (`videoDePrueba`: `h-*` o una de esas seis).
+- Firebase, en dos sitios: `cursoPrueba/{app}` (las 6) y
+  `cursoPrueba/{app}/videos/` (las 6 y las herramientas) los lee cualquier
+  aprobado; `curso/{app}` (las otras 16) y `curso/{app}/videos/` piden **un
+  plan de pago** (`tienePlanDePago` en las reglas; sin `plan` = completa; la
+  prueba y un plan desconocido, no).
+- La app no pide lo que no puede leer: en prueba, una lección cerrada dice
+  «se abre al suscribirte» y la lista la marca «Al suscribirte».
+- ⚠️ **Después de fusionar, en este orden:** «Publicar el curso cerrado» (con
+  «aplicar»: crea `cursoPrueba` y sube allí los videos) y enseguida «Publicar
+  las reglas de Firestore». Al revés, las seis lecciones dirían «no está
+  publicada» un rato. Las copias viejas de esos videos en `curso/` se quedan:
+  no estorban.
+- El banco de grabación acepta `?plan=prueba`.
