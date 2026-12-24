@@ -19255,7 +19255,9 @@ Néstor pidió cuatro cosas para la página web y las apps. Decidió por `AskUse
 **Las reglas de las mejoras (Néstor, 2026-12-24):**
 - lo que **no cuesta dinero** llega a todos sin pagar más, y no se vota;
 - un **complemento** (se puede dar a cada uno) lo tiene y lo paga solo quien lo quiere: votar «La quiero» es apuntarse, y el administrador se lo activa;
-- una mejora **general** (cambia lo que ven todos) se aplica si la mayoría de quienes votan la quiere; quien no quiera pagar más cancela sin penalidad;
+- ⚠️ **ninguna mejora le sube la mensualidad a quien no la pide** (Néstor, 2026-12-24: «no quiero que nadie se retire así no esté de acuerdo»). Nadie tiene que irse por quedar en el lado que perdió una votación. La frase general de que se puede cancelar cuando se quiera sí se queda (la da la ley, Ley 1480), pero nunca unida a «no estar de acuerdo»;
+- un **complemento** se hace solo si lo piden al menos `minimo` personas, para cubrir su costo; si no se llega, no se hace y nadie paga nada;
+- una mejora **general** (cambia lo que ven todos) nunca le sube el precio a quien ya está suscrito: la paga el desarrollador, o solo la pagan quienes entren después (los de hoy conservan su precio), o se espera a tener suficientes suscriptores (`FORMAS_PAGO`). Su votación decide **qué se hace primero**, no quién paga;
 - los **fundadores** reciben todas las mejoras; el aumento, mínimo, solo se les cobra si lo aceptan;
 - se dice qué hace y qué NO hace cada mejora; nunca se promete que haga ganar.
 
