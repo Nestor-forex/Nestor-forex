@@ -126,8 +126,8 @@ curso.
   publicar**. Salió de ver cómo SAP le dio una guía gratis a cambio de sus
   datos. Tema propuesto: «Cómo calcular el lote para no vaciar tu cuenta»
   (sale de la lección m2-3; sin señales ni promesas, con el aviso de riesgo).
-  Antes hacen falta tres cosas: el dominio propio, el correo de soporte y que
-  la política de privacidad diga qué se hace con esos correos.
+  Antes hacen falta tres cosas: el dominio propio ✅, el correo de soporte ✅ y
+  que la política de privacidad diga qué se hace con esos correos.
 - 📌 **Opinar desde la web con Google (2026-12-24):** para que funcione
   publicada, añadir el dominio de la web en Firebase → Authentication →
   Settings → Authorized domains. Y la votación de las mejoras que cuestan
@@ -259,9 +259,19 @@ Búsqueda Avanzada → casilla «Denominación».
 
 ### El dominio
 
-**Namecheap**, `nestorforexdesk.com`: unos 12 USD el primer año y unos 16 USD
-cada año después. GoDaddy obliga a pagar 3 años de una vez (~170.000 COP) y
-después cobra ~85.000 COP al año: a la larga Namecheap sale más barato.
+~~Namecheap~~ → **Cloudflare Registrar** (cambiado el 2026-12-24): `.com` a
+11,17 USD al año, también al renovar (Namecheap sube a ~16). Y la página web
+va a vivir en Cloudflare, que exige que el dominio use sus servidores de
+nombres: comprarlo allí ahorra un paso. Pasos: `notas/dominio-y-correo.md`.
+
+✅ **Comprado el 2026-12-24: `nestorforexdesk.com`** (Cloudflare, 11,17 USD/año,
+renovación automática, vence el 2027-12-24). ✅ **Correo de soporte listo el
+mismo día: `soporte@nestorforexdesk.com`**, alias del buzón
+`nestor@nestorforexdesk.com` en Zoho Mail gratis, probado en las dos
+direcciones (llega a Zoho y la respuesta llega a Gmail sin caer en spam). Ya
+sale en las dos apps y en la web. Falta: verificación en dos pasos de Zoho
+(desde el computador, con Google Authenticator) y el registro DMARC.
+Términos y Privacidad: `notas/terminos-y-privacidad-propuesta.md`.
 
 ### Registrar la marca en la SIC (tarifas 2026, Resolución 6167)
 

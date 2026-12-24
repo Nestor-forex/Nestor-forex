@@ -498,7 +498,7 @@ export const t = {
     garantiaFundador: `Precio de fundador garantizado ${ANOS_FUNDADOR} años. Después, siempre por debajo del precio normal.`,
     permanencia: 'Sin permanencia: si no renuevas, el servicio se suspende al día siguiente del vencimiento.',
     reembolso:
-      'Puedes pedir el reembolso durante la primera hora después del pago. Pasada esa hora, se considera tiempo de uso y no se reembolsa.',
+      'Puedes pedir el reembolso completo durante las primeras 48 horas después de tu primer pago, una sola vez. Pasado ese plazo, se considera tiempo de uso y no se reembolsa.',
   },
 
   faq: {
@@ -536,7 +536,7 @@ export const t = {
       },
       {
         p: '¿Hay reembolso?',
-        r: 'Sí, si lo pides durante la primera hora después del pago. Pasada esa hora, se considera tiempo de uso. Antes de pagar ya habrás tenido los días de prueba gratis.',
+        r: 'Sí, si lo pides durante las primeras 48 horas después de tu primer pago, una sola vez. Pasado ese plazo, se considera tiempo de uso. Antes de pagar ya habrás tenido los días de prueba gratis.',
       },
     ],
   },

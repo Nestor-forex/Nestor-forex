@@ -19275,3 +19275,42 @@ Néstor pidió cuatro cosas para la página web y las apps. Decidió por `AskUse
 - la web dice que hay opiniones de personas que recibieron ese regalo.
 
 ⚠️ **Hay que publicar las reglas de Firestore** después de fusionar: votaciones, `publico/calificaciones`.
+
+---
+
+# Dominio, correo y Términos (2026-12-24)
+
+Néstor pidió el paso a paso del dominio, si el correo de soporte va con él, y
+una propuesta completa de Términos y Privacidad.
+
+- **`notas/dominio-y-correo.md`**: dominio en Cloudflare Registrar (`.com` a
+  11,17 USD/año), correo en Zoho Mail gratis (o Google Workspace), la web en
+  Cloudflare Workers con archivos estáticos (`web/wrangler.jsonc`, carpeta raíz
+  `web`, `npm run build`, `npx wrangler deploy`). Las apps se quedan en
+  github.io. ⚠️ La web NO se conecta al dominio hasta tener los datos del
+  responsable en los Términos (art. 50 de la Ley 1480).
+- **`notas/terminos-y-privacidad-propuesta.md`**: los dos textos completos y lo
+  que hay que construir para que sean verdad. Lo esencial de la investigación:
+  - Ley 2439 de 2024 + sentencia C-192 de 2026: quejas con **número de
+    radicado, fecha y hora**; devoluciones en **15 días calendario**.
+  - Art. 50 Ley 1480: publicar nombre, NIT, dirección de notificación,
+    teléfono y correo, y un enlace a la SIC visible en toda la página.
+  - Estados Unidos está en la lista de la SIC (Circular 005 de 2017); para el
+    proveedor del modelo de IA se pide autorización expresa.
+  - Una persona natural no inscribe sus bases en el RNBD (Decreto 090 de 2018).
+  - ⚠️ **Superfinanciera:** enseñar análisis no requiere certificación, pero una
+    persona natural **no puede promocionar forex** ni brókers del exterior.
+    Las apps no lo hacen; lo que más se parece a una recomendación es la
+    «opinión de la IA» con dirección, y eso lo tiene que mirar el abogado.
+  - Ley 2300 de 2023: publicidad solo L-V 7-19 h y sábados 8-15 h.
+- Nada está publicado ni cambiado en las apps: son propuestas.
+
+## ✅ Dominio y correo, hechos (2026-12-24)
+
+`nestorforexdesk.com` comprado en Cloudflare y `soporte@nestorforexdesk.com`
+funcionando (alias en Zoho Mail, probado en las dos direcciones). Ya sale en
+las dos apps (`CORREO_SOPORTE` de `soporte.js`, gemelo) y en la web
+(`datos.ts`); `revisar-textos.mjs` falla si los dos se separan. Detalle y lo
+que falta (DMARC, verificación en dos pasos de Zoho): `notas/dominio-y-correo.md`.
+⚠️ La web todavía NO se conecta al dominio: faltan los datos del responsable
+en los Términos.

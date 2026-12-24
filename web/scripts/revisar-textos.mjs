@@ -120,6 +120,16 @@ try {
   if (ema && !datos.includes(`ema: [${ema[1]}, ${ema[2]}]`)) mal('datos.ts', `las EMA de Intradía ya no son las de su código (${ema[1]}/${ema[2]})`)
 } catch { console.log('  (sin el clon de Intradía al lado: no se comparan sus números)') }
 
+// El correo de soporte de la página es el MISMO de las apps (`soporte.js`).
+// Dos copias que se separan dejarían a la gente escribiendo a un buzón muerto.
+{
+  const leerCorreo = (txt) => txt.match(/CORREO_SOPORTE = '([^']*)'/)?.[1]
+  const web = leerCorreo(readFileSync(new URL('../src/datos.ts', import.meta.url), 'utf8'))
+  const app = leerCorreo(readFileSync(new URL('../../app/src/lib/soporte.js', import.meta.url), 'utf8'))
+  if (web === undefined || app === undefined) mal('datos.ts', 'no se encontró CORREO_SOPORTE en la web o en las apps')
+  else if (web !== app) mal('datos.ts', `el correo de soporte de la página (${web || 'vacío'}) no es el de las apps (${app || 'vacío'})`)
+}
+
 if (fallos) {
   console.log(`\n✗ ${fallos} problema(s) en la página. No se publica así.`)
   process.exit(1)
