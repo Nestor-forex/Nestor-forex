@@ -226,6 +226,14 @@ soporte con el dominio (`soporte@nestorforexdesk.com` o el que se elija).
 **24 meses** sin pago y sin entrar, con aviso 30 días antes. Necesita un robot
 nuevo (poco trabajo). La alternativa es 12 meses.
 
+✅ **DECIDIDO (Néstor, 2026-12-24): decisión 3 = B (48 horas del primer pago,
+una sola vez) y decisión 4 = 24 meses, con aviso 30 días antes.**
+
+Las 48 horas ya están en la web (Términos, precios y preguntas frecuentes). Los
+24 meses NO se escriben todavía en la Privacidad: sin el robot que borra
+(Parte 4, punto 4) sería prometer algo que no pasa. Hasta entonces la web
+sigue diciendo que la cuenta se guarda y se borra cuando la persona lo pide.
+
 **Decisión 5 — Desde dónde se puede pedir todo esto.** Propuesta: el **soporte
 de la app** (con radicado) y el **correo**. Las dos cosas.
 
@@ -338,8 +346,8 @@ acceso se cierra solo si no te suscribes. No te cobramos nada.
   **no aplica el derecho de retracto** de cinco días hábiles. Si no diste esa
   aceptación, conservas tu derecho de retracto.
 - **Reembolso de cortesía:** si es tu primer pago, puedes pedir el reembolso
-  completo durante las primeras [48 horas], una sola vez, escribiendo a
-  soporte. [Ajustar según la decisión 3.]
+  completo durante las primeras 48 horas, una sola vez, escribiendo a
+  soporte.
 - **Cuando haya que devolverte dinero**, lo hacemos en un máximo de **15 días
   calendario**, por el medio de pago que prefieras entre los disponibles.
 - **Esto no afecta tus derechos legales:**
