@@ -19335,3 +19335,20 @@ de riesgo.
 - No dice hacia dónde operar ni qué par elegir. Nombra el dominio y el correo
   de soporte, así que **no se reparte hasta que la web esté publicada** con el
   formulario que la entrega a cambio del correo (todavía no existe).
+
+## La guía, también en el Curso de las dos apps (2026-12-24)
+
+Néstor: «si no me genera gastos ponlo en el curso». No cuesta nada: es un
+archivo estático de GitHub Pages (`app/public/curso/guia-lote.pdf` en cada
+repositorio, ~200 KB) y el service worker no lo guarda en caché.
+
+- Tarjeta «Guía gratis…» con el botón «Descargar la guía (PDF)» en la lista del
+  curso (teléfono y web) y dentro de la lección m2-3 (el lote), después de
+  «Hazlo tú». `URL_GUIA` y `LECCION_GUIA` en `curso.js` (gemelo); `GuiaPDF` en
+  `Curso.jsx` (gemelo). Textos `curso.guia*` en los 13 idiomas; el PDF va en
+  español y la tarjeta lo dice.
+- `npm run guia` (en `web/`) copia el PDF a las DOS apps si el clon de
+  Intradía está al lado. `prueba-curso.mjs` (bloque 11) exige que exista en
+  ESTA app y que sea igual al de `web/guia/` cuando está a mano.
+- ⚠️ El PDF nombra `nestorforexdesk.com`, que todavía no tiene página. Néstor
+  decidió ponerla igual en las apps; en la web sigue esperando al formulario.

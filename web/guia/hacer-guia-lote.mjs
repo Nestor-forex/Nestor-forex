@@ -22,7 +22,7 @@
 //
 // ⚠️ La guía NO dice hacia dónde operar ni qué par elegir. Enseña una cuenta.
 
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { createRequire } from 'node:module'
@@ -41,6 +41,13 @@ const { chromium } = createRequire(import.meta.url)('playwright')
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const SALIDA = join(AQUI, 'guia-lote.pdf')
+// La copia que se descarga desde el Curso de las apps (2026-12-24). La de
+// Intradía se copia de aquí a mano (`app/public/curso/guia-lote.pdf` de su
+// repositorio) y `prueba-curso.mjs` avisa si quedan distintas.
+const COPIAS = [
+  join(AQUI, '../../app/public/curso/guia-lote.pdf'),
+  join(AQUI, '../../../nestor-forex-intradia/app/public/curso/guia-lote.pdf'),
+]
 const FECHA = 'Diciembre de 2026'
 const DOMINIO = 'nestorforexdesk.com'
 const FRANJA = 'Operar forex tiene un riesgo alto y puedes perder tu capital. Nestor Forex es información y formación, no asesoría financiera.'
@@ -341,3 +348,8 @@ await pagina.setContent(html, { waitUntil: 'load' })
 await pagina.pdf({ path: SALIDA, format: 'A4', printBackground: true, preferCSSPageSize: true })
 await navegador.close()
 console.log(`✓ Guía hecha: ${SALIDA} (sin palabras prohibidas)`)
+for (const c of COPIAS) {
+  if (!existsSync(dirname(c))) continue
+  copyFileSync(SALIDA, c)
+  console.log(`  copiada al Curso: ${c}`)
+}
