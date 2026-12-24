@@ -30,6 +30,12 @@ ok(avisos.length === 2, 'solo las marcadas')
 const alAdmin = avisos.find((a) => a.para === 'admin')
 ok(alAdmin?.destino === 'adm' && alAdmin.quien === 'NS0003', 'al administrador, con el número de suscriptor de quien escribió')
 ok(avisos.find((a) => a.para === 'usuario')?.destino === 'u2', 'la respuesta, a la persona')
+const conRadicado = avisosDeSoporte({
+  conversaciones: [{ ...conversaciones[0], radicadoN: 12, radicadoAnio: 2026 }],
+  fichas,
+  adminEmail: 'jefe@x.com',
+}).avisos[0]
+ok(conRadicado?.quien === 'NS0003 · PQR-2026-000012', 'y con el número de radicado de la solicitud, si lo tiene')
 ok(avisosDeSoporte({ conversaciones, fichas, adminEmail: '' }).avisos.every((a) => a.para !== 'admin'), 'sin administrador encontrado no se le manda a nadie en su lugar')
 
 console.log('— 2. El mensaje —')

@@ -93,3 +93,7 @@ export const URL_OPINIONES = 'https://firestore.googleapis.com/v1/projects/nesto
 
 // El promedio de TODAS las calificaciones (lo publica el robot cada 15 minutos). Solo números.
 export const URL_CALIFICACIONES = 'https://firestore.googleapis.com/v1/projects/nestor-forex/databases/(default)/documents/publico/calificaciones'
+
+// La autoridad de protección al consumidor de Colombia (artículo 50 de la Ley
+// 1480). El pie de TODAS las páginas lleva este enlace; revisar-textos.mjs lo exige.
+export const URL_SIC = 'https://www.sic.gov.co/'

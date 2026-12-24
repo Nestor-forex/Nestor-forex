@@ -19373,3 +19373,42 @@ automáticamente los precios reales». Y en las apps, solo en Miembros.
 - **Apps:** Miembros (solo la ve el administrador) ya decía «Fundadores: N de
   100»; con el cupo lleno añade en ámbar que se alcanzó y que la web enseña los
   precios normales (`miembros.fundadoresLleno`, 13 idiomas, las dos apps).
+
+---
+
+# El número de radicado en el soporte y el enlace a la SIC (2026-12-24)
+
+Los dos primeros puntos de la cuarta parte de `notas/terminos-y-privacidad-propuesta.md`,
+los que no dependen de los datos del responsable ni del abogado.
+
+## El radicado (en las dos apps)
+
+La Ley 2439 de 2024 pide que cada petición, queja o reclamo reciba un número
+con su fecha y su hora, y una forma de seguirlo.
+
+- Una **solicitud** se abre cuando la persona escribe y no tiene ninguna
+  abierta. Contestarle no la cierra; la cierra «Marcar como atendida
+  (cierra la solicitud)». Si vuelve a escribir después, abre otra con otro número.
+- El número es `PQR-<año>-<6 cifras>` y sale de un contador único
+  (`contadores/pqr`), subido en la **misma transacción** que el mensaje
+  (`runTransaction` en `useSoporte.js`). Las reglas exigen que sea exactamente
+  el siguiente, que la fecha y el año los ponga el servidor y que no cambie
+  mientras la solicitud está abierta. El administrador no lo puede tocar.
+- El año es el del servidor en UTC: una solicitud del 31 de diciembre por la
+  noche en Colombia ya lleva el año siguiente. Lo que la hace única es el número.
+- La persona lo ve arriba de su conversación (número, fecha y hora, en qué está)
+  y al enviar; el administrador en la bandeja y en el aviso al celular. Cada
+  mensaje de la persona guarda el número de su solicitud, y el hilo marca dónde
+  empieza cada una.
+- Una conversación de antes recibe su número la próxima vez que la persona escriba.
+- De paso: «Marcar como atendida» fallaba si la conversación no tenía
+  `avisoUsuario` (la regla del administrador lo exigía). Ya no.
+- ⚠️ **Hay que publicar las reglas de Firestore** después de fusionar, o
+  escribir al soporte dice «falta activar el permiso».
+
+## El enlace a la SIC (web)
+
+El pie de todas las páginas lleva «Protección al consumidor ·
+Superintendencia de Industria y Comercio (SIC)» con enlace a `sic.gov.co`
+(parágrafo del artículo 50 de la Ley 1480). `URL_SIC` vive en
+`web/src/datos.ts` y `revisar-textos.mjs` falla si una página lo pierde.

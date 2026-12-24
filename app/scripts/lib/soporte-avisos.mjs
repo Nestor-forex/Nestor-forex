@@ -20,7 +20,7 @@
 // ⚠️ A los aparatos de TODAS las apps de esa persona: un mensaje de soporte es
 // de la persona, no de una app (como «Mis avisos»).
 
-import { resumenDe } from '../../src/lib/soporte.js'
+import { radicadoDe, resumenDe } from '../../src/lib/soporte.js'
 
 /** Qué avisos tocan en esta vuelta. Puro: no habla con nadie. */
 export function avisosDeSoporte({ conversaciones, fichas, adminEmail }) {
@@ -33,7 +33,9 @@ export function avisosDeSoporte({ conversaciones, fichas, adminEmail }) {
     const uid = c.uid || c.id
     if (c.avisoAdmin === true && adminUid) {
       const f = fichaDe.get(uid)
-      salida.push({ ruta: c.ruta, campo: 'avisoAdmin', destino: adminUid, para: 'admin', quien: f?.numero || c.email || '', texto: resumenDe(c.ultimoTexto, 120) })
+      // Con el número de radicado al lado: así el aviso ya dice a qué solicitud va.
+      const quien = [f?.numero || c.email || '', radicadoDe(c)].filter(Boolean).join(' · ')
+      salida.push({ ruta: c.ruta, campo: 'avisoAdmin', destino: adminUid, para: 'admin', quien, texto: resumenDe(c.ultimoTexto, 120) })
     }
     if (c.avisoUsuario === true) {
       salida.push({ ruta: c.ruta, campo: 'avisoUsuario', destino: uid, para: 'usuario', quien: '', texto: resumenDe(c.ultimoTexto, 120) })

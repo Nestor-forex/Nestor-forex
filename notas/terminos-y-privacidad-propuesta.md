@@ -659,8 +659,8 @@ Antes de publicar:
 
 | | qué | en qué |
 |---|---|---|
-| 1 | **número de radicado** en cada conversación de soporte (ej. `PQR-2027-000123`), visible para la persona | las dos apps |
-| 2 | **enlace a la SIC en el pie** de todas las páginas de la web | web |
+| 1 | ✅ **hecho (2026-12-24):** **número de radicado** en cada solicitud de soporte (ej. `PQR-2026-000012`), con la fecha y la hora del servidor, visible para la persona | las dos apps |
+| 2 | ✅ **hecho (2026-12-24):** **enlace a la SIC en el pie** de todas las páginas de la web | web |
 | 3 | casilla **«Quiero empezar ya y entiendo que no aplica el retracto»** antes de pagar | plataforma de cobro / web |
 | 4 | **robot que borra cuentas** sin pago ni uso en 24 meses, con aviso a los 23 | Swing |
 | 5 | **autorización expresa** de la transferencia de datos (al aceptar el aviso al entrar: subir `VERSION_AVISO` y añadir una línea) | las dos apps |
