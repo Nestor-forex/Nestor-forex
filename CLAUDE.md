@@ -19314,3 +19314,41 @@ las dos apps (`CORREO_SOPORTE` de `soporte.js`, gemelo) y en la web
 que falta (DMARC, verificación en dos pasos de Zoho): `notas/dominio-y-correo.md`.
 ⚠️ La web todavía NO se conecta al dominio: faltan los datos del responsable
 en los Términos.
+
+---
+
+# La guía gratis en PDF: «Cómo calcular el lote para no vaciar tu cuenta» (2026-12-24)
+
+El «imán de clientes» que aprobó Néstor. `web/guia/hacer-guia-lote.mjs` la
+arma y `npm run guia` (desde `web/`) la deja en `web/guia/guia-lote.pdf`, 9
+páginas A4: el ejemplo de acertar más y perder, los cuatro pasos (riesgo, pips
+del Stop-loss, valor del pip, la fórmula), el lote mínimo y el redondeo, R/B y
+el freno del día, una hoja de trabajo para imprimir, lo que NO dice y el aviso
+de riesgo.
+
+- **Los números salen del código de las apps** (`calcularLote`, `LOTE_MINIMO`,
+  `aciertoDeEquilibrio`, los frenos sugeridos de `perfilRiesgo.js`,
+  `ACIERTOS_LOTE` de la lección m2-3, `DIAS_PRUEBA`, `CORREO_SOPORTE`). Solo
+  hay dos precios inventados (USD/JPY y el euro), rotulados como ejemplo.
+- **Pasa por la misma lista de palabras prohibidas que la web**, que ahora vive
+  en `web/scripts/prohibidas.mjs`. Si aparece una, no se hace el PDF.
+- No dice hacia dónde operar ni qué par elegir. Nombra el dominio y el correo
+  de soporte, así que **no se reparte hasta que la web esté publicada** con el
+  formulario que la entrega a cambio del correo (todavía no existe).
+
+## La guía, también en el Curso de las dos apps (2026-12-24)
+
+Néstor: «si no me genera gastos ponlo en el curso». No cuesta nada: es un
+archivo estático de GitHub Pages (`app/public/curso/guia-lote.pdf` en cada
+repositorio, ~200 KB) y el service worker no lo guarda en caché.
+
+- Tarjeta «Guía gratis…» con el botón «Descargar la guía (PDF)» en la lista del
+  curso (teléfono y web) y dentro de la lección m2-3 (el lote), después de
+  «Hazlo tú». `URL_GUIA` y `LECCION_GUIA` en `curso.js` (gemelo); `GuiaPDF` en
+  `Curso.jsx` (gemelo). Textos `curso.guia*` en los 13 idiomas; el PDF va en
+  español y la tarjeta lo dice.
+- `npm run guia` (en `web/`) copia el PDF a las DOS apps si el clon de
+  Intradía está al lado. `prueba-curso.mjs` (bloque 11) exige que exista en
+  ESTA app y que sea igual al de `web/guia/` cuando está a mano.
+- ⚠️ El PDF nombra `nestorforexdesk.com`, que todavía no tiene página. Néstor
+  decidió ponerla igual en las apps; en la web sigue esperando al formulario.

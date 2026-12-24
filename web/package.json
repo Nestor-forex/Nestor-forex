@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/revisar-textos.mjs",
     "preview": "astro preview",
-    "revisar": "node scripts/revisar-textos.mjs"
+    "revisar": "node scripts/revisar-textos.mjs",
+    "guia": "node guia/hacer-guia-lote.mjs"
   },
   "dependencies": {
     "astro": "7.5.2",

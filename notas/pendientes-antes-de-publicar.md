@@ -128,6 +128,10 @@ curso.
   (sale de la lección m2-3; sin señales ni promesas, con el aviso de riesgo).
   Antes hacen falta tres cosas: el dominio propio ✅, el correo de soporte ✅ y
   que la política de privacidad diga qué se hace con esos correos.
+  ✅ **La guía ya está hecha (2026-12-24):** `web/guia/guia-lote.pdf`, 9
+  páginas, con sus números sacados del código de las apps (`npm run guia`
+  desde `web/`). Falta el formulario de la web que la entrega a cambio del
+  correo, y que la Privacidad diga qué se hace con esos correos.
 - 📌 **Opinar desde la web con Google (2026-12-24):** para que funcione
   publicada, añadir el dominio de la web en Firebase → Authentication →
   Settings → Authorized domains. Y la votación de las mejoras que cuestan
