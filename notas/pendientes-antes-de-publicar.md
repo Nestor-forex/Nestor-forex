@@ -128,6 +128,12 @@ curso.
   (sale de la lección m2-3; sin señales ni promesas, con el aviso de riesgo).
   Antes hacen falta tres cosas: el dominio propio, el correo de soporte y que
   la política de privacidad diga qué se hace con esos correos.
+- 📌 **Opinar desde la web con Google (2026-12-24):** para que funcione
+  publicada, añadir el dominio de la web en Firebase → Authentication →
+  Settings → Authorized domains. Y la votación de las mejoras que cuestan
+  dinero (la mayoría de los suscriptores que votan) todavía no tiene una
+  herramienta dentro de la app: hay que decidir cómo se vota antes de la
+  primera.
 - Precios **decididos el 2026-12-14** (ver `notas/plan-herramientas-nuevas.md`,
   «Precios DECIDIDOS»): completa 24,99, una app 16,99, fundador 18,99 / 12,99,
   ~~14~~ **7 días gratis** (cambiado el 2026-12-15) y los fundadores con una

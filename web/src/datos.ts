@@ -86,3 +86,6 @@ export const TRADINGVIEW = { indicadoresBasic: 2, consultado: '19 de diciembre d
 // robot de la práctica cada 15 minutos). Si no responde, la página no enseña
 // ningún número: nunca uno inventado.
 export const URL_FUNDADORES = 'https://firestore.googleapis.com/v1/projects/nestor-forex/databases/(default)/documents/publico/fundadores'
+
+// Las opiniones que el desarrollador publicó (sin correo ni uid). Las lee cualquiera, sin sesión.
+export const URL_OPINIONES = 'https://firestore.googleapis.com/v1/projects/nestor-forex/databases/(default)/documents/opinionesPublicas'

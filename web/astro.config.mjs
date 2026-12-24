@@ -13,6 +13,10 @@ export default defineConfig({
   site: 'https://nestor-forex.github.io',
   vite: {
     plugins: [tailwindcss()],
+    // La configuración pública de Firebase (no es secreta) se lee del mismo
+    // archivo que usan las apps, para no tener dos copias que se separen.
+    envDir: '../app',
+    envPrefix: ['PUBLIC_', 'VITE_FIREBASE_'],
     // Para poder importar números desde ../app/src/lib.
     server: { fs: { allow: ['..'] } },
   },
