@@ -190,6 +190,27 @@ oficina virtual o un coworking con servicio de correspondencia suele servir;
 que lo confirme el abogado. **El teléfono puede ser un número solo para el
 negocio.**
 
+✅ **DECIDIDO (Néstor, 2026-12-24): persona natural.** Preguntó si eso choca
+con las plataformas de cobro internacional que se encargan de los impuestos
+del exterior. **No choca**, y queda así:
+
+- Con una plataforma «Merchant of Record» (Creem, FastSpring, Paddle), **el
+  vendedor legal ante el cliente es la plataforma**: ella cobra, factura y paga
+  el IVA de cada país (FastSpring y Creem publican sus registros de IVA en
+  Colombia, México, Chile y Perú). Néstor le vende a ella.
+- **Aceptan persona natural:** Creem paga a una cuenta personal en Colombia y
+  Whop a una cuenta con cédula. FastSpring está pensada para empresas de
+  software: preguntarles por escrito si aceptan persona natural.
+- **Lo que la plataforma NO hace:** el impuesto sobre la renta en Colombia. Lo
+  que recibe Néstor se declara con su RUT, sea persona o empresa. Eso no cambia
+  con la plataforma.
+- **Los Términos dicen las dos cosas:** quién presta el servicio (Néstor, con
+  sus datos: lo exige el art. 50 de la Ley 1480) y que el pago lo procesa la
+  plataforma, que actúa como revendedora y emite la factura. El nombre de la
+  plataforma se pone cuando esté elegida.
+- Una S.A.S. se puede crear después, si el negocio crece, sin cambiar de
+  plataforma (solo los datos de la cuenta).
+
 **Decisión 2 — La fecha desde la que rigen y el correo.** El correo será el de
 soporte con el dominio (`soporte@nestorforexdesk.com` o el que se elija).
 
