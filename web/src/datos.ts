@@ -50,9 +50,10 @@ export const URL_SWING = 'https://nestor-forex.github.io/Nestor-forex/'
 export const URL_INTRADIA = 'https://nestor-forex.github.io/Nestor-forex-intradia/'
 export const URL_PRUEBA = URL_SWING
 
-// ⚠️ Vacío a propósito hasta que exista el correo de soporte del dominio
-// propio. Mientras esté vacío, la página NO enseña ningún correo.
-export const CORREO_SOPORTE = ''
+// El correo de soporte del dominio propio (Zoho Mail, 2026-12-24). Es el MISMO
+// de `app/src/lib/soporte.js`, y `revisar-textos.mjs` falla si se separan.
+// Si se vacía, la página deja de enseñar un correo.
+export const CORREO_SOPORTE = 'soporte@nestorforexdesk.com'
 
 // ── Lo que cambia entre las dos apps (2026-12-19) ──────────────────────────
 // Swing se lee de su propio código. Intradía vive en OTRO repositorio y este

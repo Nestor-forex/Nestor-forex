@@ -19304,3 +19304,13 @@ una propuesta completa de Términos y Privacidad.
     «opinión de la IA» con dirección, y eso lo tiene que mirar el abogado.
   - Ley 2300 de 2023: publicidad solo L-V 7-19 h y sábados 8-15 h.
 - Nada está publicado ni cambiado en las apps: son propuestas.
+
+## ✅ Dominio y correo, hechos (2026-12-24)
+
+`nestorforexdesk.com` comprado en Cloudflare y `soporte@nestorforexdesk.com`
+funcionando (alias en Zoho Mail, probado en las dos direcciones). Ya sale en
+las dos apps (`CORREO_SOPORTE` de `soporte.js`, gemelo) y en la web
+(`datos.ts`); `revisar-textos.mjs` falla si los dos se separan. Detalle y lo
+que falta (DMARC, verificación en dos pasos de Zoho): `notas/dominio-y-correo.md`.
+⚠️ La web todavía NO se conecta al dominio: faltan los datos del responsable
+en los Términos.

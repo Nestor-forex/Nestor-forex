@@ -3,6 +3,29 @@
 Néstor: «hagamos lo del dominio propio, dame el paso a paso. ¿El correo de
 soporte lo hago con lo del dominio?».
 
+## ✅ Lo que ya está hecho (2026-12-24)
+
+- **Dominio `nestorforexdesk.com`** comprado en Cloudflare Registrar: 11,17 USD,
+  renovación automática encendida, vence el 2027-12-24. Contacto a nombre de
+  Néstor como persona («Personal», sin organización).
+- **Zoho Mail gratis** con el dominio: buzón `nestor@nestorforexdesk.com`
+  (superadministrador) y el alias **`soporte@nestorforexdesk.com`** («Soporte
+  Nestor Forex»), que cae en la misma bandeja.
+- **DNS en Cloudflare, puestos a mano** (no se le dio a Zoho entrada a la
+  cuenta de Cloudflare): TXT de verificación de Zoho, MX `mx.zoho.com` 10,
+  `mx2.zoho.com` 20, `mx3.zoho.com` 50, SPF `v=spf1 include:zohomail.com ~all`
+  y DKIM en `zmail._domainkey`. Zoho los dio todos por buenos.
+- **Probado en las dos direcciones**: Gmail → soporte llegó; la respuesta como
+  «Soporte Nestor Forex» llegó a Gmail en Recibidos, no en spam.
+- `CORREO_SOPORTE` puesto en las dos apps (`soporte.js`) y en la web
+  (`datos.ts`); `revisar-textos.mjs` falla si se separan.
+
+**Falta:** el registro DMARC (`_dmarc`, TXT `v=DMARC1; p=none;`), la
+verificación en dos pasos de Zoho desde el computador con Google
+Authenticator, y la app de Zoho Mail en el celular (no se pudo bajar de Play
+Store; se usa `mail.zoho.com/zm` desde Chrome). Para entrar en el celular:
+`accounts.zoho.com` (la portada de Zoho solo ofrece registrarse).
+
 ## Lo que queda decidido
 
 - **El dominio se compra en Cloudflare**, que ya tiene cuenta (el reloj y el
