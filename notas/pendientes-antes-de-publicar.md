@@ -121,6 +121,13 @@ curso.
 - Aviso de riesgo, política de privacidad y condiciones de uso.
 - ⚠️ Ningún número de acierto verificado, ninguna promesa de señales,
   nunca el nombre del bróker, cada número con su fecha.
+- 📌 **Una guía gratis en PDF a cambio del correo** («imán de clientes»).
+  Néstor la aprobó el 2026-12-24 y pidió que se la recuerde **antes de
+  publicar**. Salió de ver cómo SAP le dio una guía gratis a cambio de sus
+  datos. Tema propuesto: «Cómo calcular el lote para no vaciar tu cuenta»
+  (sale de la lección m2-3; sin señales ni promesas, con el aviso de riesgo).
+  Antes hacen falta tres cosas: el dominio propio, el correo de soporte y que
+  la política de privacidad diga qué se hace con esos correos.
 - Precios **decididos el 2026-12-14** (ver `notas/plan-herramientas-nuevas.md`,
   «Precios DECIDIDOS»): completa 24,99, una app 16,99, fundador 18,99 / 12,99,
   ~~14~~ **7 días gratis** (cambiado el 2026-12-15) y los fundadores con una

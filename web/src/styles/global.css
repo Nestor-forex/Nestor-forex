@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Colores del brief v4 (2026-12-18). El verde y el rojo NO se usan aquí:
+   quedan solo para datos de mercado dentro de las capturas. */
+@theme {
+  --color-marino: #0B1F3A;
+  --color-claro: #F5F7FA;
+  --color-texto: #1F2937;
+  --color-swing: #14B8A6;
+  --color-intradia: #F59E0B;
+  --color-riesgo-fondo: #FEF3C7;
+  --color-riesgo-texto: #78350F;
+  --font-titulo: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-claro); color: var(--color-texto); }
+h1, h2, h3 { font-family: var(--font-titulo); }
+
+/* Las anclas del menú quedan debajo de la franja y la cabecera fijas. */
+[id] { scroll-margin-top: 8.5rem; }
+
+/* Enlaces visibles para quien navega con teclado. */
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--color-intradia);
+  outline-offset: 2px;
+}

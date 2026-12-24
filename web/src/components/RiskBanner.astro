@@ -1,0 +1,14 @@
+---
+// ⚠️ LA FRANJA DE RIESGO. Va en TODAS las páginas (la pone el Layout) y NO se
+// puede cerrar: no tiene botón, ni guarda nada, ni se esconde al bajar.
+// `scripts/revisar-textos.mjs` falla si una página no la trae.
+import { t } from '../i18n/es'
+const base = import.meta.env.BASE_URL
+---
+<div data-riesgo role="note" aria-label="Aviso de riesgo"
+  class="bg-riesgo-fondo text-riesgo-texto text-[12px] sm:text-sm leading-snug border-b border-amber-300">
+  <p class="mx-auto max-w-6xl px-4 py-1.5 sm:py-2">
+    {t.riesgo.corto}{' '}
+    <a href={`${base}aviso-de-riesgo/`} class="font-semibold underline underline-offset-2 whitespace-nowrap">{t.riesgo.enlace}</a>
+  </p>
+</div>

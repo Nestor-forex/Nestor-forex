@@ -1,0 +1,16 @@
+{
+  "name": "nestor-forex-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/revisar-textos.mjs",
+    "preview": "astro preview",
+    "revisar": "node scripts/revisar-textos.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.2",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

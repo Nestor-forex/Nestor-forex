@@ -1,0 +1,17 @@
+---
+// Ilustración del Barrido: 8 divisas ordenadas por fuerza. Barras en gris
+// azulado, NUNCA en verde o rojo (eso queda para los datos reales de mercado).
+// Los largos son de dibujo, no un dato: no dice nada de ningún día.
+const divisas = ['USD', 'JPY', 'GBP', 'CAD', 'EUR', 'CHF', 'AUD', 'NZD']
+const largos = [94, 82, 70, 61, 50, 38, 26, 14]
+---
+<div class="text-[11px] font-semibold text-marino">Barrido · fuerza de las divisas</div>
+<div class="flex flex-col gap-2">
+  {divisas.map((d, i) => (
+    <div class="flex items-center gap-2">
+      <span class="w-8 font-mono text-[11px] text-slate-600">{d}</span>
+      <span class="h-2.5 rounded-full bg-slate-400" style={`width:${largos[i]}%`}></span>
+    </div>
+  ))}
+</div>
+<div class="mt-auto rounded-lg bg-claro p-2 text-[10px] leading-snug text-slate-600">De la más fuerte a la más débil. La dirección la eliges tú.</div>

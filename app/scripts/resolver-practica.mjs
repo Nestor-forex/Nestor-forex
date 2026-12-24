@@ -13,6 +13,7 @@
 
 import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
 import { resolverColeccionPlana, resolverTodas, resumenPublico, resumenPublicoAgente } from './lib/practica-robot.mjs'
+import { contarFundadores, FUNDADORES_MAX } from '../src/lib/planes.js'
 
 const APLICAR = process.argv.includes('--aplicar')
 const RAW = 'https://raw.githubusercontent.com/Nestor-forex'
@@ -109,6 +110,24 @@ if (APLICAR && diasAgente.length) {
   } catch (e) {
     console.log(`  ⚠️ no se pudo publicar el resumen del agente: ${e?.message || e}`)
     a.fallos++
+  }
+}
+
+// ── Las plazas de fundador (2026-12-19) ────────────────────────────────────
+// La página web enseña cuántas quedan. Sale de las MISMAS fichas y con la MISMA
+// cuenta que la pestaña Miembros (`contarFundadores`): el número de la web no
+// puede ser distinto del que ve el administrador. Solo dice cuántas: ni quién
+// ni cuándo. Si no se pudieron leer las fichas no se llega aquí, así que nunca
+// se escribe un cero que no es verdad.
+const tomadas = contarFundadores(fichas)
+console.log(`\n  plazas de fundador: ${tomadas} de ${FUNDADORES_MAX}`)
+if (APLICAR) {
+  try {
+    const ok = await bd.actualizar(`projects/${cuenta.project_id}/databases/(default)/documents/publico/fundadores`, { tomadas, max: FUNDADORES_MAX, el: new Date() })
+    if (!ok) fallosResumen++
+  } catch (e) {
+    console.log(`  ⚠️ no se pudieron publicar las plazas de fundador: ${e?.message || e}`)
+    fallosResumen++
   }
 }
 

@@ -1,0 +1,20 @@
+---
+// Ilustración de «Experimentos a la vista». Sin cifras de resultado
+// inventadas: solo la forma (operaciones, margen ±, cuántas faltan).
+import { OPS_PARA_CREER } from '../datos'
+const reglas = ['Regla en prueba 1', 'Regla en prueba 2', 'Regla en prueba 3']
+---
+<div class="text-[11px] font-semibold text-marino">Experimentos a la vista</div>
+<div class="rounded-md bg-riesgo-fondo px-2 py-1 text-[10px] text-riesgo-texto">No son recomendaciones: son reglas en prueba.</div>
+{reglas.map((r, i) => (
+  <div class="rounded-lg border border-slate-200 p-2">
+    <div class="text-[11px] font-medium text-texto">{r}</div>
+    <div class="mt-1 flex items-center gap-1 text-[10px] text-slate-500">
+      <span>Operaciones</span><span class="h-1.5 flex-1 rounded bg-slate-200"></span>
+    </div>
+    <div class="mt-1 flex items-center gap-1 text-[10px] text-slate-500">
+      <span>Margen ±</span><span class="h-1.5 flex-1 rounded bg-slate-200"></span>
+    </div>
+    <div class="mt-1 text-[10px] text-slate-500">Le faltan … para llegar a {OPS_PARA_CREER}</div>
+  </div>
+))}
