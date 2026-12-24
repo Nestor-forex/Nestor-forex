@@ -110,6 +110,19 @@ try {
   else if (web !== app) mal('datos.ts', `el correo de soporte de la página (${web || 'vacío'}) no es el de las apps (${app || 'vacío'})`)
 }
 
+// Las plazas de fundador (2026-12-24): con las plazas llenas la página pasa
+// SOLA a los precios normales. Para eso cada tarjeta trae los dos precios y el
+// guion de la página tiene que cambiarlos. Si falta uno, al llenarse se seguiría
+// anunciando un precio de fundador que ya no se puede dar.
+{
+  const src = readFileSync(join(DIST, 'index.html'), 'utf8')
+  const sec = src.match(/<section[^>]*id="precios"[\s\S]*?<\/section>/)?.[0] ?? ''
+  const fund = (sec.match(/data-fundador/g) || []).length
+  const norm = (sec.match(/data-normal/g) || []).length
+  if (fund < 4 || fund !== norm) mal('index.html', `precios de fundador y normales sin pareja (${fund} contra ${norm})`)
+  if (!/tomadas >= max/.test(src) || !/\[data-normal\]'\)\.forEach\(\(e\) => \(e\.hidden = false\)\)/.test(src)) mal('index.html', 'el guion ya no cambia a los precios normales al llenarse las plazas')
+}
+
 if (fallos) {
   console.log(`\n✗ ${fallos} problema(s) en la página. No se publica así.`)
   process.exit(1)

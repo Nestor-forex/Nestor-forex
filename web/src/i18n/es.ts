@@ -463,9 +463,11 @@ export const t = {
   precios: {
     titulo: 'Precios',
     intro: `Para los primeros ${FUNDADORES_MAX} suscriptores, precio de fundador.`,
+    introLleno: `Las ${FUNDADORES_MAX} plazas de fundador ya se tomaron: estos son los precios normales.`,
     plazas: {
-      quedan: (n: number, max: number) => `Quedan ${n} de ${max} plazas de fundador`,
-      agotadas: 'Las plazas de fundador se agotaron',
+      van: (tomadas: number, max: number, quedan: number) => `Van ${tomadas} de ${max} fundadores · quedan ${quedan} ${quedan === 1 ? 'plaza' : 'plazas'}`,
+      lleno: (max: number) => `${max} de ${max} fundadores`,
+      llenoTexto: 'Se alcanzó el número promocional de fundadores. Desde ahora rigen los precios normales.',
       nota: 'Número real, contado por el sistema cada 15 minutos.',
     },
     moneda: 'USD/mes',
@@ -496,6 +498,7 @@ export const t = {
       },
     },
     garantiaFundador: `Precio de fundador garantizado ${ANOS_FUNDADOR} años. Después, siempre por debajo del precio normal.`,
+    garantiaFundadorLleno: `Quienes ya son fundadores conservan su precio ${ANOS_FUNDADOR} años, y después siempre por debajo del precio normal.`,
     permanencia: 'Sin permanencia: si no renuevas, el servicio se suspende al día siguiente del vencimiento.',
     reembolso:
       'Puedes pedir el reembolso completo durante las primeras 48 horas después de tu primer pago, una sola vez. Pasado ese plazo, se considera tiempo de uso y no se reembolsa.',

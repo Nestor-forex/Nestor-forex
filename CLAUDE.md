@@ -19352,3 +19352,24 @@ repositorio, ~200 KB) y el service worker no lo guarda en caché.
   ESTA app y que sea igual al de `web/guia/` cuando está a mano.
 - ⚠️ El PDF nombra `nestorforexdesk.com`, que todavía no tiene página. Néstor
   decidió ponerla igual en las apps; en la web sigue esperando al formulario.
+
+## Las plazas de fundador: el contador y los precios normales solos (2026-12-24)
+
+Néstor: «en la página debe verse el número de cuántos fundadores van y al llegar
+al total… la información de que ya alcanzó el número promocional… y deben verse
+automáticamente los precios reales». Y en las apps, solo en Miembros.
+
+- **Web:** el contador dice «Van N de 100 fundadores · quedan M plazas». Con las
+  plazas llenas (`tomadas >= max`) la página cambia SOLA: «100 de 100
+  fundadores», «Se alcanzó el número promocional de fundadores…», el precio
+  normal en las tarjetas y otra frase arriba y abajo (`data-fundador` /
+  `data-normal`). Lo lee de `publico/fundadores`, que el robot escribe cada 15
+  min con la misma cuenta que Miembros. `revisar-textos.mjs` falla si una
+  tarjeta pierde su pareja de precios o si el guion deja de cambiarlos.
+- ⚠️ **Si no se puede leer el número, la página se queda con los precios de
+  fundador** (lo que viene escrito). Con las plazas llenas, eso anunciaría un
+  precio que ya no se da (Ley 1480: el precio anunciado obliga). Cuando se
+  llenen, conviene también cambiar `PRECIOS` en `web/src/datos.ts`.
+- **Apps:** Miembros (solo la ve el administrador) ya decía «Fundadores: N de
+  100»; con el cupo lleno añade en ámbar que se alcanzó y que la web enseña los
+  precios normales (`miembros.fundadoresLleno`, 13 idiomas, las dos apps).
