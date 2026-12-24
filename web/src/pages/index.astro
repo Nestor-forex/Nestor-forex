@@ -12,8 +12,9 @@
 // Nestor Forex, y no se baja.
 import Base from '../layouts/Base.astro'
 import Captura from '../components/Captura.astro'
+import OpinarWeb from '../components/OpinarWeb.astro'
 import { t } from '../i18n/es'
-import { URL_PRUEBA, URL_SWING, URL_INTRADIA, MODULOS_LISTA, URL_FUNDADORES, FUNDADORES_MAX, TRADINGVIEW } from '../datos'
+import { URL_PRUEBA, URL_SWING, URL_INTRADIA, MODULOS_LISTA, URL_FUNDADORES, URL_OPINIONES, URL_CALIFICACIONES, FUNDADORES_MAX, TRADINGVIEW } from '../datos'
 
 const boton = 'inline-block rounded-xl bg-swing px-6 py-3 font-semibold text-marino shadow-lg shadow-swing/20 hover:brightness-110'
 const botonClaro = 'inline-block rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10'
@@ -70,6 +71,7 @@ const tl = t.precios.plazas
         ))}
       </div>
       <p class="mt-6 font-semibold text-marino">{t.ahorro.cierre}</p>
+      <p class="mt-2 text-sm text-slate-500">{t.ahorro.estimacion}</p>
     </div>
   </section>
 
@@ -144,6 +146,50 @@ const tl = t.precios.plazas
           <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{txt}</p>
         </div>
       ))}
+    </div>
+  </section>
+
+  <!-- El puente: precio al segundo contra Twelve Data -->
+  <section id="puente" class="bg-marino text-white">
+    <div class={seccion}>
+      <h2 class="font-titulo text-3xl md:text-4xl font-extrabold tracking-tight">{t.puente.titulo}</h2>
+      <p class="mt-4 max-w-3xl text-lg text-slate-300">{t.puente.intro}</p>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+          <h3 class="font-titulo text-xl font-bold text-swing">{t.puente.queEs.titulo}</h3>
+          <p class="mt-3 leading-relaxed text-slate-200">{t.puente.queEs.texto}</p>
+          <p class="mt-3 leading-relaxed text-slate-200">{t.puente.queEs.sirve}</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+          <h3 class="font-titulo text-xl font-bold text-swing">{t.puente.horario.titulo}</h3>
+          <dl class="mt-4 divide-y divide-white/10">
+            {t.puente.horario.filas.map(([dia, horas]) => (
+              <div class="flex justify-between gap-4 py-2"><dt class="text-slate-300">{dia}</dt><dd class="font-semibold">{horas}</dd></div>
+            ))}
+          </dl>
+          <p class="mt-3 text-sm text-slate-400">{t.puente.horario.zona}</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-200">{t.puente.horario.mercado}</p>
+        </div>
+      </div>
+      <p class="mt-8 max-w-3xl rounded-xl bg-swing/15 p-4 font-semibold text-white">{t.puente.alSegundo}</p>
+      <h3 class="mt-12 font-titulo text-2xl font-bold">{t.puente.comparar.titulo}</h3>
+      <div class="mt-6 overflow-hidden rounded-2xl ring-1 ring-white/10">
+        <div class="hidden md:grid grid-cols-[1fr_1.2fr_1.2fr] bg-white/10 text-sm font-semibold">
+          {t.puente.comparar.columnas.map((c) => <div class="px-5 py-3">{c}</div>)}
+        </div>
+        {t.puente.comparar.filas.map(([q, a, b], i) => (
+          <div class={`grid md:grid-cols-[1fr_1.2fr_1.2fr] gap-1 md:gap-0 px-5 py-4 md:p-0 text-sm ${i % 2 ? 'bg-white/5' : ''}`}>
+            <div class="md:px-5 md:py-4 font-semibold text-swing">{q}</div>
+            <div class="md:px-5 md:py-4 text-slate-200"><span class="md:hidden font-semibold">{t.puente.comparar.columnas[1]}: </span>{a}</div>
+            <div class="md:px-5 md:py-4 text-slate-200"><span class="md:hidden font-semibold">{t.puente.comparar.columnas[2]}: </span>{b}</div>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 max-w-3xl">
+        <h3 class="font-titulo text-xl font-bold">{t.puente.operar.titulo}</h3>
+        <p class="mt-3 leading-relaxed text-slate-200">{t.puente.operar.texto}</p>
+        <p class="mt-3 leading-relaxed text-slate-300">{t.puente.operar.tuBroker}</p>
+      </div>
     </div>
   </section>
 
@@ -265,6 +311,61 @@ const tl = t.precios.plazas
     </div>
   </section>
 
+  <!-- ¿No entiendes algo? -->
+  <section id="dudas" class="bg-marino text-white">
+    <div class={seccion}>
+      <h2 class="font-titulo text-3xl md:text-4xl font-extrabold tracking-tight">{t.dudas.titulo}</h2>
+      <p class="mt-4 max-w-3xl text-lg text-slate-200">{t.dudas.texto}</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {t.dudas.donde.map(([titulo, txt]) => (
+          <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+            <p class="font-semibold text-swing">{titulo}</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-200">{txt}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 font-semibold">{t.dudas.prueba}</p>
+      <p class="mt-2 text-sm text-slate-400">{t.dudas.noHace}</p>
+    </div>
+  </section>
+
+  <!-- Tu voz: peticiones, sugerencias y calificaciones -->
+  <section id="opiniones" class={seccion}>
+    <h2 class={h2}>{t.voz.titulo}</h2>
+    <p class="mt-4 max-w-3xl text-lg text-slate-600">{t.voz.intro}</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {t.voz.reglas.map(([titulo, txt]) => (
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+          <p class="font-semibold text-marino">{titulo}</p>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{txt}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 max-w-3xl rounded-2xl bg-claro p-6 ring-1 ring-slate-200">
+      <h3 class="font-titulo text-xl font-bold text-marino">{t.voz.votar.titulo}</h3>
+      <ol class="mt-4 space-y-2">
+        {t.voz.votar.pasos.map((x, i) => (
+          <li class="flex gap-3"><span class="font-titulo font-extrabold text-swing w-5 shrink-0">{i + 1}</span><span class="text-slate-700">{x}</span></li>
+        ))}
+      </ol>
+      <p class="mt-4 text-sm text-slate-600">{t.voz.votar.nota}</p>
+    </div>
+    <p class="mt-6 max-w-3xl text-sm text-slate-600">{t.voz.publicacion}</p>
+
+    <h3 class="mt-14 font-titulo text-2xl font-bold text-marino">{t.opiniones.titulo}</h3>
+    <!-- El promedio: de TODAS las calificaciones (lo publica el robot). Sin datos, oculto: nunca un número inventado. -->
+    <div data-promedio hidden class="mt-4 inline-flex flex-col gap-1 rounded-2xl bg-marino px-5 py-4 text-white">
+      <p class="flex items-center gap-3"><span data-promedio-estrellas class="text-2xl text-swing" aria-hidden="true"></span><span data-promedio-texto class="font-semibold"></span></p>
+      <p class="text-xs text-slate-300">{t.opiniones.promedioNota}</p>
+    </div>
+    <p class="mt-2 text-sm text-slate-500">{t.opiniones.aviso}</p>
+    <!-- Las opiniones publicadas: el navegador las lee del sistema. Sin respuesta, se dice que no hay. -->
+    <div data-opiniones class="mt-6 grid gap-4 md:grid-cols-2"></div>
+    <p data-opiniones-vacio hidden class="mt-6 text-slate-500">{t.opiniones.vacio}</p>
+
+    <OpinarWeb />
+  </section>
+
   <!-- Precios -->
   <section id="precios" class="bg-white">
     <div class={seccion}>
@@ -359,4 +460,67 @@ const tl = t.precios.plazas
       caja.hidden = false
     })
     .catch(() => {})
+</script>
+
+<!-- Las opiniones publicadas (`opinionesPublicas`): las lee cualquiera, sin sesión, y nunca traen correo ni uid. -->
+<script is:inline define:vars={{ url: URL_OPINIONES, tipos: t.opiniones.tipos, apps: t.opiniones.apps, estrellasTxt: t.opiniones.estrellas(9).replace('9', '{n}') }}>
+  ;(async () => {
+    const caja = document.querySelector('[data-opiniones]')
+    const vacio = document.querySelector('[data-opiniones-vacio]')
+    const valor = (f) => (f ? f.stringValue ?? (f.integerValue != null ? Number(f.integerValue) : undefined) : undefined)
+    let docs = []
+    try {
+      const r = await fetch(url + '?pageSize=300')
+      if (r.ok) docs = (await r.json()).documents || []
+    } catch {}
+    const lista = docs
+      .map((d) => ({ firma: valor(d.fields?.firma), tipo: valor(d.fields?.tipo), texto: valor(d.fields?.texto), estrellas: valor(d.fields?.estrellas), app: valor(d.fields?.app), fecha: d.fields?.fecha?.timestampValue || '' }))
+      .filter((o) => o.firma && o.texto)
+      .sort((a, b) => (a.fecha < b.fecha ? 1 : -1))
+    if (!lista.length) { vacio.hidden = false; return }
+    for (const o of lista) {
+      const art = document.createElement('article')
+      art.className = 'rounded-2xl bg-white p-5 ring-1 ring-slate-200'
+      const cab = document.createElement('p')
+      cab.className = 'text-xs font-semibold uppercase tracking-wide text-teal-700'
+      cab.textContent = [tipos[o.tipo] || '', apps[o.app] || ''].filter(Boolean).join(' · ')
+      art.appendChild(cab)
+      if (Number.isInteger(o.estrellas) && o.estrellas >= 1 && o.estrellas <= 5) {
+        const e = document.createElement('p')
+        e.className = 'mt-1 text-swing'
+        e.textContent = '★'.repeat(o.estrellas) + '☆'.repeat(5 - o.estrellas)
+        e.setAttribute('aria-label', estrellasTxt.replace('{n}', o.estrellas))
+        art.appendChild(e)
+      }
+      const tx = document.createElement('p')
+      tx.className = 'mt-2 leading-relaxed text-slate-700 whitespace-pre-line'
+      tx.textContent = o.texto
+      art.appendChild(tx)
+      const fi = document.createElement('p')
+      fi.className = 'mt-3 text-sm font-semibold text-marino'
+      fi.textContent = '— ' + o.firma
+      art.appendChild(fi)
+      caja.appendChild(art)
+    }
+  })()
+</script>
+
+<!-- El promedio de estrellas (`publico/calificaciones`): de todas las calificaciones, sin nombres. -->
+<script is:inline define:vars={{ url: URL_CALIFICACIONES, plantilla: t.opiniones.promedio('MEDIA', 999999) }}>
+  ;(async () => {
+    try {
+      const r = await fetch(url)
+      if (!r.ok) return
+      const f = (await r.json()).fields || {}
+      const n = Number(f.n?.integerValue ?? 0)
+      const media = f.media?.doubleValue ?? (f.media?.integerValue != null ? Number(f.media.integerValue) : null)
+      if (!n || media == null) return
+      const caja = document.querySelector('[data-promedio]')
+      const llenas = Math.round(media)
+      caja.querySelector('[data-promedio-estrellas]').textContent = '★'.repeat(llenas) + '☆'.repeat(5 - llenas)
+      const txt = plantilla.replace('MEDIA', String(media).replace('.', ',')).replace('999999', String(n))
+      caja.querySelector('[data-promedio-texto]').textContent = n === 1 ? txt.replace('calificaciones', 'calificación') : txt
+      caja.hidden = false
+    } catch {}
+  })()
 </script>

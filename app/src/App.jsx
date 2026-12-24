@@ -84,7 +84,7 @@ function SinConfigurar() {
 // `./?tab=soporte`). Hasta el 2026-12-15 nadie leía ese `?tab=` y el aviso
 // abría siempre el Barrido. Solo estas pestañas: cualquier otra cosa en la
 // dirección se ignora.
-const TABS_DESDE_URL = ['avisos', 'soporte', 'admin']
+const TABS_DESDE_URL = ['avisos', 'soporte', 'admin', 'comunidad']
 function tabInicial() {
   try {
     const v = new URLSearchParams(window.location.search).get('tab')
@@ -517,7 +517,7 @@ export default function App() {
                 />
               )}
               {tab === 'avisos' && <MisAvisos uid={authUser.uid} perfil={perfil} />}
-              {tab === 'comunidad' && <Comunidad uid={authUser.uid} esAdmin={esAdmin} nombre={perfil?.nombre} />}
+              {tab === 'comunidad' && <Comunidad uid={authUser.uid} esAdmin={esAdmin} nombre={perfil?.nombre} perfil={perfil} />}
               {tab === 'soporte' && <Soporte uid={authUser.uid} email={authUser.email} esAdmin={esAdmin} usuarios={miembros.usuarios} />}
               {tab === 'calc' && <CalculadoraTab ratesUSD={mercado.ratesUSD} loadingTasas={mercado.loading} errorTasas={mercado.error} uid={authUser.uid} ficha={perfil} />}
               {tab === 'admin' && esAdmin && (

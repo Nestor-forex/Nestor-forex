@@ -123,6 +123,22 @@ jobs:
             node scripts/resolver-practica.mjs --aplicar
           fi
 
+      # Los días de regalo por opinar (2026-12-24): a quien está en la prueba
+      # y deja una opinión con calificación, 2 días más, una vez. Mismo
+      # razonamiento: corre cada 15 minutos, `if: always()`, y ESCRIBE salvo
+      # «solo mirar».
+      - name: Dar los días de regalo por opinar
+        if: always()
+        working-directory: app
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ "${{ inputs.solo_mirar }}" = "true" ]; then
+            node scripts/bono-opinion.mjs
+          else
+            node scripts/bono-opinion.mjs --aplicar
+          fi
+
       # El seguimiento hacia adelante del laboratorio (2026-11-19): avanza las
       # reglas guardadas de quienes tienen el servicio activo con las velas
       # nuevas. Mismo razonamiento que el paso de arriba: va aquí porque ya

@@ -48,6 +48,7 @@ export const t = {
     incluye: 'Herramientas',
     comparar: 'Comparar',
     honestidad: 'Honestidad',
+    opiniones: 'Opiniones',
     precios: 'Precios',
     preguntas: 'Preguntas',
     abrir: 'Abrir el menú',
@@ -67,7 +68,7 @@ export const t = {
     eyebrow: 'Nestor Forex Swing · Nestor Forex Intradía',
     titular: 'Tu análisis de forex de cada día, ordenado en una sola pantalla.',
     subtitulo:
-      'Qué divisas mandan hoy, qué noticias vienen, cuánto te cuesta abrir y mantener la operación, cuánto lote usar y cuándo parar. Dos apps de información y formación que te ahorran la hora de gráficos y te dicen la verdad sobre sus propios números.',
+      'Qué divisas mandan hoy, qué noticias vienen, cuánto te cuesta abrir y mantener la operación, cuánto lote usar y cuándo parar. Dos apps de información y formación que te ahorran más de una hora de gráficos al día y te dicen la verdad sobre sus propios números.',
     nota: 'Se abre en el navegador del celular o del computador, y la puedes instalar como app. No hay que descargar nada de una tienda.',
     datos: [
       ['2', 'apps: Swing e Intradía'],
@@ -80,8 +81,9 @@ export const t = {
   },
 
   ahorro: {
-    titulo: 'Lo que revisas cada día, y lo que hace la app',
-    intro: 'Esta es la lista de un operador cuidadoso antes de abrir una operación. Sin la app, cada línea es otra página, otra pestaña u otra cuenta.',
+    titulo: 'Más de una hora de revisión, en una sola pantalla',
+    intro: 'Esta es la lista de un operador cuidadoso antes de abrir una operación. Sin la app, cada línea es otra página, otra pestaña u otra cuenta, y hacerla a mano para 14 pares (18 en Intradía) se lleva fácilmente más de una hora cada día.',
+    estimacion: 'La hora es una estimación nuestra, no una medición: haz tu rutina a mano un día y cuéntala tú.',
     columnas: ['Lo que hay que revisar', 'Sin Nestor Forex', 'Con Nestor Forex'],
     filas: [
       ['¿Qué divisa está fuerte y cuál débil?', 'Abrir 8 gráficos y compararlos a ojo', 'Un ranking de las 8, cada una contra las otras 7, ya calculado'],
@@ -93,6 +95,119 @@ export const t = {
       ['¿Ya perdí lo que me permito perder hoy?', 'Llevar la cuenta en la cabeza', '«Tu freno de hoy» lleva la cuenta y te avisa'],
     ] as [string, string, string][],
     cierre: 'La decisión sigue siendo tuya. Lo que cambia es que la tomas con todo delante, en el mismo sitio y en orden.',
+  },
+
+  puente: {
+    titulo: 'El precio al segundo, y cuándo lo tienes',
+    intro: 'Hay dos fuentes de datos en las apps. Saber cuál estás viendo te dice qué tan fresco es el número.',
+    queEs: {
+      titulo: 'Qué es «el puente»',
+      texto:
+        'Un pequeño programa que corre en el computador del desarrollador, junto a MetaTrader 5 con una cuenta real. Cada segundo lee el precio de compra (BID), el de venta (ASK) y el spread de los pares de las apps y los manda a la app. Solo lee: no abre, no cierra ni toca ninguna operación.',
+      sirve: 'Para ti significa ver el precio y lo que cuesta entrar (el spread) casi en vivo, y que el Analizador calcule tu entrada con el precio de compra o de venta real en vez de con el cierre de una vela.',
+    },
+    horario: {
+      titulo: 'Cuándo está encendido',
+      filas: [
+        ['Lunes a jueves', '5:00 a. m. a 7:00 p. m.'],
+        ['Viernes', '5:00 a. m. a 4:00 p. m.'],
+        ['Sábado y domingo', 'Apagado'],
+      ] as [string, string][],
+      zona: 'Hora de Colombia. Depende de que el computador del desarrollador esté encendido: si un día no lo está, la app lo dice.',
+      mercado:
+        'El mercado de forex abre el domingo por la tarde y cierra el viernes por la tarde (hora de Colombia). Los sábados no se opera, y el viernes el puente se apaga a las 4:00 p. m. por el cierre del mercado.',
+    },
+    alSegundo: 'Al segundo es el PRECIO y el SPREAD. El resto del análisis (la fuerza de las divisas, el RSI, el ATR, las medias, los soportes) sale siempre de las velas, haya puente o no.',
+    comparar: {
+      titulo: 'Precio al segundo contra Twelve Data',
+      columnas: ['', 'Precio al segundo (puente)', 'Twelve Data'],
+      filas: [
+        ['De dónde sale', 'Una cuenta real del desarrollador en MetaTrader 5', 'Twelve Data, el proveedor de velas de las apps'],
+        ['Cada cuánto se actualiza', 'Cada segundo', 'Swing: dos veces al día. Intradía: cada hora'],
+        ['Qué trae', 'Precio de compra, de venta y spread', 'El cierre de la última vela, sin spread'],
+        ['Cuándo lo ves', 'Con el puente encendido', 'Siempre; es la base del análisis'],
+      ] as [string, string, string][],
+    },
+    operar: {
+      titulo: '¿Se puede operar con los datos de Twelve Data?',
+      texto:
+        'Sí, para el análisis: todo el análisis de las apps sale de esas velas, con puente o sin él. Lo que cambia es el precio de entrada: el cierre de una vela puede tener minutos u horas, así que antes de abrir mira el precio en tu plataforma. La app siempre te dice qué fuente ves y de qué hora es el dato.',
+      tuBroker: 'Y en los dos casos, el precio que manda es el de tu bróker en el momento de entrar: el del puente es de una cuenta real, pero no es la tuya.',
+    },
+  },
+
+  dudas: {
+    titulo: '¿No entiendes algo? Pregúntale al Asistente Nestor.',
+    texto:
+      'Si algo de esta página o de las apps te confunde, no te quedes con la duda: el Asistente Nestor está dentro de las apps para eso. Le escribes tu pregunta como se la harías a una persona y te contesta en palabras sencillas.',
+    donde: [
+      ['En el Analizador', '«Pregúntale al Asistente»: cualquier duda sobre la app, una herramienta o algo que leíste aquí.'],
+      ['En cada noticia, tasa y dato del COT', '«¿Qué significa?» te lo explica gratis, y «Explícamelo» lo amplía con el Asistente.'],
+      ['Si es un problema de la app', 'La pestaña Soporte te lleva directo al desarrollador.'],
+    ] as [string, string][],
+    prueba: `En la prueba gratis tienes ${PREGUNTAS.prueba} preguntas al día al Asistente. Úsalas para lo que no entiendas.`,
+    noHace: 'El Asistente explica; no te dice qué comprar ni qué vender, y puede equivocarse: es una IA.',
+  },
+
+  voz: {
+    titulo: 'Las apps también son tuyas: pide, sugiere y califica',
+    intro:
+      'Puedes dejar peticiones, sugerencias, opiniones y calificaciones desde la pestaña Comunidad de cada app o desde esta página, entrando con Google. El desarrollador las lee todas.',
+    reglas: [
+      ['Tu precio no sube sin tu permiso', 'Ninguna mejora te sube la mensualidad si no la pides. Nadie tiene que irse por no estar de acuerdo con una mejora.'],
+      ['Si no cuesta dinero', 'Toda mejora o actualización que no genere gastos llega a todos los suscriptores, sin pagar nada más.'],
+      ['Si cuesta y se puede dar a cada uno', 'Es un complemento opcional: lo tiene y lo paga solo quien lo pide. Se hace solo si lo piden suficientes personas para cubrir su costo; si no se llega, no se hace y nadie paga nada.'],
+      ['Si cuesta y cambia lo que ven todos', 'Nunca le sube la mensualidad a quien ya está suscrito. O la paga el desarrollador, o solo la pagan quienes entren después (los de hoy conservan su precio), o se espera a tener suficientes suscriptores para pagarla sin subirle el precio a nadie.'],
+      ['Si eres fundador', 'Recibes todas las mejoras y actualizaciones. Si una cuesta dinero, el aumento es mínimo y solo se te cobra si lo aceptas.'],
+      ['Si estás en la prueba gratis', 'Deja tu opinión con una calificación y recibes 2 días más de prueba gratis, una sola vez. Cuenta igual si la opinión es buena o mala.'],
+    ] as [string, string][],
+    votar: {
+      titulo: 'Cómo se vota',
+      pasos: [
+        'Cuando una mejora cuesta dinero, a todos los suscriptores les llega un aviso al celular.',
+        'En la pestaña Comunidad de la app ves qué hace la mejora, qué NO hace y quién la paga.',
+        'Si es un complemento, tocar «La quiero» es apuntarte. Si es una mejora para todos, tu voto decide qué se hace primero, no quién paga.',
+        'Puedes cambiar tu voto mientras esté abierta, y todos ven cuántos votaron cada cosa, nunca quién.',
+      ],
+      nota: 'Votan los suscriptores con un plan de pago, fundadores incluidos. Al explicar una mejora se dice qué hace y qué no; nunca se promete que haga ganar más.',
+    },
+    publicacion:
+      'Las opiniones cuyos autores lo autorizan aparecen en esta página después de que el desarrollador las revisa, con la firma que cada uno eligió y nunca su correo.',
+  },
+
+  opiniones: {
+    titulo: 'Lo que dicen quienes las usan',
+    aviso: 'Algunas son de personas en la prueba gratis, que recibieron 2 días más por opinar, fuera buena o mala la opinión.',
+    promedio: (media: string, n: number) => `${media} de 5 · ${n} ${n === 1 ? 'calificación' : 'calificaciones'}`,
+    promedioNota: 'El promedio sale de TODAS las calificaciones que han dejado, no solo de las que se publican aquí.',
+    vacio: 'Todavía no hay opiniones publicadas.',
+    tipos: { sugerencia: 'Sugerencia', recomendacion: 'Recomendación', felicitacion: 'Felicitación', resena: 'Reseña' } as Record<string, string>,
+    apps: { swing: 'Swing', intradia: 'Intradía' } as Record<string, string>,
+    estrellas: (n: number) => `${n} de 5 estrellas`,
+  },
+
+  opinar: {
+    titulo: 'Deja tu opinión',
+    explica: 'Entra con la misma cuenta de Google con la que usas las apps. Solo pueden opinar quienes usan las apps (en prueba o suscritos).',
+    entrar: 'Entrar con Google',
+    salir: 'Salir',
+    app: '¿De qué app?',
+    tipo: 'Tipo',
+    estrellas: 'Calificación (de 1 a 5)',
+    sinEstrellas: 'Sin calificación',
+    firma: 'Tu firma (nombre o seudónimo)',
+    texto: 'Tu opinión, sugerencia o petición',
+    correo: 'Tu correo (opcional, solo lo ve el desarrollador)',
+    autoriza: 'Autorizo que se publique en esta página con mi firma',
+    enviar: 'Enviar',
+    enviando: 'Enviando…',
+    ok: 'Gracias. El desarrollador la lee y, si la autorizaste, la revisa para publicarla aquí.',
+    errores: {
+      permiso: 'No pudimos guardarla: solo pueden opinar quienes usan las apps con esa cuenta de Google, y la cuenta tiene que estar aprobada.',
+      revisar: 'Revisa los campos: falta la firma, el texto o algo no cuadra.',
+      google: 'No se pudo entrar con Google. Inténtalo otra vez.',
+      otro: 'No se pudo enviar. Inténtalo otra vez en un momento.',
+    },
   },
 
   honestidad: {
@@ -392,6 +507,9 @@ export const t = {
       { p: '¿La app me dice cuándo entrar?', r: 'No. Te da información y calcula el riesgo de la operación que tú eliges.' },
       { p: '¿Qué son los Experimentos a la vista?', r: `Reglas en prueba publicadas con todos sus resultados, buenos y malos, hasta llegar a ${OPS_PARA_CREER} operaciones reales. No son recomendaciones.` },
       { p: '¿Necesito experiencia?', r: 'No. «Paso a paso» y las lecciones gratis están pensadas para empezar.' },
+      { p: '¿Y si no entiendo algo?', r: 'Pregúntale al Asistente Nestor, dentro de las apps: te lo explica en palabras sencillas, sea de la app o de esta página. En cada noticia, tasa y dato del COT tienes además «¿Qué significa?». Si es un problema de la app, escríbele al desarrollador desde Soporte.' },
+      { p: '¿El precio es en tiempo real?', r: 'El precio y el spread llegan al segundo mientras el puente del desarrollador está encendido: lunes a jueves de 5:00 a. m. a 7:00 p. m. y viernes hasta las 4:00 p. m. (hora de Colombia). Fuera de ese horario ves el precio de Twelve Data, con la hora de cada dato. El análisis sale siempre de las velas.' },
+      { p: '¿Puedo pedir mejoras?', r: 'Sí, desde la pestaña Comunidad o desde esta página. Lo que no cuesta dinero llega a todos sin pagar más. Ninguna mejora te sube la mensualidad si no la pides: un complemento lo tiene y lo paga solo quien lo pide, y una mejora para todos nunca le sube el precio a quien ya está suscrito. En la app se vota qué se hace primero. Los fundadores reciben todo, y el aumento mínimo solo se les cobra si lo aceptan.' },
       { p: '¿En qué se diferencia de una plataforma de gráficos gratuita?', r: 'Ésas tienen todas las herramientas y ninguna guía; aquí está todo calculado, en orden y con tu riesgo. Si ya dominas una y tienes tiempo, quizá no nos necesites. Para gráficos y pruebas históricas avanzadas, ellas son mejores.' },
       { p: '¿Funciona con mi bróker?', r: 'La información no depende del bróker. El diario importa informes de MetaTrader 4 y 5. El spread que ves es de una cuenta real del desarrollador: si tu bróker es otro, el tuyo será distinto, y la app lo dice.' },
       {

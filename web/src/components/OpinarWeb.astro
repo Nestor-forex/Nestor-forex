@@ -1,0 +1,133 @@
+---
+// Opinar desde la página web (2026-12-24, decidido por Néstor: «Entrar con
+// Google en la web»).
+//
+// ⚠️ Escribe en la MISMA colección que la pestaña Comunidad de las apps
+// (`opiniones`) y con las MISMAS cuentas de `src/lib/comunidad.js` de la app.
+// Así una opinión es igual venga de donde venga, y las reglas de Firestore
+// (solo miembros aprobados, solo los campos permitidos) son la única puerta.
+// Sin cuenta aprobada, Firestore la rechaza y la página lo explica.
+//
+// ⚠️ Para que funcione publicada, el dominio de la web tiene que estar en
+// Firebase → Authentication → Settings → Authorized domains.
+import { t } from '../i18n/es'
+const o = t.opinar
+const campo = 'mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-texto'
+---
+<div data-opinar class="mt-14 max-w-2xl rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+  <h3 class="font-titulo text-2xl font-bold text-marino">{o.titulo}</h3>
+  <p class="mt-2 text-sm text-slate-600">{o.explica}</p>
+
+  <div data-fuera class="mt-5">
+    <button type="button" data-entrar class="rounded-xl bg-marino px-5 py-3 font-semibold text-white hover:brightness-110">{o.entrar}</button>
+  </div>
+
+  <form data-form hidden class="mt-5 space-y-4">
+    <p class="text-sm text-slate-500"><span data-quien></span> · <button type="button" data-salir class="underline">{o.salir}</button></p>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="block text-sm font-semibold text-marino">{o.app}
+        <select name="app" class={campo}>
+          <option value="swing">{t.opiniones.apps.swing}</option>
+          <option value="intradia">{t.opiniones.apps.intradia}</option>
+        </select>
+      </label>
+      <label class="block text-sm font-semibold text-marino">{o.tipo}
+        <select name="tipo" class={campo}>
+          {Object.entries(t.opiniones.tipos).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
+      </label>
+    </div>
+    <label class="block text-sm font-semibold text-marino">{o.estrellas}
+      <select name="estrellas" class={campo}>
+        <option value="">{o.sinEstrellas}</option>
+        {[5, 4, 3, 2, 1].map((n) => <option value={n}>{'★'.repeat(n)} ({n})</option>)}
+      </select>
+    </label>
+    <label class="block text-sm font-semibold text-marino">{o.firma}
+      <input name="firma" maxlength="60" class={campo} />
+    </label>
+    <label class="block text-sm font-semibold text-marino">{o.texto}
+      <textarea name="texto" maxlength="1000" rows="5" class={campo}></textarea>
+    </label>
+    <label class="block text-sm font-semibold text-marino">{o.correo}
+      <input name="correo" type="email" maxlength="120" class={campo} />
+    </label>
+    <label class="flex items-start gap-2 text-sm text-slate-700">
+      <input name="autoriza" type="checkbox" class="mt-1 h-4 w-4" /> {o.autoriza}
+    </label>
+    <button type="submit" data-enviar class="rounded-xl bg-swing px-5 py-3 font-semibold text-marino hover:brightness-110">{o.enviar}</button>
+  </form>
+  <p data-msg role="status" class="mt-4 text-sm"></p>
+</div>
+
+<script define:vars={{ o }}>
+  window.__textosOpinar = o
+</script>
+<script>
+  // Firebase pesa: se baja SOLO al pulsar «Entrar con Google», no con la página.
+  import { fichaOpinion, revisarOpinion } from '../../../app/src/lib/comunidad.js'
+
+  const o = window.__textosOpinar
+  const raiz = document.querySelector('[data-opinar]')
+  const msg = raiz.querySelector('[data-msg]')
+  const form = raiz.querySelector('[data-form]')
+  const fuera = raiz.querySelector('[data-fuera]')
+  const decir = (txt, malo) => { msg.textContent = txt; msg.className = `mt-4 text-sm ${malo ? 'text-riesgo-texto' : 'text-teal-800'}` }
+
+  let fb = null
+  async function firebase() {
+    if (fb) return fb
+    const [{ initializeApp }, A, F] = await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/firestore')])
+    const app = initializeApp({
+      apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+      authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+      projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+      appId: import.meta.env.VITE_FIREBASE_APP_ID,
+    })
+    fb = { A, F, auth: A.getAuth(app), db: F.getFirestore(app) }
+    A.onAuthStateChanged(fb.auth, (u) => {
+      form.hidden = !u
+      fuera.hidden = !!u
+      if (u) raiz.querySelector('[data-quien]').textContent = u.email || ''
+    })
+    return fb
+  }
+
+  raiz.querySelector('[data-entrar]').addEventListener('click', async () => {
+    try {
+      const { A, auth } = await firebase()
+      await A.signInWithPopup(auth, new A.GoogleAuthProvider())
+      decir('')
+    } catch { decir(o.errores.google, true) }
+  })
+  raiz.querySelector('[data-salir]').addEventListener('click', async () => { const { A, auth } = await firebase(); A.signOut(auth) })
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const f = new FormData(form)
+    const datos = {
+      tipo: f.get('tipo'),
+      firma: f.get('firma'),
+      correo: f.get('correo'),
+      texto: f.get('texto'),
+      estrellas: f.get('estrellas') ? Number(f.get('estrellas')) : null,
+      autoriza: f.get('autoriza') === 'on',
+    }
+    if (!revisarOpinion(datos).ok) return decir(o.errores.revisar, true)
+    const boton = form.querySelector('[data-enviar]')
+    boton.disabled = true
+    boton.textContent = o.enviando
+    try {
+      const { F, auth, db } = await firebase()
+      const ficha = fichaOpinion({ ...datos, uid: auth.currentUser.uid, app: f.get('app') })
+      await F.addDoc(F.collection(db, 'opiniones'), { ...ficha, creado: F.serverTimestamp() })
+      form.reset()
+      decir(o.ok)
+    } catch (err) {
+      decir(err?.code === 'permission-denied' ? o.errores.permiso : o.errores.otro, true)
+    } finally {
+      boton.disabled = false
+      boton.textContent = o.enviar
+    }
+  })
+</script>

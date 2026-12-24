@@ -19238,3 +19238,40 @@ una herramienta de calidad que ellos mismos pueden comprobar».
   publicada» un rato. Las copias viejas de esos videos en `curso/` se quedan:
   no estorban.
 - El banco de grabación acepta `?plan=prueba`.
+
+---
+
+# Opinar con regalo, votaciones de mejoras y el puente en la web (2026-12-24). En las dos apps
+
+Néstor pidió cuatro cosas para la página web y las apps. Decidió por `AskUserQuestion` y después afinó la votación.
+
+**Página web (`web/`, sin publicar):**
+- dice que las apps ahorran **más de una hora** al día, con la aclaración de que es una estimación nuestra;
+- sección del **puente**: qué es, su horario (hora de Colombia: lunes a jueves 5:00 a. m.–7:00 p. m., viernes hasta las 4:00 p. m.), cuándo abre y cierra el mercado, y la tabla contra Twelve Data. ⚠️ Al segundo llegan **el precio y el spread**; el análisis sale siempre de las velas;
+- sección **«¿No entiendes algo? Pregúntale al Asistente Nestor»**;
+- **«Tu voz»**: las reglas de las mejoras, cómo se vota, las opiniones publicadas con sus estrellas y el **promedio de TODAS las calificaciones** (`publico/calificaciones`, lo escribe el robot);
+- **opinar con Google desde la web** (`OpinarWeb.astro`): escribe en la misma colección `opiniones` con las mismas cuentas de `comunidad.js`. Firebase solo se baja al pulsar el botón. ⚠️ Necesita el dominio en Firebase → Authentication → Authorized domains.
+
+**Las reglas de las mejoras (Néstor, 2026-12-24):**
+- lo que **no cuesta dinero** llega a todos sin pagar más, y no se vota;
+- un **complemento** (se puede dar a cada uno) lo tiene y lo paga solo quien lo quiere: votar «La quiero» es apuntarse, y el administrador se lo activa;
+- ⚠️ **ninguna mejora le sube la mensualidad a quien no la pide** (Néstor, 2026-12-24: «no quiero que nadie se retire así no esté de acuerdo»). Nadie tiene que irse por quedar en el lado que perdió una votación. La frase general de que se puede cancelar cuando se quiera sí se queda (la da la ley, Ley 1480), pero nunca unida a «no estar de acuerdo»;
+- un **complemento** se hace solo si lo piden al menos `minimo` personas, para cubrir su costo; si no se llega, no se hace y nadie paga nada;
+- una mejora **general** (cambia lo que ven todos) nunca le sube el precio a quien ya está suscrito: la paga el desarrollador, o solo la pagan quienes entren después (los de hoy conservan su precio), o se espera a tener suficientes suscriptores (`FORMAS_PAGO`). Su votación decide **qué se hace primero**, no quién paga;
+- los **fundadores** reciben todas las mejoras; el aumento, mínimo, solo se les cobra si lo aceptan;
+- se dice qué hace y qué NO hace cada mejora; nunca se promete que haga ganar.
+
+**Las votaciones** (`votaciones.js`, `useVotaciones.js`, `Votaciones.jsx`, `prueba-votaciones.mjs`, GEMELOS), dentro de Comunidad:
+- las abre y las cierra solo el administrador;
+- votan los planes de pago, fundadores incluidos; quien está en la prueba la ve y no vota;
+- cada uno vota una vez y puede cambiar mientras esté abierta;
+- se ven los totales, nunca quién votó; solo el administrador ve quién quiere un complemento;
+- al abrir una votación les llega un aviso al celular a quienes votan (`votaciones-avisos.mjs`, dentro de `mandar-avisos.mjs`). Se marca antes de mandar.
+
+**Opinar con regalo:**
+- la calificación vale en cualquier tipo de opinión;
+- quien está en la prueba y deja una opinión con calificación recibe **2 días más, una vez**, sea buena o mala (`bonosPorOpinion` en `comunidad.js`);
+- los da `scripts/bono-opinion.mjs` cada 15 minutos, solo en Swing. Escribe `venceEl` y la marca `bonoOpinion` en una sola escritura;
+- la web dice que hay opiniones de personas que recibieron ese regalo.
+
+⚠️ **Hay que publicar las reglas de Firestore** después de fusionar: votaciones, `publico/calificaciones`.
