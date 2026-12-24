@@ -1,0 +1,13 @@
+// La página web en Cloudflare (Workers con archivos estáticos).
+//
+// Cloudflare la construye sola desde `main` (Workers Builds) con:
+//   carpeta raíz: web · construir: npm run build · publicar: npx wrangler deploy
+// Solo sirve los archivos de `dist/`: no hay código que corra en el servidor.
+// Pasos con clics: notas/dominio-y-correo.md
+{
+  "name": "nestor-forex-web",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist"
+  }
+}

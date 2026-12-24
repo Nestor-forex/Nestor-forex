@@ -259,9 +259,11 @@ Búsqueda Avanzada → casilla «Denominación».
 
 ### El dominio
 
-**Namecheap**, `nestorforexdesk.com`: unos 12 USD el primer año y unos 16 USD
-cada año después. GoDaddy obliga a pagar 3 años de una vez (~170.000 COP) y
-después cobra ~85.000 COP al año: a la larga Namecheap sale más barato.
+~~Namecheap~~ → **Cloudflare Registrar** (cambiado el 2026-12-24): `.com` a
+11,17 USD al año, también al renovar (Namecheap sube a ~16). Y la página web
+va a vivir en Cloudflare, que exige que el dominio use sus servidores de
+nombres: comprarlo allí ahorra un paso. Pasos: `notas/dominio-y-correo.md`.
+Términos y Privacidad: `notas/terminos-y-privacidad-propuesta.md`.
 
 ### Registrar la marca en la SIC (tarifas 2026, Resolución 6167)
 
