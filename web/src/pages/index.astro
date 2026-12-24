@@ -370,10 +370,13 @@ const tl = t.precios.plazas
   <section id="precios" class="bg-white">
     <div class={seccion}>
       <h2 class={h2}>{t.precios.titulo}</h2>
-      <p class="mt-4 text-lg text-slate-600">{t.precios.intro}</p>
-      <!-- El contador: el navegador lo lee del sistema. Si no responde, se queda oculto: nunca un número inventado. -->
+      <p data-fundador class="mt-4 text-lg text-slate-600">{t.precios.intro}</p>
+      <p data-normal hidden class="mt-4 text-lg text-slate-600">{t.precios.introLleno}</p>
+      <!-- El contador: el navegador lo lee del sistema. Si no responde, se queda oculto: nunca un número inventado.
+           Con las plazas llenas, la página pasa SOLA a los precios normales (data-fundador / data-normal). -->
       <div data-plazas hidden class="mt-5 inline-flex flex-col gap-2 rounded-2xl bg-marino px-5 py-4 text-white">
         <p data-plazas-texto class="font-semibold"></p>
+        <p data-plazas-lleno hidden class="text-sm text-white">{tl.llenoTexto}</p>
         <div class="h-2 w-64 max-w-full overflow-hidden rounded-full bg-white/15"><div data-plazas-barra class="h-full rounded-full bg-swing" style="width:0%"></div></div>
         <p class="text-xs text-slate-300">{tl.nota}</p>
       </div>
@@ -383,9 +386,15 @@ const tl = t.precios.plazas
             {rec && <span class="absolute -top-3 left-6 rounded-full bg-swing px-3 py-0.5 text-xs font-bold text-marino">{t.precios.recomendado}</span>}
             <h3 class="text-lg font-bold text-marino">{pl.nombre}</h3>
             <p class="text-sm text-slate-500">{pl.detalle}</p>
-            <p class="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t.precios.fundador}</p>
-            <p class="text-4xl font-extrabold text-marino">{pl.precio.fundador} <span class="text-base font-medium text-slate-500">{t.precios.moneda}</span></p>
-            <p class="mt-1 text-sm text-slate-500">{t.precios.normal}: <s>{pl.precio.normal}</s> {t.precios.moneda}</p>
+            <div data-fundador>
+              <p class="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t.precios.fundador}</p>
+              <p class="text-4xl font-extrabold text-marino">{pl.precio.fundador} <span class="text-base font-medium text-slate-500">{t.precios.moneda}</span></p>
+              <p class="mt-1 text-sm text-slate-500">{t.precios.normal}: <s>{pl.precio.normal}</s> {t.precios.moneda}</p>
+            </div>
+            <div data-normal hidden>
+              <p class="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t.precios.normal}</p>
+              <p class="text-4xl font-extrabold text-marino">{pl.precio.normal} <span class="text-base font-medium text-slate-500">{t.precios.moneda}</span></p>
+            </div>
             <p class="mt-4 text-sm">{pl.extra}</p>
             <p class="mt-2 text-sm text-slate-600">{pl.preguntas}</p>
             <div class="mt-auto pt-6">
@@ -407,7 +416,8 @@ const tl = t.precios.plazas
         </article>
       </div>
       <div class="mt-8 space-y-2 text-sm text-slate-600 max-w-3xl">
-        <p>{t.precios.garantiaFundador}</p>
+        <p data-fundador>{t.precios.garantiaFundador}</p>
+        <p data-normal hidden>{t.precios.garantiaFundadorLleno}</p>
         <p>{t.precios.permanencia}</p>
         <p>{t.precios.reembolso}</p>
         <p class="text-riesgo-texto">{t.riesgo.linea}</p>
@@ -443,20 +453,31 @@ const tl = t.precios.plazas
   </section>
 </Base>
 
-<script is:inline define:vars={{ url: URL_FUNDADORES, max: FUNDADORES_MAX, plantilla: tl.quedan(999999, 888888), agotadas: tl.agotadas }}>
-  // Las plazas de fundador, tal cual las cuenta el sistema. Ante cualquier
-  // duda (no responde, falta el número, un valor raro) NO se enseña nada.
+<script is:inline define:vars={{ url: URL_FUNDADORES, max: FUNDADORES_MAX, plantilla: tl.van(777777, 888888, 999999), plantilla1: tl.van(777777, 888888, 1), lleno: tl.lleno(FUNDADORES_MAX) }}>
+  // Las plazas de fundador, tal cual las cuenta el sistema (`publico/fundadores`,
+  // lo escribe el robot cada 15 min con la misma cuenta que la pestaña Miembros).
+  // Ante cualquier duda (no responde, falta el número, un valor raro) NO se
+  // enseña el contador y los precios se quedan como vienen en la página.
+  // Con las plazas LLENAS la página cambia sola: precio normal en las tarjetas,
+  // otra frase arriba y el aviso de que se alcanzó el número promocional.
   fetch(url, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       const tomadas = Number(d?.fields?.tomadas?.integerValue)
-      if (!Number.isInteger(tomadas) || tomadas < 0 || tomadas > max) return
-      const quedan = max - tomadas
+      if (!Number.isInteger(tomadas) || tomadas < 0) return
       const caja = document.querySelector('[data-plazas]')
-      caja.querySelector('[data-plazas-texto]').textContent = quedan > 0
-        ? plantilla.replace('999999', String(quedan)).replace('888888', String(max))
-        : agotadas
-      caja.querySelector('[data-plazas-barra]').style.width = `${Math.round((tomadas / max) * 100)}%`
+      const llenas = tomadas >= max
+      if (llenas) {
+        caja.querySelector('[data-plazas-texto]').textContent = lleno
+        caja.querySelector('[data-plazas-lleno]').hidden = false
+        document.querySelectorAll('#precios [data-fundador]').forEach((e) => (e.hidden = true))
+        document.querySelectorAll('#precios [data-normal]').forEach((e) => (e.hidden = false))
+      } else {
+        const quedan = max - tomadas
+        caja.querySelector('[data-plazas-texto]').textContent = (quedan === 1 ? plantilla1 : plantilla)
+          .replace('777777', String(tomadas)).replace('888888', String(max)).replace('999999', String(quedan))
+      }
+      caja.querySelector('[data-plazas-barra]').style.width = `${Math.min(100, Math.round((tomadas / max) * 100))}%`
       caja.hidden = false
     })
     .catch(() => {})
