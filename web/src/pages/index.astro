@@ -14,7 +14,7 @@ import Base from '../layouts/Base.astro'
 import Captura from '../components/Captura.astro'
 import OpinarWeb from '../components/OpinarWeb.astro'
 import { t } from '../i18n/es'
-import { URL_PRUEBA, URL_SWING, URL_INTRADIA, MODULOS_LISTA, URL_FUNDADORES, URL_OPINIONES, FUNDADORES_MAX, TRADINGVIEW } from '../datos'
+import { URL_PRUEBA, URL_SWING, URL_INTRADIA, MODULOS_LISTA, URL_FUNDADORES, URL_OPINIONES, URL_CALIFICACIONES, FUNDADORES_MAX, TRADINGVIEW } from '../datos'
 
 const boton = 'inline-block rounded-xl bg-swing px-6 py-3 font-semibold text-marino shadow-lg shadow-swing/20 hover:brightness-110'
 const botonClaro = 'inline-block rounded-xl border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10'
@@ -333,7 +333,7 @@ const tl = t.precios.plazas
   <section id="opiniones" class={seccion}>
     <h2 class={h2}>{t.voz.titulo}</h2>
     <p class="mt-4 max-w-3xl text-lg text-slate-600">{t.voz.intro}</p>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {t.voz.reglas.map(([titulo, txt]) => (
         <div class="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
           <p class="font-semibold text-marino">{titulo}</p>
@@ -341,9 +341,23 @@ const tl = t.precios.plazas
         </div>
       ))}
     </div>
+    <div class="mt-10 max-w-3xl rounded-2xl bg-claro p-6 ring-1 ring-slate-200">
+      <h3 class="font-titulo text-xl font-bold text-marino">{t.voz.votar.titulo}</h3>
+      <ol class="mt-4 space-y-2">
+        {t.voz.votar.pasos.map((x, i) => (
+          <li class="flex gap-3"><span class="font-titulo font-extrabold text-swing w-5 shrink-0">{i + 1}</span><span class="text-slate-700">{x}</span></li>
+        ))}
+      </ol>
+      <p class="mt-4 text-sm text-slate-600">{t.voz.votar.nota}</p>
+    </div>
     <p class="mt-6 max-w-3xl text-sm text-slate-600">{t.voz.publicacion}</p>
 
     <h3 class="mt-14 font-titulo text-2xl font-bold text-marino">{t.opiniones.titulo}</h3>
+    <!-- El promedio: de TODAS las calificaciones (lo publica el robot). Sin datos, oculto: nunca un número inventado. -->
+    <div data-promedio hidden class="mt-4 inline-flex flex-col gap-1 rounded-2xl bg-marino px-5 py-4 text-white">
+      <p class="flex items-center gap-3"><span data-promedio-estrellas class="text-2xl text-swing" aria-hidden="true"></span><span data-promedio-texto class="font-semibold"></span></p>
+      <p class="text-xs text-slate-300">{t.opiniones.promedioNota}</p>
+    </div>
     <p class="mt-2 text-sm text-slate-500">{t.opiniones.aviso}</p>
     <!-- Las opiniones publicadas: el navegador las lee del sistema. Sin respuesta, se dice que no hay. -->
     <div data-opiniones class="mt-6 grid gap-4 md:grid-cols-2"></div>
@@ -488,5 +502,25 @@ const tl = t.precios.plazas
       art.appendChild(fi)
       caja.appendChild(art)
     }
+  })()
+</script>
+
+<!-- El promedio de estrellas (`publico/calificaciones`): de todas las calificaciones, sin nombres. -->
+<script is:inline define:vars={{ url: URL_CALIFICACIONES, plantilla: t.opiniones.promedio('MEDIA', 999999) }}>
+  ;(async () => {
+    try {
+      const r = await fetch(url)
+      if (!r.ok) return
+      const f = (await r.json()).fields || {}
+      const n = Number(f.n?.integerValue ?? 0)
+      const media = f.media?.doubleValue ?? (f.media?.integerValue != null ? Number(f.media.integerValue) : null)
+      if (!n || media == null) return
+      const caja = document.querySelector('[data-promedio]')
+      const llenas = Math.round(media)
+      caja.querySelector('[data-promedio-estrellas]').textContent = '★'.repeat(llenas) + '☆'.repeat(5 - llenas)
+      const txt = plantilla.replace('MEDIA', String(media).replace('.', ',')).replace('999999', String(n))
+      caja.querySelector('[data-promedio-texto]').textContent = n === 1 ? txt.replace('calificaciones', 'calificación') : txt
+      caja.hidden = false
+    } catch {}
   })()
 </script>

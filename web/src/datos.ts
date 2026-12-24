@@ -89,3 +89,6 @@ export const URL_FUNDADORES = 'https://firestore.googleapis.com/v1/projects/nest
 
 // Las opiniones que el desarrollador publicó (sin correo ni uid). Las lee cualquiera, sin sesión.
 export const URL_OPINIONES = 'https://firestore.googleapis.com/v1/projects/nestor-forex/databases/(default)/documents/opinionesPublicas'
+
+// El promedio de TODAS las calificaciones (lo publica el robot cada 15 minutos). Solo números.
+export const URL_CALIFICACIONES = 'https://firestore.googleapis.com/v1/projects/nestor-forex/databases/(default)/documents/publico/calificaciones'

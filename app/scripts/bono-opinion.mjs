@@ -1,5 +1,6 @@
 // Los días de regalo por opinar (2026-12-24): quien está en la prueba gratis y
-// deja una opinión con calificación recibe 2 días más, una sola vez.
+// deja una opinión con calificación recibe 2 días más, una sola vez. Y de paso
+// publica el promedio de estrellas para la página web.
 //
 // Corre cada 15 minutos dentro de «Mandar los avisos de los usuarios»
 // (`avisos.yml`). Solo en la app de Swing: las dos apps comparten las fichas de
@@ -16,7 +17,7 @@
 // el regalo.
 
 import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
-import { bonosPorOpinion, DIAS_BONO_OPINION } from '../src/lib/comunidad.js'
+import { bonosPorOpinion, DIAS_BONO_OPINION, resumenCalificaciones } from '../src/lib/comunidad.js'
 import { hoyUTC } from '../src/lib/vencimientos.js'
 
 const APLICAR = process.argv.includes('--aplicar')
@@ -46,8 +47,21 @@ for (const { ficha, venceEl } of bonos) {
     fallos++
   }
 }
+// ── El promedio de estrellas para la página web (2026-12-24) ─────────────────
+// De TODAS las calificaciones, no solo de las publicadas (ver
+// `resumenCalificaciones`). Solo números.
+const cal = resumenCalificaciones(opiniones)
+console.log(`\n  calificaciones: ${cal.n} · media ${cal.media ?? '—'}`)
+if (APLICAR) {
+  try {
+    await bd.actualizar(`projects/${cuenta.project_id}/databases/(default)/documents/publico/calificaciones`, { n: cal.n, media: cal.media, por: cal.por, el: new Date() })
+  } catch (e) {
+    console.log(`  ⚠️ no se pudo publicar el promedio: ${e?.message || e}`)
+    fallos++
+  }
+}
 if (fallos) {
-  console.log(`\n✗ ${fallos} regalos sin dar.\n`)
+  console.log(`\n✗ ${fallos} escrituras fallaron.\n`)
   process.exit(1)
 }
 console.log('\n✓ Listo.\n')

@@ -154,10 +154,21 @@ export const t = {
     intro:
       'Puedes dejar peticiones, sugerencias, opiniones y calificaciones desde la pestaña Comunidad de cada app o desde esta página, entrando con Google. El desarrollador las lee todas.',
     reglas: [
-      ['Si no cuesta dinero', 'El desarrollador estudia la petición y, si es posible y encaja con las apps, la aplica.'],
-      ['Si cuesta dinero', 'Si una mejora necesita un servicio de pago, se informa a todos los suscriptores de cuánto cuesta y cuánto subiría la mensualidad. Se aplica solo si la mayoría de los suscriptores que votan está de acuerdo, y quien no quiera pagar más puede cancelar antes de que suba, sin penalidad.'],
+      ['Si no cuesta dinero', 'Toda mejora o actualización que no genere gastos llega a todos los suscriptores, sin pagar nada más.'],
+      ['Si cuesta y se puede dar a cada uno', 'Se ofrece como complemento opcional: lo tiene y lo paga solo quien lo quiere. Quien no lo quiere sigue igual y no paga más.'],
+      ['Si cuesta y cambia lo que ven todos', 'Se aplica solo si la mayoría de los suscriptores que votan está de acuerdo, y quien no quiera pagar más puede cancelar antes de que suba, sin penalidad.'],
+      ['Si eres fundador', 'Recibes todas las mejoras y actualizaciones. Si una cuesta dinero, el aumento es mínimo y solo se te cobra si lo aceptas.'],
       ['Si estás en la prueba gratis', 'Deja tu opinión con una calificación y recibes 2 días más de prueba gratis, una sola vez. Cuenta igual si la opinión es buena o mala.'],
     ] as [string, string][],
+    votar: {
+      titulo: 'Cómo se vota',
+      pasos: [
+        'Cuando una mejora cuesta dinero, a todos los suscriptores les llega un aviso al celular.',
+        'En la pestaña Comunidad de la app ves qué hace la mejora, qué NO hace y cuánto costaría al mes.',
+        'Tocas «La quiero» o «No la quiero». Puedes cambiar tu voto mientras esté abierta, y todos ven cuántos votaron cada cosa, nunca quién.',
+      ],
+      nota: 'Votan los suscriptores con un plan de pago, fundadores incluidos. Al explicar una mejora se dice qué hace y qué no; nunca se promete que haga ganar más.',
+    },
     publicacion:
       'Las opiniones cuyos autores lo autorizan aparecen en esta página después de que el desarrollador las revisa, con la firma que cada uno eligió y nunca su correo.',
   },
@@ -165,6 +176,8 @@ export const t = {
   opiniones: {
     titulo: 'Lo que dicen quienes las usan',
     aviso: 'Algunas son de personas en la prueba gratis, que recibieron 2 días más por opinar, fuera buena o mala la opinión.',
+    promedio: (media: string, n: number) => `${media} de 5 · ${n} ${n === 1 ? 'calificación' : 'calificaciones'}`,
+    promedioNota: 'El promedio sale de TODAS las calificaciones que han dejado, no solo de las que se publican aquí.',
     vacio: 'Todavía no hay opiniones publicadas.',
     tipos: { sugerencia: 'Sugerencia', recomendacion: 'Recomendación', felicitacion: 'Felicitación', resena: 'Reseña' } as Record<string, string>,
     apps: { swing: 'Swing', intradia: 'Intradía' } as Record<string, string>,
@@ -494,7 +507,7 @@ export const t = {
       { p: '¿Necesito experiencia?', r: 'No. «Paso a paso» y las lecciones gratis están pensadas para empezar.' },
       { p: '¿Y si no entiendo algo?', r: 'Pregúntale al Asistente Nestor, dentro de las apps: te lo explica en palabras sencillas, sea de la app o de esta página. En cada noticia, tasa y dato del COT tienes además «¿Qué significa?». Si es un problema de la app, escríbele al desarrollador desde Soporte.' },
       { p: '¿El precio es en tiempo real?', r: 'El precio y el spread llegan al segundo mientras el puente del desarrollador está encendido: lunes a jueves de 5:00 a. m. a 7:00 p. m. y viernes hasta las 4:00 p. m. (hora de Colombia). Fuera de ese horario ves el precio de Twelve Data, con la hora de cada dato. El análisis sale siempre de las velas.' },
-      { p: '¿Puedo pedir mejoras?', r: 'Sí, desde la pestaña Comunidad o desde esta página. Si una mejora cuesta dinero, se informa del costo y de cuánto subiría la mensualidad, y solo se aplica si la mayoría de los suscriptores que votan está de acuerdo.' },
+      { p: '¿Puedo pedir mejoras?', r: 'Sí, desde la pestaña Comunidad o desde esta página. Lo que no cuesta dinero llega a todos sin pagar más. Si cuesta, se vota en la app: un complemento lo tiene y lo paga solo quien lo quiere, y una mejora para todos se aplica si la mayoría de quienes votan está de acuerdo. Los fundadores reciben todo, y el aumento mínimo solo se les cobra si lo aceptan.' },
       { p: '¿En qué se diferencia de una plataforma de gráficos gratuita?', r: 'Ésas tienen todas las herramientas y ninguna guía; aquí está todo calculado, en orden y con tu riesgo. Si ya dominas una y tienes tiempo, quizá no nos necesites. Para gráficos y pruebas históricas avanzadas, ellas son mejores.' },
       { p: '¿Funciona con mi bróker?', r: 'La información no depende del bróker. El diario importa informes de MetaTrader 4 y 5. El spread que ves es de una cuenta real del desarrollador: si tu bróker es otro, el tuyo será distinto, y la app lo dice.' },
       {

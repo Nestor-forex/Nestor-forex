@@ -20,6 +20,7 @@ import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
 import { armarNotificacion, datosPorPar, mandarATodos } from './lib/avisos-usuario.mjs'
 import { mandarInteligentes } from './lib/avisos-inteligentes.mjs'
 import { avisosDeSoporte, mandarSoporte } from './lib/soporte-avisos.mjs'
+import { avisosDeVotaciones, mandarVotaciones } from './lib/votaciones-avisos.mjs'
 import { adminDeEnv } from './lib/vencimientos.mjs'
 import { readFileSync } from 'node:fs'
 import { EDAD_MAXIMA_PRECIO_MIN } from '../src/lib/alertas.js'
@@ -272,8 +273,40 @@ try {
 }
 console.log(`  Soporte: ${soporte.candidatos} aviso(s) · enviados ${soporte.enviados}${soporte.sinAparato ? ` · sin aparato ${soporte.sinAparato}` : ''}${soporte.noSeMarco ? ` · sin marcar ${soporte.noSeMarco}` : ''}`)
 
+// ─────────────────────────────────────────────────────────────────────────
+// VOTACIONES (2026-12-24) — el administrador abrió una votación nueva
+// ─────────────────────────────────────────────────────────────────────────
+let votos = { votaciones: 0, enviados: 0, noSeMarco: 0, sinTiempo: 0, muertas: [] }
+try {
+  votos = await mandarVotaciones({
+    avisos: avisosDeVotaciones({ votaciones: await bd.listar('votaciones'), fichas }),
+    subsPorUid,
+    aplicar: APLICAR,
+    seAcabaEn: Date.now() + MS_PRESUPUESTO,
+    marcar: (ruta, campos) => bd.actualizar(ruta, campos),
+    t: (idioma) => crearT(idioma),
+    async enviar(sub, mensaje) {
+      try {
+        await webpush.sendNotification(
+          { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+          JSON.stringify(mensaje),
+          { timeout: MS_POR_AVISO }
+        )
+        return 'ok'
+      } catch (e) {
+        if (MUERTA.has(e?.statusCode)) return 'muerta'
+        console.log(`  aviso de votación no entregado (código ${e?.statusCode ?? '?'})`)
+        return 'fallo'
+      }
+    },
+  })
+} catch (e) {
+  console.log(`  ⚠️ votaciones: ${e?.message || e}`)
+}
+console.log(`  Votaciones: ${votos.votaciones} por avisar · enviados ${votos.enviados}${votos.noSeMarco ? ` · sin marcar ${votos.noSeMarco}` : ''}`)
+
 let limpiadas = 0
-const todasMuertas = [...new Set([...resumen.muertas, ...intel.muertas, ...soporte.muertas])]
+const todasMuertas = [...new Set([...resumen.muertas, ...intel.muertas, ...soporte.muertas, ...votos.muertas])]
 if (APLICAR) for (const ruta of todasMuertas) if (await bd.borrar(ruta)) limpiadas++
 
 console.log('')
