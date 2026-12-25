@@ -102,7 +102,8 @@ console.log('\n7 · Las opiniones de la IA, con el mismo bucle (2026-12-06)')
       pedidas.push(col)
       const uid = col.split('/')[1]
       if (!col.endsWith('/opinionesIA')) return []
-      const mias = { a: [{ ...base, metodo: 'simetrica', tarea: 'libre', version: 'v3', app: 'swing', vela: '2026-11-10', creado: '2026-11-10T15:00:00Z' }], r: [{ ...base, metodo: 'simetrica', tarea: 'escenarios', version: 'v3', app: 'swing', vela: '2026-11-10', creado: '2026-11-10T15:00:00Z', estado: 'perdida', r: -1 }] }
+      // La vara 1:1 de verdad: Stop-loss y Take-profit a la misma distancia.
+      const mias = { a: [{ ...base, sl: 1.09, metodo: 'simetrica', tarea: 'libre', version: 'v3', app: 'swing', vela: '2026-11-10', creado: '2026-11-10T15:00:00Z' }], r: [{ ...base, sl: 1.09, metodo: 'simetrica', tarea: 'escenarios', version: 'v3', app: 'swing', vela: '2026-11-10', creado: '2026-11-10T15:00:00Z', estado: 'perdida', r: -1 }] }
       return (mias[uid] || []).map((o, i) => ({ ruta: `x/users/${uid}/opinionesIA/${i}`, id: String(i), ...o }))
     },
     async actualizar(ruta, campos) {

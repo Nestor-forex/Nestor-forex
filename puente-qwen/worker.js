@@ -498,7 +498,7 @@ export function leerToken(token, ahoraMs = Date.now()) {
   if (!(typeof p.exp === 'number' && p.exp * 1000 > ahoraMs)) return null
   const uid = p.user_id || p.sub
   if (typeof uid !== 'string' || !/^[A-Za-z0-9]{10,128}$/.test(uid)) return null
-  return { uid, email: typeof p.email === 'string' ? p.email.toLowerCase() : null }
+  return { uid, email: typeof p.email === 'string' ? p.email.toLowerCase() : null, verificado: p.email_verified === true }
 }
 
 /** La ficha de la persona, leída CON SU token. `null` si Firestore no la da. */
@@ -619,7 +619,10 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
 
   const ficha = await fichaDe(quien.uid, token, fetchFn)
   if (!ficha) return responder({ ok: false, codigo: 'sinSesion' }, 401, origen)
-  const esAdmin = quien.email === CORREO_ADMIN
+  // ⚠️ Con el correo CONFIRMADO (revisión de seguridad, 2026-12-25), igual que
+  // `esAdmin()` de las reglas de Firestore desde el 2026-12-18: el correo solo
+  // no basta para ser el administrador sin límite.
+  const esAdmin = quien.email === CORREO_ADMIN && quien.verificado
   if (ficha.estado !== 'aprobado' && !esAdmin) return responder({ ok: false, codigo: 'noAprobado' }, 403, origen)
   // El plan (2026-12-15). Un plan que no se reconoce no da preguntas: solo lo
   // escribe el administrador, así que es un error de escritura.
@@ -669,7 +672,7 @@ export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() 
   const usadas = Number(await env.CUENTAS.get(claveUsuario)) || 0
   const total = Number(await env.CUENTAS.get(claveTotal)) || 0
   const conInternet = internet ? Number(await env.CUENTAS.get(claveInternet)) || 0 : 0
-  const limite = limiteDe(quien.email, ficha.plan)
+  const limite = limiteDe(esAdmin ? quien.email : null, ficha.plan)
   // ⚠️ Infinity no existe en JSON: al teléfono le llega `null`, que la app lee
   // como «sin límite».
   const limiteJson = Number.isFinite(limite) ? limite : null

@@ -30,8 +30,8 @@ function kv() {
 }
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url')
 const AHORA = Date.parse('2026-11-14T15:00:00Z')
-function token({ uid = 'abcdefghij12345', email = 'socio@example.com', aud = 'nestor-forex', exp = AHORA / 1000 + 3600 } = {}) {
-  return `${b64({ alg: 'RS256' })}.${b64({ aud, iss: `https://securetoken.google.com/${aud}`, exp, user_id: uid, email })}.firma`
+function token({ uid = 'abcdefghij12345', email = 'socio@example.com', aud = 'nestor-forex', exp = AHORA / 1000 + 3600, verificado = false } = {}) {
+  return `${b64({ alg: 'RS256' })}.${b64({ aud, iss: `https://securetoken.google.com/${aud}`, exp, user_id: uid, email, email_verified: verificado })}.firma`
 }
 function sse(contenido, uso = { prompt_tokens: 100, completion_tokens: 20 }) {
   const trozos = [contenido.slice(0, 5), contenido.slice(5)]
@@ -175,12 +175,22 @@ ok(malQwen.status === 502, 'si Qwen falla: 502')
 ok([...e3.CUENTAS.m.entries()].filter(([k]) => k.startsWith('u:')).every(([, v]) => v === '0'), 'y la consulta se DEVUELVE al contador (no se cobra lo que no llegó)')
 
 const eAdmin = env()
-const pAdmin = (n) => pedido({ tarea: 'libre', datos: { pregunta: `pregunta ${n}` } }, { tok: token({ email: puente.CORREO_ADMIN }) })
+const pAdmin = (n) => pedido({ tarea: 'libre', datos: { pregunta: `pregunta ${n}` } }, { tok: token({ email: puente.CORREO_ADMIN, verificado: true }) })
 let ultimaAdmin
 for (let i = 0; i < 60; i++) ultimaAdmin = await at(pAdmin(i), eAdmin)
 ok(ultimaAdmin.status === 200 && eAdmin.CUENTAS.m.get(`u:abcdefghij12345:2026-11-14`) === '60', 'el administrador NO tiene límite (60 consultas en un día, y sigue)')
 ok((await ultimaAdmin.json()).limite === null, 'y al teléfono le llega `limite: null` (Infinity no existe en JSON)')
 ok(puente.limiteDe(puente.CORREO_ADMIN) === Infinity && puente.limiteDe('socio@example.com', 'swing') === 5, 'el límite es solo para los suscriptores')
+// Revisión de seguridad (2026-12-25): el correo del administrador SIN
+// confirmar no da el «sin límite», igual que en las reglas de Firestore.
+ok(puente.leerToken(token({ email: puente.CORREO_ADMIN }), AHORA).verificado === false
+  && puente.leerToken(token({ email: puente.CORREO_ADMIN, verificado: true }), AHORA).verificado === true, 'el token dice si el correo está confirmado')
+{
+  const eSin = env()
+  let r
+  for (let i = 0; i < 9; i++) r = await puente.atender(pedido({ tarea: 'libre', datos: { pregunta: `p ${i}` } }, { tok: token({ email: puente.CORREO_ADMIN }) }), eSin, { fetchFn: falsoFetch(), ahoraMs: AHORA })
+  ok(r.status === 429, 'con el correo del administrador SIN confirmar se aplica el límite normal (la novena no pasa)')
+}
 
 // ── 5a · Los planes (2026-12-15) ─────────────────────────────────────────
 console.log('\n5a · Los planes')
