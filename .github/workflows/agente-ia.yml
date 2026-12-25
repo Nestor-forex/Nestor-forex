@@ -68,6 +68,7 @@ jobs:
         env:
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
         # ⚠️ GUARDA SIEMPRE salvo que alguien marque «solo mirar» a mano: el
         # valor por defecto tiene que ser el de producción.
         run: |

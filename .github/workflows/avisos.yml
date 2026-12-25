@@ -90,6 +90,7 @@ jobs:
           # Firestore a propósito: es la única forma de leer los avisos de todo
           # el mundo.
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
           # Y las mismas claves VAPID con las que el vigía cifra sus avisos. La
           # pública va en el código (la necesita el navegador); la privada es
           # secreta y es la que firma el envío.
@@ -116,6 +117,7 @@ jobs:
         working-directory: app
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
         run: |
           if [ "${{ inputs.solo_mirar }}" = "true" ]; then
             node scripts/resolver-practica.mjs
@@ -132,6 +134,7 @@ jobs:
         working-directory: app
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
         run: |
           if [ "${{ inputs.solo_mirar }}" = "true" ]; then
             node scripts/bono-opinion.mjs
@@ -148,6 +151,7 @@ jobs:
         working-directory: app
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
         run: |
           if [ "${{ inputs.solo_mirar }}" = "true" ]; then
             node scripts/seguir-reglas.mjs

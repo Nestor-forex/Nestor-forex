@@ -1,8 +1,10 @@
 """
 PUENTE DE NESTOR FOREX: de MetaTrader 5 a las apps.
 
-Lee los precios de MT5 en el computador de Nestor y los PUBLICA en la rama
-`datos` de GitHub, de donde las apps los leen.
+Lee los precios de MT5 en el computador de Nestor y los PUBLICA en el
+repositorio PRIVADO de los datos (nestor-forex-datos, rama `swing`), de donde
+las apps los leen. Hasta el 2026-12-25 era la rama `datos` del repositorio
+publico: ahi cualquiera podia leerlos sin suscribirse.
 
     python bridge_mt5.py
 
@@ -79,8 +81,11 @@ import MetaTrader5 as mt5
 # LO QUE SE PUEDE CAMBIAR SIN SABER PROGRAMAR
 # ─────────────────────────────────────────────────────────────────────────
 
-REPO = "Nestor-forex/Nestor-forex"
-RAMA = "datos"
+# Desde el 2026-12-25 (opcion B, parte 3) el repositorio PRIVADO de los datos.
+# La llave de token.txt tiene que tener acceso a ESTE repositorio (Contents:
+# lectura y escritura): ver el README, paso 0.
+REPO = "Nestor-forex/nestor-forex-datos"
+RAMA = "swing"
 
 # Cada cuantos minutos se publica el PRECIO (estado/mt5.json).
 #
@@ -336,7 +341,7 @@ def leer_mt5():
 
 def publicar(token, ruta, contenido, mensaje):
     """
-    Escribe un archivo en la rama `datos` usando la API de GitHub.
+    Escribe un archivo en la rama de los datos usando la API de GitHub.
 
     Se usa la API y no `git` porque asi no hace falta tener el repositorio
     clonado en el computador de Nestor ni configurar nada de git en Windows.
@@ -368,7 +373,7 @@ def publicar(token, ruta, contenido, mensaje):
 
 
 def leer_publicado(token, ruta):
-    """Lee un archivo de la rama `datos`, o devuelve '' si no existe."""
+    """Lee un archivo de la rama de los datos, o devuelve '' si no existe."""
     url = f"{API}/repos/{REPO}/contents/{ruta}"
     cabeceras = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.raw"}
     r = requests.get(url, headers=cabeceras, params={"ref": RAMA}, timeout=30)

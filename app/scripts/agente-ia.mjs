@@ -25,12 +25,13 @@ import { DIRECCIONES, MODELOS, MODELO_ELEGIDO, preguntarQwen } from '../../puent
 import { leerJson } from '../src/lib/qwenValidar.js'
 import { APPS_AGENTE, fichaOperacionAgente, idDiaAgente, idOperacionAgente, tablaParaAgente, validarDecision } from '../src/lib/agenteIA.js'
 import { mensajesAgente, VERSION_AGENTE } from './lib/agente-ia-instrucciones.mjs'
+import { pedirDatoPrivado } from './lib/datos-privados.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
-const RAW = 'https://raw.githubusercontent.com/Nestor-forex'
+// [app, ruta] dentro del repositorio privado de los datos (`datos-privados.mjs`).
 const FUENTES = {
-  swing: `${RAW}/Nestor-forex/datos/estado/barrido.json`,
-  intradia: `${RAW}/Nestor-forex-intradia/datos/estado/barrido.json`,
+  swing: ['swing', 'estado/barrido.json'],
+  intradia: ['intradia', 'estado/barrido.json'],
 }
 // Cuántas horas puede tener el barrido para decidir con él. Son los mismos que
 // usa la pantalla para pintar «foto vieja» (`HORAS_VIEJO` de cada
@@ -40,9 +41,9 @@ export const HORAS_MAX = Object.freeze({ swing: 26, intradia: 2 })
 
 const MODELO = MODELOS[MODELO_ELEGIDO]
 
-async function bajar(url, queEs) {
+async function bajar(fuente, queEs) {
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(15_000), cache: 'no-cache' })
+    const r = await pedirDatoPrivado(...fuente)
     if (!r.ok) {
       console.log(`  ⚠️ ${queEs}: HTTP ${r.status}`)
       return null
