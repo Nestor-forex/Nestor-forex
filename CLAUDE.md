@@ -19458,3 +19458,24 @@ que está bien, lo que decide él y el plan de la opción B).
 Néstor pidió también la **opción B** (los datos solo con sesión). Está escrita
 como plan en el informe y **no se empieza sin su confirmación**: son varios días
 de trabajo, y el historial es irrecuperable.
+
+## La opción B, parte 1: el espejo en Storage (2026-12-25). En las dos apps
+
+`scripts/espejar-datos.mjs` y `lib/espejo-datos.mjs` (GEMELOS) copian
+`estado/*.json` e `historial/*.jsonl` de la rama `datos` a
+`datos/{app}/` de Storage. Lo hace el workflow `espejo-datos.yml`, que GitHub
+dispara al terminar cada programa que escribe en la rama (`workflow_run`, sin
+crones). En Swing lo dispara también «Mandar los avisos», que cubre el
+`mt5.json` que sube el puente desde el PC de Néstor. Solo se sube lo que cambió
+(md5). Los archivos van **sin ficha de descarga** y sin caché.
+
+- Regla de Storage `datos/{app}/{ruta=**}`: solo `get`, para un miembro
+  aprobado (la prueba gratis incluida) o el administrador con el correo
+  confirmado.
+- `prueba-espejo-datos.mjs` falla si un programa que escribe en la rama no está
+  en la lista del espejo. Los que quedan fuera llevan su motivo: el reporte
+  (la app no lo lee) y el respaldo (escribe en `respaldos`).
+- ⚠️ El CORS del almacén se pone una vez con el botón (casilla «cors»). Sin él,
+  el navegador no puede bajar los datos.
+- Partes 2 y 3 (las apps leen de Storage, y se deja la rama pública): ver
+  `notas/revision-seguridad-2026-12-25.md` §5.
