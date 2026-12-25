@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pedirDato } from './datosApp.js'
 import { derivarVista } from './marketCalc'
 import { useT } from './i18n'
 
@@ -16,8 +17,8 @@ import { useT } from './i18n'
 // cambian una vez al día) y aguanta los miembros que hagan falta.
 //
 // El archivo lo escribe app/scripts/vigia.mjs en la rama `datos`.
-const URL_BARRIDO =
-  'https://raw.githubusercontent.com/Nestor-forex/Nestor-forex/datos/estado/barrido.json'
+// Desde el 2026-12-25 se lee de Firebase Storage con la sesión del miembro
+// (`datosApp.js`), no del repositorio público: una copia de la rama `datos`.
 
 const CACHE_KEY = 'nf_market_cache_v2'
 const LIMITE_MS = 15_000
@@ -69,10 +70,7 @@ function leerCache() {
 // siga sirviendo de algo en el avión o sin señal.
 async function obtenerBarrido() {
   try {
-    const r = await fetch(URL_BARRIDO, {
-      signal: AbortSignal.timeout(LIMITE_MS),
-      cache: 'no-cache',
-    })
+    const r = await pedirDato('swing', 'estado/barrido.json', { limiteMs: LIMITE_MS })
     if (!r.ok) throw new Error('HTTP ' + r.status)
     const barrido = await r.json()
     if (!barrido?.pares?.length) throw new Error('barrido vacío')

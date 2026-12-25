@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pedirDato } from './datosApp.js'
 
 import { clave } from './identidad.js'
 
@@ -11,8 +12,6 @@ import { clave } from './identidad.js'
 // algo; para una operación que abre y cierra dentro del mismo día no dice nada
 // que no esté ya en el precio. Si algún día se quiere en Intradía, que sea con
 // un motivo escrito y no por simetría.
-const URL_COT =
-  'https://raw.githubusercontent.com/Nestor-forex/Nestor-forex/datos/estado/cot.json'
 
 // Con el prefijo de ESTA app: quien tenga las dos instaladas no debe pisarse la
 // caché entre ellas. Ver `identidad.js`.
@@ -48,7 +47,7 @@ export function useCot() {
     const guardado = leerCache()
     if (guardado) setDatos(guardado)
 
-    fetch(URL_COT, { signal: AbortSignal.timeout(LIMITE_MS), cache: 'no-cache' })
+    pedirDato('swing', 'estado/cot.json', { limiteMs: LIMITE_MS })
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status)
         return r.json()
