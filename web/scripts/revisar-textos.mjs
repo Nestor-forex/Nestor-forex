@@ -9,7 +9,8 @@
 //   1. que ninguna página diga «señales» (ni «señal»);
 //   2. que no aparezcan el bróker del desarrollador ni empresas o modelos de IA;
 //   3. que no haya promesas de ganancias ni las palabras de la columna «Evitar»;
-//   4. que TODAS las páginas lleven la franja de riesgo, fija y sin botón de cerrar;
+//   4. que TODAS las páginas lleven la franja de riesgo, fija y sin botón de cerrar,
+//      y el enlace a la SIC en el pie (artículo 50 de la Ley 1480);
 //   5. que cada imagen sea una captura REVISADA a mano (la lista de abajo) y
 //      lleve su texto alternativo;
 //   6. que los números de Intradía escritos a mano en `src/datos.ts` sigan
@@ -69,6 +70,9 @@ for (const p of paginas) {
     const m = txt.match(re)
     if (m) mal(nombre, `aparece ${que}: «…${txt.slice(Math.max(0, m.index - 40), m.index + 40)}…»`)
   }
+
+  // El enlace a la SIC (artículo 50 de la Ley 1480), en el pie de TODAS las páginas.
+  if (!/<a[^>]*href="https:\/\/www\.sic\.gov\.co\/"[^>]*data-sic/.test(src)) mal(nombre, 'falta el enlace a la Superintendencia de Industria y Comercio (SIC) en el pie')
 
   // La franja: presente, con su texto, dentro del bloque fijo y sin cerrar.
   const franja = src.match(/<div[^>]*data-riesgo[^>]*>([\s\S]*?)<\/div>/)

@@ -559,6 +559,11 @@ export const t = {
     idioma: 'Idioma',
     idiomaPronto: 'Más idiomas, pronto',
     derechos: 'Nestor Forex',
+    // Artículo 50 de la Ley 1480 (parágrafo): un enlace visible a la autoridad
+    // de protección al consumidor de Colombia, en toda la página.
+    consumidor: 'Protección al consumidor',
+    sic: 'Superintendencia de Industria y Comercio (SIC)',
+    sicNota: 'Si tienes una queja que no resolvimos, puedes acudir a la autoridad de protección al consumidor de Colombia.',
   },
 
   legal: {
