@@ -2,8 +2,9 @@ rules_version = '2';
 
 // Reglas de Firebase Storage (2026-12-18, la caja fuerte A).
 //
-// Storage guarda SOLO los videos de PAGO del curso: los de las lecciones de
-// pago y los de las herramientas, en `curso/{app}/videos/`. Los de las
+// Storage guarda los videos de PAGO del curso (`curso/{app}/videos/` y
+// `cursoPrueba/{app}/videos/`) y, desde el 2026-12-25, la copia cerrada de los
+// datos de las apps (`datos/{app}/`, la opción B). Los de las
 // lecciones gratis siguen en la página pública de cada app.
 //
 // Los lee un miembro APROBADO o el administrador. Para saber si alguien está
@@ -26,6 +27,17 @@ service firebase.storage {
         && ((request.auth.token.email == 'nesdian2204@gmail.com' && request.auth.token.email_verified == true)
           || (firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.estado == 'aprobado'
             && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.get('plan', 'completa') in ['completa', 'swing', 'intradia']));
+    }
+
+    // LOS DATOS DE LAS APPS (la opción B, 2026-12-25): el barrido, el
+    // historial, el calendario, las tasas… La copia la deja el workflow
+    // «Espejo de los datos en Firebase» (cuenta de servicio). Los lee
+    // cualquier miembro aprobado, también el de la prueba gratis (sin datos no
+    // hay app que probar), y el administrador. Nadie escribe desde un teléfono.
+    match /datos/{app}/{ruta=**} {
+      allow get: if request.auth != null
+        && ((request.auth.token.email == 'nesdian2204@gmail.com' && request.auth.token.email_verified == true)
+          || firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.estado == 'aprobado');
     }
 
     // Los de las herramientas y los de las seis lecciones que se abren en la

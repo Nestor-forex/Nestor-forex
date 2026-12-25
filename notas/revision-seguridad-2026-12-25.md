@@ -92,3 +92,22 @@ poner el repositorio en privado, y entonces GitHub Pages pide un plan de pago.
 **Lo que se pierde.** Hoy cualquiera puede comprobar el historial de señales sin
 cuenta. Con la B solo lo ven los miembros. La web no enlaza a esos datos, así
 que no rompe nada de lo publicado.
+
+## 5. La opción B, en marcha (Néstor: «Fusiona y empieza la B», 2026-12-25)
+
+Se hace en tres partes, cada una con su PR:
+
+1. ✅ **El espejo** (este PR). Cada vez que termina un programa que escribe en
+   la rama `datos`, el workflow «Espejo de los datos en Firebase» copia a
+   `datos/{app}/` de Storage lo que cambió. Solo lo lee un miembro aprobado o
+   el administrador. La rama no se toca. Los datos NO llevan «ficha de
+   descarga»: la app los bajará con la sesión de la persona, así que las reglas
+   se comprueban en cada descarga.
+2. **Las apps leen de Storage** en vez de GitHub.
+3. **Se deja de escribir en la rama pública.** El historial se copia antes a un
+   repositorio privado y se compara con la copia de seguridad. Borrar la rama
+   pública es lo último, y solo con permiso de Néstor.
+
+Se eligió Storage y no Firestore porque el historial de señales crece sin
+parar (135 KB a los 4,5 meses): en Firestore habría que partirlo en trozos de
+menos de 1 MB.
