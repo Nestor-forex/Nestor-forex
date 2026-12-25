@@ -42,8 +42,8 @@ import { derivarVista } from '../src/lib/marketCalc.js'
 import { armarAnalisis, HERRAMIENTAS } from '../src/lib/analizador.js'
 import { explicacionEvento } from '../src/lib/explicacion.js'
 import { monedasDe } from '../src/lib/pairs.js'
+import { pedirDatoPrivado } from './lib/datos-privados.mjs'
 
-const RAIZ = 'https://raw.githubusercontent.com/Nestor-forex/Nestor-forex/datos/estado'
 // Por debajo del tope de la llave de la sonda (2 dólares al mes), para que la
 // sonda pare sola antes de que OpenRouter le corte a medias.
 export const TOPE_USD = 1.5
@@ -128,7 +128,7 @@ export function filtroDe(texto) {
 
 async function bajar(nombre) {
   try {
-    const r = await fetch(`${RAIZ}/${nombre}`)
+    const r = await pedirDatoPrivado('swing', `estado/${nombre}`)
     if (!r.ok) return null
     return await r.json()
   } catch {

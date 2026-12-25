@@ -6,7 +6,7 @@ movió el precio** (el tick volume).
 
 | archivo | qué es | estado |
 |---|---|---|
-| `bridge_mt5.py` | **el puente.** Lee MT5 y publica a la rama `datos` | ✅ reescrito el 2026-09-08 |
+| `bridge_mt5.py` | **el puente.** Lee MT5 y publica en el repositorio privado de los datos (rama `swing`) | ✅ reescrito el 2026-09-08 |
 | `server.js` | el servidor viejo de Render | ⚠️ **ya no se usa** — ver §3 |
 | `Iniciar_Puente.bat` | **arranca el puente de un doble clic** | ✅ nuevo, 2026-09-08 |
 | `Iniciar_Ecosistema.bat` | el arranque viejo de tres piezas | ⚠️ **ya no se usa** — ver abajo |
@@ -21,7 +21,7 @@ Solo hay que hacerlo **una vez**. Después es abrir y ya.
 ### Primero: darle permiso para escribir
 
 El puente necesita permiso para dejar los precios en GitHub. Es un permiso
-**solo para este repositorio** y **solo para escribir archivos** — no da acceso
+**solo para el repositorio privado de los datos** y **solo para escribir archivos** — no da acceso
 a tu correo, ni a tu dinero, ni a tu cuenta del bróker.
 
 1. Entra a **github.com** y pica tu foto (arriba a la derecha) → **Settings**.
@@ -31,8 +31,10 @@ a tu correo, ni a tu dinero, ni a tu cuenta del bróker.
 4. Rellena así:
    - **Token name:** `puente mt5`
    - **Expiration:** `90 days` (cuando se venza, se repite esto)
+   - **Resource owner:** **Nestor-forex**
    - **Repository access:** marca **Only select repositories** y elige
-     **Nestor-forex/Nestor-forex**
+     **Nestor-forex/nestor-forex-datos** (el repositorio PRIVADO de los datos,
+     desde el 2026-12-25; antes era Nestor-forex/Nestor-forex)
    - **Permissions** → **Repository permissions** → busca **Contents** y
      ponlo en **Read and write**
 5. Botón verde **Generate token**.
@@ -152,7 +154,7 @@ Si todo va bien verás algo así, y **hay que dejar esa ventana abierta**:
 
 ```
 Conectado a MetaTrader 5.
-Publicando en Nestor-forex/Nestor-forex, rama datos, cada 15 minutos.
+Publicando en Nestor-forex/nestor-forex-datos, rama swing, cada 5 minutos.
 
 15:22:10 — leyendo MT5…
   [OK] estado/mt5.json — 18 pares

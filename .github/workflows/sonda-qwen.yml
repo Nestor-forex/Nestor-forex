@@ -58,6 +58,7 @@ jobs:
         working-directory: app
         env:
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          DATOS_TOKEN: ${{ secrets.DATOS_TOKEN }}
           SONDA_MODELOS: ${{ inputs.modelos }}
           SONDA_TAREAS: ${{ inputs.tareas }}
           SONDA_SIN_PENSAR: ${{ inputs.sin_pensar && '1' || '0' }}

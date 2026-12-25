@@ -5,22 +5,23 @@
 //   node scripts/seguir-reglas.mjs --aplicar  escribe los resultados
 //
 // No gasta ni un crédito de Twelve Data: lee la historia de velas que el
-// vigía (Swing) y el publicador (Intradía) ya publican en la rama `datos`.
+// vigía (Swing) y el publicador (Intradía) ya publican en el repositorio privado de los datos.
 // Y solo la baja si alguien tiene el servicio activo.
 
 import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
 import { conServicio, seguirTodas } from './lib/seguir-reglas.mjs'
+import { pedirDatoPrivado } from './lib/datos-privados.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
-const RAW = 'https://raw.githubusercontent.com/Nestor-forex'
+// [app, ruta] dentro del repositorio privado de los datos (`datos-privados.mjs`).
 const FUENTES = {
-  swing: `${RAW}/Nestor-forex/datos/estado/historia.json`,
-  intradia: `${RAW}/Nestor-forex-intradia/datos/estado/historia.json`,
+  swing: ['swing', 'estado/historia.json'],
+  intradia: ['intradia', 'estado/historia.json'],
 }
 
-async function bajar(url, queEs) {
+async function bajar(fuente, queEs) {
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(20_000), cache: 'no-cache' })
+    const r = await pedirDatoPrivado(...fuente, { limiteMs: 20_000 })
     if (!r.ok) {
       console.log(`  ⚠️ ${queEs}: HTTP ${r.status}`)
       return null

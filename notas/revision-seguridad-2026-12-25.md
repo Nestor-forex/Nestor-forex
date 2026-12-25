@@ -111,9 +111,32 @@ Se hace en tres partes, cada una con su PR:
    (comprobado con una cuenta temporal, que se borró). Si algo falla, cada
    tarjeta hace lo mismo que antes sin internet: enseña la copia guardada o
    dice qué falló.
-3. **Se deja de escribir en la rama pública.** El historial se copia antes a un
-   repositorio privado y se compara con la copia de seguridad. Borrar la rama
-   pública es lo último, y solo con permiso de Néstor.
+3. **Se deja de escribir en la rama pública** (PR del 2026-12-25, sin fusionar).
+   Los datos pasan al repositorio PRIVADO `Nestor-forex/nestor-forex-datos`,
+   una rama por app (`swing`, `intradia`) y las copias de seguridad en
+   `respaldos-swing` y `respaldos-intradia`. Todos los programas que escriben
+   (vigía, publicador, calendario, tasas, COT, oro, noticias, estacionalidad,
+   reporte, respaldo) lo hacen ahí con la llave `DATOS_TOKEN`, y su token de
+   Actions queda en solo lectura. Los que leen desde GitHub (avisos, práctica,
+   seguimiento, agente, sonda) piden por la API de contenidos con esa llave
+   (`app/scripts/lib/datos-privados.mjs`); sin llave dicen que falta, nunca
+   leen la rama vieja. El puente de MT5 escribe en la rama `swing`.
+
+   **El orden, porque el historial no se puede perder:**
+   1. Néstor crea el repositorio privado VACÍO y la llave, y la guarda como
+      secreto `DATOS_TOKEN` en los DOS repositorios públicos. Edita también la
+      llave del puente para que incluya el repositorio privado.
+   2. Se copian las ramas públicas `datos` y `respaldos` de las dos apps al
+      privado **con toda su historia** (mismos commits, así que los mismos
+      identificadores: se comprueba comparándolos).
+   3. Se fusionan los dos PR y, enseguida, se vuelve a copiar lo que se haya
+      escrito en la rama pública entre medias (avance rápido).
+   4. Néstor cambia `bridge_mt5.py` en su computador. Mientras no lo haga, el
+      precio cada 5 minutos se queda quieto en la app (el precio al segundo
+      sigue, porque va por Firebase).
+   5. Borrar las ramas públicas, **solo con su permiso**, después de unos días
+      comprobando que todo corre. Lo publicado hasta hoy sigue en la historia
+      vieja de git.
 
 Se eligió Storage y no Firestore porque el historial de señales crece sin
 parar (135 KB a los 4,5 meses): en Firestore habría que partirlo en trozos de
