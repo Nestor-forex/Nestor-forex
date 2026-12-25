@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pedirDato } from './datosApp.js'
 
 import { clave } from './identidad.js'
 
@@ -10,8 +11,6 @@ import { clave } from './identidad.js'
 // hermana, o sea dos días y medio. Elegir la ventana buena para velas de una
 // hora pide mirar SUS datos, no copiar este número. Si algún día se quiere
 // allá, que sea con una ventana medida y no por simetría.
-const URL_ORO =
-  'https://raw.githubusercontent.com/Nestor-forex/Nestor-forex/datos/estado/oro.json'
 
 // Con el prefijo de ESTA app: quien tenga las dos instaladas no debe pisarse la
 // caché entre ellas. Ver `identidad.js`.
@@ -46,7 +45,7 @@ export function useOro() {
     const guardado = leerCache()
     if (guardado) setDatos(guardado)
 
-    fetch(URL_ORO, { signal: AbortSignal.timeout(LIMITE_MS), cache: 'no-cache' })
+    pedirDato('swing', 'estado/oro.json', { limiteMs: LIMITE_MS })
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status)
         return r.json()

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pedirDato } from './datosApp.js'
 
 import { clave } from './identidad.js'
 import { clasificarFallo } from './calendario.js'
@@ -12,8 +13,6 @@ import { clasificarFallo } from './calendario.js'
 //    cubre la semana en curso y cambia de semana el domingo;
 //  · y así un calendario que falle no puede dejar sin barrido a nadie. El
 //    barrido es la app; el calendario es contexto.
-const URL_CALENDARIO =
-  'https://raw.githubusercontent.com/Nestor-forex/Nestor-forex/datos/estado/calendario.json'
 
 // Con el prefijo de ESTA app: quien tenga las dos instaladas no debe pisarse la
 // caché entre ellas. Ver `identidad.js`.
@@ -57,7 +56,7 @@ export function useCalendario() {
     const guardado = leerCache()
     if (guardado) setCal(guardado)
 
-    fetch(URL_CALENDARIO, { signal: AbortSignal.timeout(LIMITE_MS), cache: 'no-cache' })
+    pedirDato('swing', 'estado/calendario.json', { limiteMs: LIMITE_MS })
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status)
         return r.json()

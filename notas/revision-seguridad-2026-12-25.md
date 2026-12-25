@@ -97,13 +97,20 @@ que no rompe nada de lo publicado.
 
 Se hace en tres partes, cada una con su PR:
 
-1. ✅ **El espejo** (este PR). Cada vez que termina un programa que escribe en
+1. ✅ **El espejo** (fusionado el 2026-12-25). Cada vez que termina un programa que escribe en
    la rama `datos`, el workflow «Espejo de los datos en Firebase» copia a
    `datos/{app}/` de Storage lo que cambió. Solo lo lee un miembro aprobado o
    el administrador. La rama no se toca. Los datos NO llevan «ficha de
    descarga»: la app los bajará con la sesión de la persona, así que las reglas
    se comprueban en cada descarga.
-2. **Las apps leen de Storage** en vez de GitHub.
+2. ✅ **Las apps leen de Storage** en vez de GitHub (PR del 2026-12-25). Las
+   diez cosas que la app bajaba de la rama (el barrido, el historial, la
+   historia del laboratorio, el calendario, las noticias, las tasas, el COT, el
+   oro, la estacionalidad y el precio del puente) ahora se piden con la sesión
+   de la persona. Sin sesión de un miembro aprobado, Firebase contesta «no»
+   (comprobado con una cuenta temporal, que se borró). Si algo falla, cada
+   tarjeta hace lo mismo que antes sin internet: enseña la copia guardada o
+   dice qué falló.
 3. **Se deja de escribir en la rama pública.** El historial se copia antes a un
    repositorio privado y se compara con la copia de seguridad. Borrar la rama
    pública es lo último, y solo con permiso de Néstor.
@@ -111,3 +118,14 @@ Se hace en tres partes, cada una con su PR:
 Se eligió Storage y no Firestore porque el historial de señales crece sin
 parar (135 KB a los 4,5 meses): en Firestore habría que partirlo en trozos de
 menos de 1 MB.
+
+⚠️ **Lo que hay que mirar justo después de fusionar la parte 2:** abrir las dos
+apps y comprobar que el Barrido, el Historial y el calendario cargan. Desde aquí
+no se puede abrir la página publicada ni entrar con una cuenta aprobada. Si
+algo no carga, se deshace con un clic (revertir el PR) y la app vuelve a leer
+de la rama.
+
+**Mientras no se haga la parte 3, la rama `datos` sigue pública**: la parte 2
+hace que la app no la necesite, pero cualquiera la puede seguir leyendo en
+GitHub. Los programas que corren en GitHub (los avisos, la práctica, el
+reporte, el agente) también la siguen leyendo; se cambian en la parte 3.
