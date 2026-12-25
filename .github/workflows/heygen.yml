@@ -65,6 +65,11 @@ jobs:
         run: node app/scripts/heygen/heygen-cli.mjs "${{ inputs.accion }}"
       - name: Guardar el video en la rama campanas
         if: github.event_name == 'workflow_dispatch' && inputs.accion == 'generar'
+        # ⚠️ El nombre del guion entra por una variable, nunca pegado dentro del
+        # comando (revisión de seguridad, 2026-12-25): un texto escrito a mano
+        # en el botón no puede convertirse en un comando.
+        env:
+          GUION: ${{ inputs.guion }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,5 +81,5 @@ jobs:
           fi
           mkdir -p videos && cp -r /tmp/salida/videos/. videos/
           git add videos
-          git commit -m "Video de campaña: ${{ inputs.guion }}"
+          git commit -m "Video de campaña: ${GUION}"
           git push origin campanas

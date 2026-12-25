@@ -9,6 +9,10 @@ name: Comparar fuente de datos
 on:
   workflow_dispatch:
 
+# Solo lee el repositorio (revisión de seguridad, 2026-12-25).
+permissions:
+  contents: read
+
 jobs:
   comparar:
     runs-on: ubuntu-latest

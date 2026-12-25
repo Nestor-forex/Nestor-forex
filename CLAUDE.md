@@ -19434,3 +19434,27 @@ servicio, y que al Asistente no se le envían su nombre ni su correo.
 - **No nombra la empresa del modelo de IA** (decisión de Néstor);
   `prueba-aceptacion.mjs` falla si aparece.
 - El banco de grabación acepta `?aviso=pendiente` para ver la pantalla.
+
+---
+
+# Revisión de seguridad, segunda vuelta (2026-12-25). En las dos apps
+
+Néstor la eligió de la lista de pendientes. El informe entero, en palabras
+sencillas, está en `notas/revision-seguridad-2026-12-25.md` (lo arreglado, lo
+que está bien, lo que decide él y el plan de la opción B).
+
+- **Opiniones de la IA:** las reglas exigen la vara 1:1 (5 %,
+  `TOLERANCIA_SIMETRIA` de `opinionesIA.js`) y que el nombre del documento sea
+  el de `idOpinion`. `resumenOpiniones` descarta las de lados desiguales. Antes
+  un miembro podía inflar el acierto público a mano.
+- **Puente del Asistente:** el «sin límite» pide el correo confirmado
+  (`leerToken` devuelve `verificado`). ⚠️ Vale solo cuando Néstor vuelva a
+  pegar `worker.js` en Cloudflare.
+- **Noticias:** solo se abre un enlace `http(s)` (`enlaceSeguro`).
+- **Workflows:** diez quedaron con `permissions: contents: read`. En HeyGen, el
+  guion pasa por una variable en vez de pegarse en el comando.
+- ⚠️ **Hay que publicar las reglas de Firestore** después de fusionar.
+
+Néstor pidió también la **opción B** (los datos solo con sesión). Está escrita
+como plan en el informe y **no se empieza sin su confirmación**: son varios días
+de trabajo, y el historial es irrecuperable.
