@@ -65,6 +65,9 @@ aquí antes de llenarlos. **Nunca se pegan en el chat.**
 > Venezuelan national with a Colombian PPT residence permit) sell through
 > FastSpring? What payout methods and fees would apply?
 >
+> The website nestorforexdesk.com is not published yet: it will have prices,
+> terms, privacy policy and this support address before any store activation.
+>
 > I can send a full description. Thank you.
 >
 > Néstor
