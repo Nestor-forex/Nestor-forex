@@ -17,9 +17,9 @@
 //
 // El reporte se genera a la hora; lo que llegaba tarde era LEERLO.
 //
-// `raw.githubusercontent.com` no pasa por esa API: sirve el archivo en cuanto
-// el commit está en la rama. Es el mismo camino por el que la app lee
-// `barrido.json`, `calendario.json`, `tasas.json` y `cot.json`.
+// El archivo no pasa por esa API: está en cuanto el commit llega a la rama.
+// Desde la opción B, parte 3 (2026-12-25), la rama vive en el repositorio
+// PRIVADO de los datos (`lib/datos-privados.mjs`), no en este repositorio.
 //
 // ⚠️ ESTO NO AFECTA NI HA AFECTADO A LA APP. La app nunca ha leído logs de
 // Actions: lee los archivos de la rama `datos`. El retraso solo estorbaba para

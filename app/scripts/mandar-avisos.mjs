@@ -24,18 +24,19 @@ import { avisosDeVotaciones, mandarVotaciones } from './lib/votaciones-avisos.mj
 import { adminDeEnv } from './lib/vencimientos.mjs'
 import { readFileSync } from 'node:fs'
 import { EDAD_MAXIMA_PRECIO_MIN } from '../src/lib/alertas.js'
+import { pedirDatoPrivado } from './lib/datos-privados.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
 
-const RAW = 'https://raw.githubusercontent.com/Nestor-forex'
+// [app, ruta] dentro del repositorio privado de los datos (`datos-privados.mjs`).
 const FUENTES = {
-  mt5: `${RAW}/Nestor-forex/datos/estado/mt5.json`,
-  swing: `${RAW}/Nestor-forex/datos/estado/barrido.json`,
-  intradia: `${RAW}/Nestor-forex-intradia/datos/estado/barrido.json`,
+  mt5: ['swing', 'estado/mt5.json'],
+  swing: ['swing', 'estado/barrido.json'],
+  intradia: ['intradia', 'estado/barrido.json'],
   // Para los avisos inteligentes: el calendario y las muestras de spread que
-  // publica el puente. Todo de la rama `datos` de Swing.
-  calendario: `${RAW}/Nestor-forex/datos/estado/calendario.json`,
-  spreads: (fecha) => `${RAW}/Nestor-forex/datos/spreads/${fecha}.jsonl`,
+  // publica el puente. Todo de la rama de Swing.
+  calendario: ['swing', 'estado/calendario.json'],
+  spreads: (fecha) => ['swing', `spreads/${fecha}.jsonl`],
 }
 
 // Cuánto puede durar el envío entero. El límite por notificación no basta:
@@ -50,9 +51,9 @@ const MS_POR_AVISO = Number(process.env.AVISOS_MS_POR_AVISO || 10_000)
 // persona desinstaló la app o borró los datos del navegador).
 const MUERTA = new Set([404, 410])
 
-async function bajar(url, queEs) {
+async function bajar(fuente, queEs) {
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(15_000), cache: 'no-cache' })
+    const r = await pedirDatoPrivado(...fuente)
     if (!r.ok) {
       console.log(`  ⚠️ ${queEs}: HTTP ${r.status}`)
       return null
@@ -64,9 +65,9 @@ async function bajar(url, queEs) {
   }
 }
 
-async function bajarLineas(url) {
+async function bajarLineas(fuente) {
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(15_000), cache: 'no-cache' })
+    const r = await pedirDatoPrivado(...fuente)
     if (!r.ok) return []
     const out = []
     for (const l of (await r.text()).split('\n')) {

@@ -9,22 +9,23 @@
 //   node scripts/resolver-practica.mjs --aplicar  escribe los resultados
 //
 // No gasta ni un crédito de Twelve Data: lee los barridos que ya se publican en
-// la rama `datos` de cada app.
+// la rama de cada app en el repositorio privado de los datos (`datos-privados.mjs`).
 
 import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
 import { resolverColeccionPlana, resolverTodas, resumenPublico, resumenPublicoAgente } from './lib/practica-robot.mjs'
 import { contarFundadores, FUNDADORES_MAX } from '../src/lib/planes.js'
+import { pedirDatoPrivado } from './lib/datos-privados.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
-const RAW = 'https://raw.githubusercontent.com/Nestor-forex'
+// [app, ruta] dentro del repositorio privado de los datos (`datos-privados.mjs`).
 const FUENTES = {
-  swing: `${RAW}/Nestor-forex/datos/estado/barrido.json`,
-  intradia: `${RAW}/Nestor-forex-intradia/datos/estado/barrido.json`,
+  swing: ['swing', 'estado/barrido.json'],
+  intradia: ['intradia', 'estado/barrido.json'],
 }
 
-async function bajar(url, queEs) {
+async function bajar(fuente, queEs) {
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(15_000), cache: 'no-cache' })
+    const r = await pedirDatoPrivado(...fuente)
     if (!r.ok) {
       console.log(`  ⚠️ ${queEs}: HTTP ${r.status}`)
       return null

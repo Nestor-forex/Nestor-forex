@@ -18,8 +18,11 @@ on:
     - cron: '40 */4 * * *'
   workflow_dispatch:
 
+# Ya no escribe en este repositorio: los datos viven en el repositorio PRIVADO
+# `nestor-forex-datos` y se escriben con la llave DATOS_TOKEN (opción B,
+# parte 3). Por eso el token de Actions se queda en solo lectura.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: noticias
@@ -36,7 +39,9 @@ jobs:
       - name: Traer los datos
         uses: actions/checkout@v4
         with:
-          ref: datos
+          repository: Nestor-forex/nestor-forex-datos
+          ref: swing
+          token: ${{ secrets.DATOS_TOKEN }}
           path: datos
 
       - uses: actions/setup-node@v4
@@ -61,7 +66,7 @@ jobs:
           fi
           git commit -m "Noticias $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3; do
-            git pull --rebase origin datos && git push origin HEAD:datos && exit 0
+            git pull --rebase origin swing && git push origin HEAD:swing && exit 0
             sleep $((i * 5))
           done
           echo 'No se pudo guardar tras 3 intentos.'
