@@ -19538,3 +19538,13 @@ pasan a **`Nestor-forex/nestor-forex-datos`** (privado): ramas `swing` e
   ramas públicas al privado CON su historia antes de fusionar; fusionar; volver
   a copiar lo escrito entre medias. Borrar las ramas públicas solo con permiso
   de Néstor. Detalle en `notas/revision-seguridad-2026-12-25.md` §5.
+
+## ✅ Hecha y comprobada (2026-12-28)
+
+- Néstor creó el depósito privado (dueño Nestor-forex, SHA-1) y la llave `datos` (vence el **2027-12-28**). El secreto `DATOS_TOKEN` está en los dos repositorios.
+- La copia se hizo con un workflow temporal en cada repositorio, que ya se quitó. Las cuatro ramas quedaron con los **mismos SHA** que las públicas: Swing 5.075 commits, Intradía 3.794, y 16 en cada respaldo. Se volvió a copiar justo antes de fusionar (#269 / #192, 22:19 UTC).
+- Primera escritura real: el vigía de Intradía de las 22:23 UTC (`e98134d..c43f323 HEAD -> intradia`). El espejo y el resto de los programas salieron en verde.
+- El puente de Néstor escribe en el privado desde las 23:06 UTC: los avisos leen `precio del puente: 2026-12-28T23:06:44`. La llave «puente mt5» incluye ahora `nestor-forex-datos` y vence el **2027-12-01**.
+- ⚠️ Entre la fusión y la actualización del puente, el puente viejo dejó **13 commits SOLO en la rama pública `datos` de Swing** (de 22:20 a 23:05 UTC): fotos de `mt5.json`, que ya no sirven, y 3 muestras de `spreads/2026-12-28.jsonl` (22:30, 22:45 y 23:00). Si algún día se quieren esas tres muestras en el privado, están en la rama pública.
+- ⚠️ **Las ramas públicas `datos` y `respaldos` de las dos apps siguen ahí, sin tocar.** Se borran solo con permiso de Néstor, después de varios días viendo que lo privado funciona.
+- Desde este entorno el privado no se puede leer (no está conectado a la sesión). Se comprueba por los registros de los workflows.
