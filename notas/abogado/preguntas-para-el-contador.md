@@ -18,16 +18,17 @@ Temporal (PPT), residente en Colombia.
 - Gastos del negocio, todos pagados desde Colombia a empresas del exterior y en
   dólares: el dominio, el proveedor de datos de mercado, la inteligencia
   artificial, la voz de los videos, entre otros.
-- Todavía **no he cobrado nada** ni tengo RUT.
+- Todavía **no he cobrado nada**. Ya tengo RUT.
 
 ## Mis preguntas
 
 ### El RUT
 
-1. ¿Qué **responsabilidades y actividad económica (código CIIU)** debo poner
-   en el RUT para vender suscripciones de software y formación?
-2. ¿Puedo sacar el RUT con mi **PPT**? ¿Qué pasa con el RUT cuando el PPT
-   venza o cambie de documento?
+1. ¿Qué **responsabilidades y actividad económica (código CIIU)** debe tener
+   mi RUT para vender suscripciones de software y formación? (Ver también la
+   pregunta 12.)
+2. Mi RUT está con mi **PPT**. ¿Qué pasa con el RUT cuando el PPT venza o
+   cambie de documento?
 3. ¿Me conviene **persona natural** o crear una **S.A.S.**, ahora o cuando crezca
    el negocio?
 
@@ -53,8 +54,28 @@ Temporal (PPT), residente en Colombia.
 11. La plataforma me pedirá el formulario **W-8BEN** de EE. UU. ¿Hay algo de
     eso que deba tener en cuenta en mi declaración en Colombia?
 
+### Lo que encontré y quiero confirmar
+
+12. **Ya tengo RUT.** ¿Están bien puestos mi **código CIIU** y mis
+    **responsabilidades** para vender suscripciones de software y formación?
+    ¿Debo marcarme como **exportador de servicios** (casilla 56, código 2)?
+13. Lo que me pague la plataforma, ¿es **renta de trabajo**, **renta no
+    laboral** o **renta de capital** (regalías por licencia de software, art.
+    338)? ¿Puedo restar los gastos del negocio (comisión de la plataforma,
+    proveedor de datos, inteligencia artificial, dominio)?
+14. Entiendo que, como persona natural, **pago 0 % sobre la ganancia hasta
+    1.090 UVT al año**, y que con la **Ley de Rescate Económico** el tramo al
+    0 % bajaría a 720 UVT. ¿Quedó sancionada? ¿Desde qué año rige?
+15. ¿Debo inscribirme en la **Cámara de Comercio** (matrícula mercantil como
+    persona natural) por vender suscripciones de forma habitual, o se considera
+    una actividad que no lo exige?
+16. ¿Debo inscribirme en el **ICA** de mi municipio? ¿Lo que exporto a la
+    plataforma del exterior paga ICA?
+17. ¿Me conviene seguir como persona natural en el **régimen ordinario**
+    mientras no sepa si habrá ganancia, en vez del régimen simple?
+
 ### Lo demás
 
-12. ¿Qué **papeles y registros** debo guardar desde el primer día?
-13. ¿Cuánto cobraría por **llevar mi contabilidad** y mis declaraciones cada
+18. ¿Qué **papeles y registros** debo guardar desde el primer día?
+19. ¿Cuánto cobraría por **llevar mi contabilidad** y mis declaraciones cada
     año?
