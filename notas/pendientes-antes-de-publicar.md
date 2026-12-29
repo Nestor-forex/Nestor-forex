@@ -287,6 +287,11 @@ si pierde el teléfono o cambia de número; se le explicó: app de códigos (no
 SMS), códigos de respaldo en papel y un segundo camino de recuperación. No
 volver a insistir sin que él lo saque; sí recordarlo en la lista de pendientes.
 Términos y Privacidad: `notas/terminos-y-privacidad-propuesta.md`.
+📄 **Listos para llevar (2026-12-29):** `notas/abogado/consulta-legal-nestor-forex.pdf`
+(22 preguntas + Términos, Privacidad, aviso de entrada y aviso de riesgo) y
+`notas/abogado/preguntas-contador-nestor-forex.pdf` (13 preguntas). Se rehacen
+con `node notas/abogado/hacer-pdf.mjs` (desde `app/`); los Términos y la
+Privacidad se copian solos de la propuesta.
 
 ### Registrar la marca en la SIC (tarifas 2026, Resolución 6167)
 
