@@ -1,12 +1,13 @@
 ---
 import Legal from '../layouts/Legal.astro'
+import Responsable from '../components/Responsable.astro'
 import { DIAS_PRUEBA, FUNDADORES_MAX, ANOS_FUNDADOR, PREGUNTAS, OPS_PARA_CREER } from '../datos'
 ---
-<Legal titulo="Términos y condiciones" actualizado="19 de diciembre de 2026">
+<Legal titulo="Términos y condiciones" actualizado="29 de diciembre de 2026">
   <p>Estos términos regulan el uso de Nestor Forex Swing y Nestor Forex Intradía (en adelante, «las apps»). Al crear tu cuenta y, en su caso, al pagar una suscripción, aceptas estos términos.</p>
 
   <h2>1. Quién presta el servicio</h2>
-  <p>[Pendiente: nombre completo del responsable, NIT, dirección de notificaciones, teléfono y correo de contacto, como exige el artículo 50 de la Ley 1480 de 2011.]</p>
+  <Responsable intro="El servicio lo presta" />
 
   <h2>2. Qué es el servicio</h2>
   <p>Las apps ofrecen información de mercado, herramientas de cálculo y formación sobre forex. No son asesoría financiera, de inversión ni recomendación personalizada. No están conectadas a ningún bróker, no manejan tu dinero y no abren ni cierran operaciones por ti.</p>
@@ -24,7 +25,8 @@ import { DIAS_PRUEBA, FUNDADORES_MAX, ANOS_FUNDADOR, PREGUNTAS, OPS_PARA_CREER }
 
   <h2>5. Planes, precios y renovación</h2>
   <ul>
-    <li>Los precios se publican en la página en dólares estadounidenses (USD) por mes, con todos los costes incluidos. [Pendiente: impuestos según la plataforma de cobro.]</li>
+    <li>Los precios se publican en la página en dólares estadounidenses (USD) por mes, con todos los costes incluidos.</li>
+    <li>Por ahora la suscripción no se puede pagar desde esta página: el cobro se hará con una plataforma de pagos que todavía se está eligiendo. Antes de que pagues, aquí se dirá cuál es y cómo cobra los impuestos.</li>
     <li>El precio de fundador es para los primeros {FUNDADORES_MAX} suscriptores y se mantiene {ANOS_FUNDADOR} años seguidos. Después sube, pero siempre queda por debajo del precio normal.</li>
     <li>No hay permanencia. Si no renuevas el pago, el servicio se suspende automáticamente al día siguiente del vencimiento. No tienes que cancelar nada.</li>
     <li>Tu cuenta no se borra al suspenderse: si vuelves con el mismo correo, la encuentras como la dejaste. Puedes pedir que la borremos (ver la Política de privacidad).</li>

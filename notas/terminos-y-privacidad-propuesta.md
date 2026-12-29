@@ -665,7 +665,7 @@ Antes de publicar:
 | 4 | ✅ **construido (2026-12-29), APAGADO:** robot que borra cuentas sin pago ni uso en 24 meses. El aviso lo manda Néstor a mano (opción A) desde Miembros; el robot solo borra lo avisado hace 30 días o más. Nace en modo «solo mirar» (`BORRADO_ENCENDIDO = false`). **La Privacidad de la web puede prometer los 24 meses cuando se encienda** | Swing |
 | 5 | ✅ **hecho (2026-12-25):** **autorización expresa** de la transferencia de datos: punto `datos` en el aviso al entrar, la casilla dice «autorizo», `VERSION_AVISO` subida a `2026-12-25` (todos lo vuelven a aceptar una vez) | las dos apps |
 | 6 | casilla **«Acepto recibir novedades»** separada y sin marcar, si algún día se manda publicidad | apps y web |
-| 7 | los **datos del responsable** en Términos y Privacidad | web |
+| 7 | ✅ **hecho (2026-12-29):** los **datos del responsable** en Términos y Privacidad. No están en el repositorio: salen de las variables del build de Cloudflare (`web/src/responsable.ts`), y el build no publica sin ellos | web |
 
 ---
 
