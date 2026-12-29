@@ -146,6 +146,10 @@ curso.
 
 ## 7. Cobros y suscripciones
 
+- **FastSpring, pregunta ENVIADA el 2026-12-28** por su formulario de ventas,
+  desde `soporte@nestorforexdesk.com`. Esperando respuesta en el buzón de
+  Zoho. Carta y lo que sigue: `notas/correo-fastspring.md`. Creem todavía no;
+  Whop de reserva (`notas/plataformas-de-pago.md`).
 - La pregunta a Mercado Pago (persona natural en Colombia cobrando a México,
   Argentina, Chile y Perú) y las otras dos de `CLAUDE.md`.
 - Que el robot de vencimientos también ABRA cuando haya un pago confirmado.

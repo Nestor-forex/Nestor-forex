@@ -20,6 +20,19 @@ experimentos ni las opiniones de dirección del Asistente.
 - **Se pide el precio**, porque FastSpring no lo publica.
 - **No se nombra a Paddle, al bróker ni a la empresa del modelo de IA.**
 
+## ✅ ENVIADA el 2026-12-28 (noche en Colombia; 2026-12-29 ~00:10 UTC)
+
+Néstor llenó el formulario «Programar una demostración» de
+fastspring.com/contact/sales: SaaS, ingresos 0-100.000 USD, Colombia,
+`soporte@nestorforexdesk.com`, empresa «Nestor Forex Desk (sole proprietor)»,
+web `https://nestorforexdesk.com`, la versión de 860 letras en el mensaje y la
+casilla de publicidad desmarcada. Salió «¡Esperamos hablar contigo pronto!».
+No se eligió hora de llamada (no la pidió la página) y no se usó el chat.
+
+**Lo siguiente:** esperar la respuesta en el buzón de Zoho. Cuando escriba un
+representante, contestarle con la carta entera en inglés y pedir que la
+respuesta sea por escrito. No abrir cuenta ni firmar nada antes.
+
 ## A dónde se manda
 
 FastSpring **no publica un correo de ventas**: se escribe por el formulario de
