@@ -19596,3 +19596,28 @@ scripts/prueba-borrar-abandonadas.mjs                                        sol
   encienda.
 - Un workflow nuevo no se puede lanzar desde una rama: la primera corrida en
   «solo mirar» se hace después de fusionar.
+
+## Fusionado, primera corrida y la decisión de encenderlo (2026-12-29)
+
+Fusionados #270 y #193, reglas publicadas. Primera corrida en «solo mirar»
+(run 52429495201): 7 fichas leídas · activa 2 · protegida (manual) 3 ·
+protegida (sinDato) 1 · protegida (admin) 1 · ninguna para borrar. Sin un solo
+correo en el registro.
+
+Néstor delegó cuándo encenderlo («enciende cuando tú lo creas conveniente").
+**Se dejó APAGADO, y el motivo es aritmética:** la ficha más vieja es de julio
+de 2026, así que la primera cuenta que podría llegar a «avisar» lo haría hacia
+**junio de 2028** (24 meses menos los 30 días del aviso). Encenderlo hoy no
+borraría nada y solo dejaría código que borra corriendo sin necesidad. Lo que
+sí hace falta mientras tanto es que `ultimaVisita` se vaya guardando, y eso ya
+funciona desde la fusión. **Encenderlo a comienzos de 2028**, después de mirar
+unas cuantas corridas en «solo mirar». Hay un recordatorio en su calendario.
+
+## El puente del Asistente: `revision` para saber si está pegado lo último
+
+`version` (de las instrucciones) no cambió con los planes del 2026-12-15 ni con
+la seguridad del 2026-12-25, así que abrir la dirección del Worker no decía si
+Néstor los había pegado. Desde el 2026-12-29 contesta también
+`"revision":"2026-12-29"` (`REVISION` en `worker.js`), que NO entra en la caja
+ni en el conteo de opiniones. `prueba-qwen.mjs` falla si `worker.js` cambia y
+nadie sube `REVISION`.

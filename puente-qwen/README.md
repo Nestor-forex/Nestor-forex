@@ -132,6 +132,15 @@ La llave `puente-cloudflare` tiene un tope de 3 USD al mes, así que da para una
 200 consultas con internet. Si se usa mucho, hay que subirle el tope en
 OpenRouter (Keys → la llave → límite).
 
+### ⚠️ Cómo saber si lo pegado es lo último: `revision` (2026-12-29)
+
+`version` es la de las INSTRUCCIONES de Qwen y no cambió con los planes
+(2026-12-15) ni con la revisión de seguridad (2026-12-25): abriendo la
+dirección no se podía saber si el Worker tenía esos cambios. Desde el
+2026-12-29 la dirección contesta además `"revision":"2026-12-29"`, la fecha del
+último cambio del código. Si sale otra fecha (o no sale), lo pegado es viejo.
+`prueba-qwen.mjs` falla si `worker.js` cambia y nadie sube `REVISION`.
+
 ### Lo que el puente hace solo
 
 - Solo atiende a quien tiene sesión en la app **y** está **aprobado**.

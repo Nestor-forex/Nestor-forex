@@ -51,6 +51,14 @@
 
 export const VERSION = 'v4 · 2026-12-07'
 
+// ⚠️ `REVISION` es OTRA cosa: la fecha del último cambio del CÓDIGO del puente
+// (planes, límites, seguridad), aunque las instrucciones de Qwen no cambien.
+// Solo sirve para comprobar, abriendo la dirección del Worker, que lo pegado
+// en Cloudflare es lo último. NO entra en la llave de la caja ni en el conteo
+// de las opiniones: cambiarla no reparte nada en dos. Súbela cada vez que
+// cambie este archivo.
+export const REVISION = '2026-12-29'
+
 // ─────────────────────────────────────────────────────────────────────────
 // LO QUE NO CAMBIA ENTRE CONSULTAS
 // ─────────────────────────────────────────────────────────────────────────
@@ -603,7 +611,7 @@ function responder(cuerpo, estado, origen) {
 export async function atender(req, env, { fetchFn = fetch, ahoraMs = Date.now() } = {}) {
   const origen = req.headers.get('origin') || ''
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cabecerasCors(origen) })
-  if (req.method === 'GET') return responder({ ok: true, version: VERSION }, 200, origen)
+  if (req.method === 'GET') return responder({ ok: true, version: VERSION, revision: REVISION }, 200, origen)
   if (req.method !== 'POST') return responder({ ok: false, codigo: 'metodo' }, 405, origen)
 
   // ⚠️ Sin llave o sin contador no se atiende a nadie, y se dice. Un puente

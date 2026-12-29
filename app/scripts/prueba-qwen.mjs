@@ -10,6 +10,7 @@
 //   · que las reglas cazan a un Qwen que cambia un número o dice «compra».
 
 import { readFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import * as puente from '../../puente-qwen/worker.js'
 import { analisisParaQwen, leerJson, validarExplica, validarAudita, validarSentimiento, validarLibre, validarEscenarios, numerosDe, costeDe, DIRECCION, RECOMIENDA, LINEA_OPINION } from '../src/lib/qwenValidar.js'
 import { PRECIOS, juzgar, precioDeLista, cruzarConLista, filtroDe } from './sonda-qwen.mjs'
@@ -471,6 +472,17 @@ ok(rSin.status === 200, 'sin internet se sigue pudiendo preguntar aunque el tech
 const eF = env()
 await at(pedido({ tarea: 'libre', internet: true, datos: { pregunta: 'x' } }), eF, falsoFetch({ qwenStatus: 500 }))
 ok(eF.CUENTAS.m.get('i:2026-11-14') === '0', 'si la IA falla, también se devuelve la consulta de internet')
+
+// La revisión: sirve para comprobar que lo pegado en Cloudflare es lo último.
+// Tiene que ser una fecha, salir al abrir la dirección del Worker, y NO cambiar
+// lo que reparte las cosas en dos (la versión de las instrucciones).
+ok(/^\d{4}-\d{2}-\d{2}$/.test(puente.REVISION), 'REVISION es una fecha AAAA-MM-DD')
+const rGet = await (await puente.atender(pedido(undefined, { method: 'GET' }), env())).json()
+ok(rGet.ok === true && rGet.revision === puente.REVISION && rGet.version === puente.VERSION, 'abrir la dirección del Worker dice la versión y la revisión')
+{
+  const ultimoCambio = (() => { try { return execSync('git log -1 --format=%cs -- ../puente-qwen/worker.js', { encoding: 'utf8' }).trim() } catch { return '' } })()
+  ok(!ultimoCambio || puente.REVISION >= ultimoCambio, `REVISION (${puente.REVISION}) no es anterior al último cambio de worker.js (${ultimoCambio || 'sin git'})`)
+}
 
 console.log(fallos ? `\n✗ ${fallos} comprobación(es) fallaron` : '\n✓ todo bien')
 process.exit(fallos ? 1 : 0)
