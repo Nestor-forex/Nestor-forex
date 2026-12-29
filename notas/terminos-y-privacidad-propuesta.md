@@ -662,7 +662,7 @@ Antes de publicar:
 | 1 | ✅ **hecho (2026-12-24):** **número de radicado** en cada solicitud de soporte (ej. `PQR-2026-000012`), con la fecha y la hora del servidor, visible para la persona | las dos apps |
 | 2 | ✅ **hecho (2026-12-24):** **enlace a la SIC en el pie** de todas las páginas de la web | web |
 | 3 | casilla **«Quiero empezar ya y entiendo que no aplica el retracto»** antes de pagar | plataforma de cobro / web |
-| 4 | **robot que borra cuentas** sin pago ni uso en 24 meses, con aviso a los 23 | Swing |
+| 4 | ✅ **construido (2026-12-29), APAGADO:** robot que borra cuentas sin pago ni uso en 24 meses. El aviso lo manda Néstor a mano (opción A) desde Miembros; el robot solo borra lo avisado hace 30 días o más. Nace en modo «solo mirar» (`BORRADO_ENCENDIDO = false`). **La Privacidad de la web puede prometer los 24 meses cuando se encienda** | Swing |
 | 5 | ✅ **hecho (2026-12-25):** **autorización expresa** de la transferencia de datos: punto `datos` en el aviso al entrar, la casilla dice «autorizo», `VERSION_AVISO` subida a `2026-12-25` (todos lo vuelven a aceptar una vez) | las dos apps |
 | 6 | casilla **«Acepto recibir novedades»** separada y sin marcar, si algún día se manda publicidad | apps y web |
 | 7 | los **datos del responsable** en Términos y Privacidad | web |

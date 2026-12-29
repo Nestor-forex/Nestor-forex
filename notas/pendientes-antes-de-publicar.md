@@ -146,6 +146,10 @@ curso.
 
 ## 7. Cobros y suscripciones
 
+- **FastSpring, pregunta ENVIADA el 2026-12-28** por su formulario de ventas,
+  desde `soporte@nestorforexdesk.com`. Esperando respuesta en el buzón de
+  Zoho. Carta y lo que sigue: `notas/correo-fastspring.md`. Creem todavía no;
+  Whop de reserva (`notas/plataformas-de-pago.md`).
 - La pregunta a Mercado Pago (persona natural en Colombia cobrando a México,
   Argentina, Chile y Perú) y las otras dos de `CLAUDE.md`.
 - Que el robot de vencimientos también ABRA cuando haya un pago confirmado.
@@ -275,7 +279,19 @@ mismo día: `soporte@nestorforexdesk.com`**, alias del buzón
 direcciones (llega a Zoho y la respuesta llega a Gmail sin caer en spam). Ya
 sale en las dos apps y en la web. Falta: verificación en dos pasos de Zoho
 (desde el computador, con Google Authenticator) y el registro DMARC.
+
+⏸️ **La verificación en dos pasos de TODAS las cuentas queda APLAZADA hasta
+después del lanzamiento** (Néstor, 2026-12-29: «si después de lanzarla veo que
+es sumamente necesario hacer estos pasos te lo comento»). Su duda era qué pasa
+si pierde el teléfono o cambia de número; se le explicó: app de códigos (no
+SMS), códigos de respaldo en papel y un segundo camino de recuperación. No
+volver a insistir sin que él lo saque; sí recordarlo en la lista de pendientes.
 Términos y Privacidad: `notas/terminos-y-privacidad-propuesta.md`.
+📄 **Listos para llevar (2026-12-29):** `notas/abogado/consulta-legal-nestor-forex.pdf`
+(22 preguntas + Términos, Privacidad, aviso de entrada y aviso de riesgo) y
+`notas/abogado/preguntas-contador-nestor-forex.pdf` (19 preguntas). Se rehacen
+con `node notas/abogado/hacer-pdf.mjs` (desde `app/`); los Términos y la
+Privacidad se copian solos de la propuesta.
 
 ### Registrar la marca en la SIC (tarifas 2026, Resolución 6167)
 

@@ -419,6 +419,19 @@ export const PROGRAMAS = [
   },
   {
     repo: 'Nestor-forex',
+    wf: 'abandonadas.yml',
+    nombre: 'Swing · cuentas abandonadas',
+    programado: ['06:10'],
+    dias: TODOS,
+    mide: 'retraso',
+    pulsar: null,
+    noPulsaPorque:
+      'BORRA cuentas (cuando se encienda), y solo las avisadas hace 30 días o ' +
+      'más: un retraso de horas no cambia nada. Lo que borra no tiene vuelta ' +
+      'atrás, así que no se le añade un segundo disparador por comodidad.',
+  },
+  {
+    repo: 'Nestor-forex',
     wf: 'gemelos.yml',
     nombre: 'Swing · gemelos',
     programado: ['06:40'],

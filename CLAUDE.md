@@ -19538,3 +19538,61 @@ pasan a **`Nestor-forex/nestor-forex-datos`** (privado): ramas `swing` e
   ramas públicas al privado CON su historia antes de fusionar; fusionar; volver
   a copiar lo escrito entre medias. Borrar las ramas públicas solo con permiso
   de Néstor. Detalle en `notas/revision-seguridad-2026-12-25.md` §5.
+
+## ✅ Hecha y comprobada (2026-12-28)
+
+- Néstor creó el depósito privado (dueño Nestor-forex, SHA-1) y la llave `datos` (vence el **2027-12-28**). El secreto `DATOS_TOKEN` está en los dos repositorios.
+- La copia se hizo con un workflow temporal en cada repositorio, que ya se quitó. Las cuatro ramas quedaron con los **mismos SHA** que las públicas: Swing 5.075 commits, Intradía 3.794, y 16 en cada respaldo. Se volvió a copiar justo antes de fusionar (#269 / #192, 22:19 UTC).
+- Primera escritura real: el vigía de Intradía de las 22:23 UTC (`e98134d..c43f323 HEAD -> intradia`). El espejo y el resto de los programas salieron en verde.
+- El puente de Néstor escribe en el privado desde las 23:06 UTC: los avisos leen `precio del puente: 2026-12-28T23:06:44`. La llave «puente mt5» incluye ahora `nestor-forex-datos` y vence el **2027-12-01**.
+- ⚠️ Entre la fusión y la actualización del puente, el puente viejo dejó **13 commits SOLO en la rama pública `datos` de Swing** (de 22:20 a 23:05 UTC): fotos de `mt5.json`, que ya no sirven, y 3 muestras de `spreads/2026-12-28.jsonl` (22:30, 22:45 y 23:00). Si algún día se quieren esas tres muestras en el privado, están en la rama pública.
+- ⚠️ **Las ramas públicas `datos` y `respaldos` de las dos apps siguen ahí, sin tocar.** Se borran solo con permiso de Néstor, después de varios días viendo que lo privado funciona.
+- Desde este entorno el privado no se puede leer (no está conectado a la sesión). Se comprueba por los registros de los workflows.
+
+---
+
+# El robot de las cuentas abandonadas (2026-12-29). Construido y APAGADO
+
+La Privacidad promete que una cuenta **sin pago y sin entrar durante 24 meses**
+se borra con todos sus datos, **avisando por correo 30 días antes**. Las apps
+no pueden mandar correos solas (Zoho gratis no deja), así que Néstor eligió la
+**opción A**: el aviso lo manda él a mano y el robot borra solo lo avisado.
+
+```
+src/lib/abandono.js              la cuenta de fechas y el texto del correo   GEMELO
+src/lib/useUltimaVisita.js       apunta users/{uid}.ultimaVisita, 1 vez al día GEMELO
+src/components/CuentasPorBorrar.jsx  la sección de Miembros                  GEMELO
+scripts/prueba-abandono.mjs                                                  GEMELO
+scripts/borrar-abandonadas.mjs   el robot                                    solo Swing
+scripts/lib/borrar-cuenta.mjs    qué se borra y qué se guarda (puro)         solo Swing
+scripts/prueba-borrar-abandonadas.mjs                                        solo Swing
+.github/workflows/abandonadas.yml  diario 06:10 UTC; el reloj de fuera NO lo pulsa
+```
+
+- **Miembros → «Cuentas que se borran pronto»**: a quién hay que avisar, el
+  correo listo para copiar (en español, con la fecha) y el botón «Avisado»
+  (`avisoBorrado`, hora del servidor; «Deshacer» la quita).
+- **Tres llaves para borrar:** `BORRADO_ENCENDIDO` (nace en `false`, se cambia
+  a mano tras la temporada de «solo mirar»), `--aplicar`, y que la cuenta esté
+  en `borrar` (avisada hace ≥ 30 días y con los 24 meses cumplidos).
+- **Ante la duda no se borra:** el administrador, un aprobado sin `venceEl`
+  (acceso dado a mano) y una ficha sin fechas legibles quedan protegidos. Un
+  aviso anotado ANTES de la última actividad no vale.
+- **La última actividad** es la más reciente de `ultimaVisita`, `venceEl`,
+  `creado`, `aviso.el` y `diasTablero`. `ultimaVisita` se apunta en cualquier
+  estado (pendiente, sin plan, aprobado) y solo con la hora del servidor.
+- **Se borra:** la ficha, el diario de las dos apps, la práctica, las reglas,
+  el soporte, los aparatos de avisos, lo del muro, sus opiniones (con la copia
+  de la web), sus votos y su inicio de sesión (Firebase Auth).
+- **NO se borra la medición de la IA** (`users/{uid}/opinionesIA`): no lleva
+  nombre ni correo y borrarla cambiaría el acierto publicado hacia atrás.
+- **Se guarda** `borrados/{uid}` sin correo ni nombre (número, plan, aviso
+  aceptado, alta, fecha del borrado). Que lo confirme el abogado.
+- ⚠️ **El robot no imprime correos ni nombres**: los registros de Actions son
+  públicos. De paso se arregló el robot de vencimientos, que **sí imprimía el
+  nombre y el correo de cada miembro** en su registro público.
+- ⚠️ **Hay que publicar las reglas de Firestore** (`ultimaVisita`).
+- ⚠️ **La Privacidad de la web no promete los 24 meses** hasta que el robot se
+  encienda.
+- Un workflow nuevo no se puede lanzar desde una rama: la primera corrida en
+  «solo mirar» se hace después de fusionar.

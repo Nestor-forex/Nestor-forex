@@ -1,0 +1,62 @@
+name: Cuentas abandonadas
+
+# Cada día mira qué cuentas llevan 24 meses sin pago y sin entrar
+# (`src/lib/abandono.js`) y borra las que ya se avisaron por correo hace 30
+# días o más, como promete la Política de privacidad.
+#
+# ⚠️ HOY SOLO MIRA. El robot tiene su propia llave, `BORRADO_ENCENDIDO` en
+# `app/scripts/borrar-abandonadas.mjs`, y nace en `false`: Néstor pidió una
+# temporada en modo «solo mirar» antes de borrar de verdad. Mientras esté
+# apagada, esto solo cuenta y escribe en el registro.
+#
+# ⚠️ El aviso lo manda Néstor a mano desde el correo de soporte y lo anota en
+# la pestaña Miembros («Avisado»). Sin aviso anotado, no se borra nada.
+#
+# ⚠️ El registro de esta corrida es PÚBLICO (el repositorio lo es): el robot
+# no imprime correos ni nombres.
+#
+# No gasta créditos de Twelve Data: solo habla con Firestore y Firebase Auth.
+
+on:
+  schedule:
+    # 06:10 UTC = 01:10 en Colombia, después del robot de vencimientos (05:40).
+    - cron: '10 6 * * *'
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: '¿Borrar de verdad? (solo si el robot está encendido). Sin marcar, solo mira.'
+        type: boolean
+        default: false
+
+# No escribe en el repositorio: lo que toca está en Firestore.
+permissions:
+  contents: read
+
+concurrency:
+  group: abandonadas
+  cancel-in-progress: false
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Traer el código
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Mirar (y borrar si está encendido) las cuentas abandonadas
+        working-directory: app
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        # La corrida automática pasa --aplicar; aun así no borra nada mientras
+        # `BORRADO_ENCENDIDO` siga en false.
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.aplicar }}" = "true" ]; then
+            node scripts/borrar-abandonadas.mjs --aplicar
+          else
+            node scripts/borrar-abandonadas.mjs
+          fi
