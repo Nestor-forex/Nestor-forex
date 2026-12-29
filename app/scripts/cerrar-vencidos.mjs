@@ -26,6 +26,14 @@ import { abrir, leerCuentaDeServicio } from './lib/firestore-rest.mjs'
 import { adminDeEnv, decidir, hoyUTC, porVencer } from './lib/vencimientos.mjs'
 
 const APLICAR = process.argv.includes('--aplicar')
+
+// ⚠️ NO SE IMPRIMEN CORREOS NI NOMBRES (2026-12-29). Los registros de GitHub
+// Actions de este repositorio son PÚBLICOS, y antes salían aquí el nombre y el
+// correo de cada miembro que vencía. Cada quien se identifica por su número de
+// suscriptor o por el principio de su `uid`; el detalle está en la pestaña
+// Miembros, que solo ve el administrador.
+let NUMEROS = new Map()
+const quien = (x) => NUMEROS.get(x?.uid) || `uid ${String(x?.uid ?? '').slice(0, 6)}…`
 const DIAS_PREAVISO = 3
 
 // El correo del administrador sale del MISMO sitio del que lo saca la app
@@ -50,7 +58,7 @@ async function main() {
     console.error('✗ No se pudo leer VITE_ADMIN_EMAIL de .env.production. Sin saber quién es el administrador, no se toca nada.')
     process.exit(1)
   }
-  console.log(`   Administrador protegido: ${admin}`)
+  console.log('   Administrador protegido: sí')
 
   const cuenta = leerCuentaDeServicio()
   if (!cuenta) {
@@ -60,6 +68,7 @@ async function main() {
 
   const db = await abrir(cuenta)
   const usuarios = await db.listar('users')
+  NUMEROS = new Map(usuarios.filter((u) => typeof u.numero === 'string').map((u) => [u.id, u.numero]))
   console.log(`   Fichas leídas: ${usuarios.length}`)
 
   const { cerrar, avisos, intactos } = decidir({ usuarios: usuarios.map((u) => ({ ...u, uid: u.id })), hoy, adminEmail: admin })
@@ -74,7 +83,7 @@ async function main() {
   if (proximos.length) {
     console.log(`\n⏳ Vencen en ${DIAS_PREAVISO} días o menos (${proximos.length}) — avisarles ANTES de que se queden fuera:`)
     for (const p of proximos) {
-      console.log(`   · ${p.nombre || '(sin nombre)'} <${p.email}> — vence ${p.venceEl}, ${p.dias === 0 ? 'HOY' : `en ${p.dias} día(s)`}`)
+      console.log(`   · ${quien(p)} — vence ${p.venceEl}, ${p.dias === 0 ? 'HOY' : `en ${p.dias} día(s)`}`)
     }
   }
 
@@ -83,7 +92,7 @@ async function main() {
   } else {
     console.log(`\n🔒 A cerrar: ${cerrar.length}`)
     for (const c of cerrar) {
-      console.log(`   · ${c.nombre || '(sin nombre)'} <${c.email}> — venció ${c.venceEl}, hace ${c.diasVencido} días`)
+      console.log(`   · ${quien(c)} — venció ${c.venceEl}, hace ${c.diasVencido} días`)
     }
   }
 
@@ -108,7 +117,7 @@ async function main() {
         // Un fallo suelto no puede tumbar a los demás: si cinco vencen y la
         // segunda escritura falla, las otras tres tienen que cerrarse igual.
         fallidos++
-        console.error(`   ✗ No se pudo cerrar a <${c.email}>: ${e.message}`)
+        console.error(`   ✗ No se pudo cerrar a ${quien(c)}: ${e.message}`)
       }
     }
     console.log(`\n   Cerradas de verdad: ${escritos}${fallidos ? ` · fallaron: ${fallidos}` : ''}`)
@@ -121,7 +130,7 @@ async function main() {
   // que el problema que denuncia.
   if (avisos.length) {
     console.log(`\n⚠️ ${avisos.length} ficha(s) con la fecha mal escrita. NO se cerraron —cerrar por un error nuestro sería peor— pero hay que arreglarlas a mano:`)
-    for (const a of avisos) console.log(`   · <${a.email}> tiene venceEl = ${JSON.stringify(a.venceEl)}`)
+    for (const a of avisos) console.log(`   · ${quien(a)} tiene venceEl = ${JSON.stringify(a.venceEl)}`)
   }
 
   if (fallidos) {
