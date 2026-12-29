@@ -279,6 +279,13 @@ mismo día: `soporte@nestorforexdesk.com`**, alias del buzón
 direcciones (llega a Zoho y la respuesta llega a Gmail sin caer en spam). Ya
 sale en las dos apps y en la web. Falta: verificación en dos pasos de Zoho
 (desde el computador, con Google Authenticator) y el registro DMARC.
+
+⏸️ **La verificación en dos pasos de TODAS las cuentas queda APLAZADA hasta
+después del lanzamiento** (Néstor, 2026-12-29: «si después de lanzarla veo que
+es sumamente necesario hacer estos pasos te lo comento»). Su duda era qué pasa
+si pierde el teléfono o cambia de número; se le explicó: app de códigos (no
+SMS), códigos de respaldo en papel y un segundo camino de recuperación. No
+volver a insistir sin que él lo saque; sí recordarlo en la lista de pendientes.
 Términos y Privacidad: `notas/terminos-y-privacidad-propuesta.md`.
 
 ### Registrar la marca en la SIC (tarifas 2026, Resolución 6167)
