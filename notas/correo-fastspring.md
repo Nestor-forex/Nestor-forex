@@ -39,7 +39,18 @@ es para quien ya vende con ellos.
 respuesta por escrito. Si piden documentos (W-8, identidad, banco), se revisa
 aquí antes de llenarlos. **Nunca se pegan en el chat.**
 
-## Versión corta (para el formulario)
+## Versión del formulario (la que se mandó, 860 letras)
+
+El cuadro del formulario corta el texto cerca de las 1.000 letras (la versión corta de abajo se quedaba en «My questions: Would t»). Esta es la que cabe:
+
+> Hello,
+> Before applying, I want to confirm in writing that my product is allowed. I am an individual in Colombia (Venezuelan national, Colombian PPT permit). I sell two web apps by monthly subscription (USD 16.99-24.99): an information and education platform for Forex traders. Not connected to any broker, no trades executed, no client money held.
+> I disclose two features openly: daily measured experiments that show a pair, direction, stop-loss and take-profit, labelled "not a signal to copy", with public results including losses; and an AI assistant that gives a labelled, recorded direction opinion only when a user asks.
+> Questions: 1) Accepted as is? 2) If not, accepted without those two features? 3) Can I sell as an individual in Colombia? 4) Payout methods and fees?
+> Website: nestorforexdesk.com (not published yet). Full details on request.
+> Néstor
+
+## Versión corta (no cupo en el formulario)
 
 > Hello,
 >
