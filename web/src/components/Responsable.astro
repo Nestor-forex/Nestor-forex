@@ -1,0 +1,24 @@
+---
+// Quién presta el servicio, con los datos que Cloudflare le da al build
+// (ver `src/responsable.ts`). Sin ellos, un «[Pendiente: …]» marcado con
+// `data-pendiente`, que impide publicar.
+import { RESPONSABLE, RESPONSABLE_COMPLETO } from '../responsable'
+import { CORREO_SOPORTE } from '../datos'
+
+interface Props { intro: string }
+const { intro } = Astro.props
+const r = RESPONSABLE
+---
+{RESPONSABLE_COMPLETO ? (
+  <>
+    <p>{intro} {r.nombre}, identificado con NIT {r.nit}, con domicilio en {r.ciudad}, Colombia.</p>
+    <ul>
+      <li>Dirección de notificaciones: {r.direccion}</li>
+      <li>Teléfono: {r.telefono}</li>
+      {CORREO_SOPORTE && <li>Correo: <a class="underline" href={`mailto:${CORREO_SOPORTE}`}>{CORREO_SOPORTE}</a></li>}
+      <li>Soporte dentro de las apps: pestaña Barrido → «Soporte».</li>
+    </ul>
+  </>
+) : (
+  <p data-pendiente>[Pendiente: nombre completo, NIT, ciudad, dirección de notificaciones y teléfono del responsable, como exige el artículo 50 de la Ley 1480 de 2011.]</p>
+)}

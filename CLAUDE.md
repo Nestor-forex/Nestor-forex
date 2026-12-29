@@ -19621,3 +19621,27 @@ Néstor los había pegado. Desde el 2026-12-29 contesta también
 `"revision":"2026-12-29"` (`REVISION` en `worker.js`), que NO entra en la caja
 ni en el conteo de opiniones. `prueba-qwen.mjs` falla si `worker.js` cambia y
 nadie sube `REVISION`.
+
+---
+
+# Los datos del responsable, fuera del repositorio (2026-12-29). Web
+
+Néstor pidió poner sus datos de responsable en los Términos y publicar la web en
+`nestorforexdesk.com`. **Sus datos no pasan por el chat ni van a git** (el
+repositorio es público):
+
+- `web/src/responsable.ts` lee `RESPONSABLE_NOMBRE`, `RESPONSABLE_NIT`,
+  `RESPONSABLE_CIUDAD`, `RESPONSABLE_DIRECCION` y `RESPONSABLE_TELEFONO` de las
+  variables del build de Cloudflare (Settings → Build → Variables and secrets,
+  tipo Secret). `components/Responsable.astro` los pinta en Términos (§1) y
+  Privacidad (§1), con el correo de soporte.
+- Sin ellos sale `[Pendiente: …]` con `data-pendiente`, y `revisar-textos.mjs`
+  **falla en Cloudflare** (`WORKERS_CI` o `NF_PUBLICAR=1`); en local solo avisa.
+- De paso: el «[Pendiente]» de los impuestos dice ahora que el cobro todavía no
+  existe; el de la transferencia internacional dice que se autoriza al entrar
+  (es verdad desde el aviso del 2026-12-25). `site` = `https://nestorforexdesk.com`.
+  `web/.node-version` = 22.24.0 (Astro 7 pide ≥ 22.23.4).
+- Los pasos con clics: `notas/dominio-y-correo.md`, Paso 3.
+- ⚠️ La revisión del abogado sigue pendiente; los Términos publicados son los
+  del 2026-12-19 con los huecos rellenos, no la versión completa de
+  `notas/terminos-y-privacidad-propuesta.md`.

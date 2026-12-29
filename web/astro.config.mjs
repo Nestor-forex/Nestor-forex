@@ -5,12 +5,12 @@
 // preguntas al Asistente, el listón de 150 operaciones), para que la página
 // no pueda decir una cifra distinta de la que la app hace de verdad.
 //
-// Todavía NO se publica: espera al dominio propio.
+// Se publica en Cloudflare, en https://nestorforexdesk.com (ver notas/dominio-y-correo.md).
 import { defineConfig } from 'astro/config'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  site: 'https://nestor-forex.github.io',
+  site: 'https://nestorforexdesk.com',
   vite: {
     plugins: [tailwindcss()],
     // La configuración pública de Firebase (no es secreta) se lee del mismo

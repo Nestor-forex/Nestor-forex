@@ -14,7 +14,10 @@
 //   5. que cada imagen sea una captura REVISADA a mano (la lista de abajo) y
 //      lleve su texto alternativo;
 //   6. que los números de Intradía escritos a mano en `src/datos.ts` sigan
-//      siendo los de su `marketCalc.js`, cuando el clon está al lado.
+//      siendo los de su `marketCalc.js`, cuando el clon está al lado;
+//   7. que en Cloudflare (donde se publica) no quede ningún «[Pendiente: …]»:
+//      los datos del responsable los exige la ley y salen de las variables del
+//      build (`src/responsable.ts`). En una construcción local solo avisa.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -125,6 +128,15 @@ try {
   const norm = (sec.match(/data-normal/g) || []).length
   if (fund < 4 || fund !== norm) mal('index.html', `precios de fundador y normales sin pareja (${fund} contra ${norm})`)
   if (!/tomadas >= max/.test(src) || !/\[data-normal\]'\)\.forEach\(\(e\) => \(e\.hidden = false\)\)/.test(src)) mal('index.html', 'el guion ya no cambia a los precios normales al llenarse las plazas')
+}
+
+// 7. Nada pendiente en lo que se publica. Cloudflare marca su build con
+// WORKERS_CI; NF_PUBLICAR=1 sirve para comprobarlo a mano.
+const publicando = Boolean(process.env.WORKERS_CI || process.env.NF_PUBLICAR)
+const pendientes = paginas.filter((p) => /\[Pendiente\b|data-pendiente/.test(readFileSync(p, 'utf8'))).map((p) => p.slice(DIST.length))
+if (pendientes.length) {
+  if (publicando) for (const n of pendientes) mal(n, 'tiene un «[Pendiente: …]». En Términos y Privacidad faltan los datos del responsable: ponlos en Cloudflare → Settings → Build → Variables and secrets (RESPONSABLE_NOMBRE, RESPONSABLE_NIT, RESPONSABLE_CIUDAD, RESPONSABLE_DIRECCION, RESPONSABLE_TELEFONO)')
+  else console.log(`  ⚠ construcción local: ${pendientes.join(', ')} tiene(n) un «[Pendiente: …]». En Cloudflare esto no se publicaría.`)
 }
 
 if (fallos) {

@@ -109,10 +109,31 @@ Cuando tengas el correo, **dímelo y lo pongo en las apps**
    - **Root directory** (carpeta raíz, a veces en «Advanced»): `web`
    - **Build command:** `npm run build`
    - **Deploy command:** `npx wrangler deploy`
-4. **Save and Deploy**. En unos minutos te da una dirección de prueba
-   `….workers.dev`. Ábrela y mira que se ve la página.
-5. **Settings** → **Domains & Routes** → **Add** → **Custom domain** → escribe
-   tu dominio → **Add domain**. Repite con `www.tu-dominio`.
+4. **Save and Deploy**. ⚠️ **La primera vez va a FALLAR, y está bien**: sin
+   tus datos de responsable el build se niega a publicar (lo dice el registro:
+   «faltan los datos del responsable»).
+5. **Tus datos de responsable (2026-12-29).** No van en el repositorio (es
+   público) ni en el chat: los escribes tú en Cloudflare. En el proyecto
+   `nestor-forex-web` → **Settings** → **Build** → **Variables and secrets** →
+   **Add**. Uno por uno, tipo **Secret**:
+
+   | nombre (tal cual) | qué escribes |
+   |---|---|
+   | `RESPONSABLE_NOMBRE` | tu nombre completo, como en la cédula |
+   | `RESPONSABLE_NIT` | tu NIT con el dígito de verificación (el del RUT), ej. `12345678-9` |
+   | `RESPONSABLE_CIUDAD` | la ciudad, ej. `Bogotá` |
+   | `RESPONSABLE_DIRECCION` | la dirección donde de verdad recibes notificaciones |
+   | `RESPONSABLE_TELEFONO` | el teléfono para el negocio, ej. `+57 300 000 0000` |
+   | `NF_PUBLICAR` | `1` (es el seguro: con esto el build nunca publica sin los datos) |
+
+   **Save**. Luego **Deployments** → el último → **Retry build** (o
+   «Volver a construir»). Ahora sí te da la dirección `….workers.dev`: ábrela,
+   entra a **Términos** y mira que salen tus datos bien escritos.
+   ⚠️ Estos datos quedan **a la vista en la página** (los exige el art. 50 de
+   la Ley 1480). Si no quieres que se vea tu casa, usa una dirección de
+   notificaciones distinta (oficina virtual), como dice la nota de Términos.
+6. **Settings** → **Domains & Routes** → **Add** → **Custom domain** → escribe
+   `nestorforexdesk.com` → **Add domain**. Repite con `www.nestorforexdesk.com`.
 
 ## Paso 4 — Avisarle a Firebase del dominio nuevo
 
@@ -122,7 +143,7 @@ Sin esto, «Opinar con Google» desde la página web no funciona.
 2. **Authentication** → **Settings** → **Authorized domains** → **Add domain**.
 3. Escribe tu dominio → **Add**. Repite con `www.tu-dominio`.
 
-Después de esto yo cambio `site` en `web/astro.config.mjs` al dominio nuevo.
+(`site` en `web/astro.config.mjs` ya dice `https://nestorforexdesk.com` desde el 2026-12-29.)
 
 ## Lo que cuesta
 
