@@ -190,11 +190,11 @@ empezar para no rehacerlo:
 | % de acierto | ✅ con su margen ± (`diagnostico.js`, «Tus números por grupos») |
 | mejores pares | ✅ por par desde 8 operaciones, ordenado por cantidad (a propósito, no por acierto) |
 | importar del bróker | ✅ **ya está**: MT4 (.htm), MT5 (.html) y CSV, desde el 2026-09-04 (lección m12-1) |
-| **R:R promedio** | ❌ falta |
+| **R:R promedio** | ✅ **hecho el 2026-12-30** en las dos apps (el realizado: ganancia media ÷ pérdida media; ver `CLAUDE.md`) |
 | **horarios** | ❌ falta, y pide un dato nuevo: el Diario guarda el DÍA (`fecha`) y, desde el 2026-11-12, la hora de cierre (`cerradaEnMs`), pero no la hora de APERTURA |
 
-O sea que lo que queda es: el R:R promedio, la hora de apertura y el corte por
-horario, más lo que falta del importador (cierres parciales y la moneda de la
+O sea que lo que queda es: la hora de apertura y el corte por horario (Néstor
+lo dejó para después, 2026-12-30), más lo que falta del importador (cierres parciales y la moneda de la
 cuenta, anotado el 2026-11-17).
 
 ⚠️ Mismas reglas que lo que ya hay: cada número con su ±, sin color en el
