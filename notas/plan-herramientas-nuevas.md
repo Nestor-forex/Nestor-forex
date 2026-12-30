@@ -168,3 +168,59 @@ tocan cómo se ve la app al abrirla.
 ⚠️ La 6 depende de Qwen (cuenta nueva de Alibaba, desde el 2026-11-20) y la 9 de
 que Néstor decida quién modera y qué se permite: si se llega a ellas antes, se
 salta a la siguiente y se vuelve después.
+
+---
+
+## Dos herramientas futuras (anotado el 2026-12-30, SIN construir)
+
+Néstor las pidió desde otra conversación con la indicación expresa de **anotarlas,
+no construirlas**. Tiene recordatorios cada tres días en Google Calendar.
+
+### 1. Diario de operaciones con estadísticas — después del lanzamiento del 25 de enero
+
+Lo pedido: primero manual (el suscriptor anota y la app calcula % de acierto, R:R
+promedio, mejores pares y horarios); importar desde MT5 después.
+
+⚠️ **Buena parte YA EXISTE, en las dos apps**, y conviene decirlo antes de
+empezar para no rehacerlo:
+
+| lo pedido | estado |
+|---|---|
+| anotar a mano | ✅ el Diario, desde la fase 1 |
+| % de acierto | ✅ con su margen ± (`diagnostico.js`, «Tus números por grupos») |
+| mejores pares | ✅ por par desde 8 operaciones, ordenado por cantidad (a propósito, no por acierto) |
+| importar del bróker | ✅ **ya está**: MT4 (.htm), MT5 (.html) y CSV, desde el 2026-09-04 (lección m12-1) |
+| **R:R promedio** | ❌ falta |
+| **horarios** | ❌ falta, y pide un dato nuevo: el Diario guarda el DÍA (`fecha`) y, desde el 2026-11-12, la hora de cierre (`cerradaEnMs`), pero no la hora de APERTURA |
+
+O sea que lo que queda es: el R:R promedio, la hora de apertura y el corte por
+horario, más lo que falta del importador (cierres parciales y la moneda de la
+cuenta, anotado el 2026-11-17).
+
+⚠️ Mismas reglas que lo que ya hay: cada número con su ±, sin color en el
+acierto, y ningún consejo («opera a tal hora»). Un horario «mejor» con 10
+operaciones es ruido.
+
+### 2. Simulador vela a vela (replay) — cuando ya haya suscriptores pagando
+
+Play, pausa, velocidad, órdenes, Stop-loss/Take-profit y saldo.
+
+Lo que ya existe y se puede reusar: el modo práctica (`practica.js`) resuelve
+operaciones con las mismas reglas que el Historial, y la gráfica de velas reales
+(`GraficoPractica.jsx`). Las velas guardadas (`estado/historia.json`) son ~680
+diarias en Swing y 700 de una hora en Intradía.
+
+⚠️ **Antes de construir: revisar la licencia de los datos.** Las velas salen de
+Twelve Data y sus condiciones pueden no permitir redistribuir el histórico en
+una app de pago. Ojo, que es la misma pregunta que ya aplica a lo que la app
+enseña hoy, y nunca se ha leído esa licencia: conviene leerla igual.
+
+### La regla de precios de las dos (Néstor)
+
+- Se avisa a los suscriptores de que están en desarrollo, **sin costo adicional**.
+- Lo que se desarrolle sin costos se incluye **al mismo precio**.
+- Lo que genere costos (por ejemplo, datos con licencia de pago para el
+  simulador) se da **solo a quien lo pida por escrito**.
+
+Es la misma regla de las mejoras del 2026-12-24 (`CLAUDE.md`, «Opinar con
+regalo, votaciones de mejoras…»): nada le sube la mensualidad a quien no lo pide.
