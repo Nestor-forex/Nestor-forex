@@ -19645,3 +19645,23 @@ repositorio es público):
 - ⚠️ La revisión del abogado sigue pendiente; los Términos publicados son los
   del 2026-12-19 con los huecos rellenos, no la versión completa de
   `notas/terminos-y-privacidad-propuesta.md`.
+
+---
+
+# El R:R promedio en «Tus números por grupos» (2026-12-30). En las dos apps
+
+Néstor lo pidió para dejar completo el Diario con estadísticas («solo el R:R;
+las estadísticas por horario no entran ahora»). `rrPromedio` en
+`src/lib/diagnostico.js` (GEMELO), pintado en `Diagnostico.jsx` (GEMELO)
+arriba de los cortes, con 5 textos `diag.rr*` en los 13 idiomas.
+
+- ⚠️ **Es el R:R REALIZADO, no el planeado**: ganancia media de las ganadas ÷
+  pérdida media de las perdidas. El Diario no guarda el Stop-loss de cada
+  operación, así que el planeado no se puede calcular. La pantalla lo dice.
+- Al lado, el acierto que haría falta con ese R:R para no perder
+  (100 ÷ (1 + R:R), la misma cuenta que `aciertoDeEquilibrio` del laboratorio,
+  que no se importa porque sería un círculo) y el acierto real con su ±.
+- Los empates no entran en ningún lado; sin una ganada y una perdida es `null`
+  (nunca 0 ni «infinito») y la tarjeta lo dice. Va en dinero: si el lote cambia
+  mucho, mezcla tamaños, y la pantalla lo dice. Sin color.
+- `prueba-diario.mjs` bloque 10. Romper la fórmula del equilibrio tumba 7.
